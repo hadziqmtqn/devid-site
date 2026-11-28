@@ -1,7 +1,7 @@
 ---
 title: Database
 description: "MySQL, PostgreSQL dan MongoDB di komputer Anda, dengan akun dan baris .env-nya dalam satu langkah."
-translationOf: '94e7f42c3db6'
+translationOf: '08835b9b21b5'
 ---
 
 Devid menjalankan MySQL, PostgreSQL dan MongoDB untuk aplikasi Anda, dari build di rilis Devid (diperiksa sha256-nya), di macOS dan Linux. Masing-masing mati sampai Anda menjalankannya. Membuat akun untuk sebuah aplikasi, atau memberi akun password baru, cukup satu langkah.
@@ -47,6 +47,7 @@ Taruh baris-baris ini di `.env` aplikasi, menggantikan baris `DB_`-nya. Untuk Po
 | Menghapus akun; database dan datanya tetap ada | `devid db user remove mysql shop` |
 | Memilih database akun, atau tanpa database | `devid db user add mysql shop --database store` atau `--no-database` |
 | Membuat database tanpa akun | `devid db create mysql news` |
+| Mengizinkan akun membuat database, satu per tenant ([Subdomain](/docs/subdomains#a-database-per-tenant)) | `devid db user create-databases mysql shop on`, atau `--create-databases` pada `user add` |
 
 - **Password** yang dibuat Devid terdiri dari 24 huruf dan angka, tanpa karakter yang perlu dikutip di `.env`. Devid menyimpannya di file yang hanya bisa Anda baca, jadi `devid db env` bisa menampilkannya lagi kapan saja.
 - **Setelah password baru,** aplikasi yang masih memakai password lama tidak bisa tersambung sampai `.env`-nya berisi baris yang baru.
@@ -58,7 +59,7 @@ Taruh baris-baris ini di `.env` aplikasi, menggantikan baris `DB_`-nya. Untuk Po
 Halaman Databases punya tab untuk setiap engine.
 
 - **Kartu server:** versi dan alamatnya, sakelar untuk menjalankan atau menghentikannya, **Open in Terminal**, dan **⋯** berisi Restart, Copy `.env` untuk akun utama, dan Show log.
-- **Accounts:** **Copy .env** di masing-masing akun, dan **⋯** berisi Copy password, New password… dan Remove…. **Add account** menanyakan nama, database dan password-nya (dibuatkan, atau milik Anda sendiri), lalu menampilkan password dan baris `.env` untuk disalin.
+- **Accounts:** **Copy .env** di masing-masing akun, dan **⋯** berisi Copy password, New password…, Let it make databases… dan Remove…. **Add account** menanyakan nama, database dan password-nya (dibuatkan, atau milik Anda sendiri), lalu menampilkan password dan baris `.env` untuk disalin.
 - **Settings:** port, dan seri (seri lain diunduh dulu jika perlu).
 - **Storage:** folder data, dengan Show in Finder.
 

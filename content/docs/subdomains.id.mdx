@@ -1,0 +1,60 @@
+---
+title: Subdomain
+description: "Setiap situs juga menjawab di shop.<nama>.test, dengan sertifikatnya: untuk Route::domain() Laravel, paket tenancy dan jaringan WordPress."
+translationOf: 'f44cf9025230'
+---
+
+Mulai Devid 0.23, setiap situs juga menjawab di satu tingkat subdomain. `https://acme.shop.test` menuju folder yang sama dengan `https://shop.test`, dengan sertifikat yang sama. Tidak ada yang perlu dinyalakan.
+
+## Cara kerjanya [#how-it-works]
+
+- **Satu tingkat:** `acme.shop.test` bisa. `a.b.shop.test` tidak: tidak ada sertifikat yang mencakupnya, jadi browser menolak koneksinya.
+- **Aplikasi Anda melihat nama yang dipakai pengunjung:** di header `Host`, yaitu `$_SERVER['HTTP_HOST']` di PHP dan `request()->getHost()` di Laravel.
+- **Dev server (situs Node.js):** Devid mengirim nama itu di `X-Forwarded-Host` dan membuat Vite serta Next.js menerima halaman dari subdomain, termasuk hot reload. Kalau **Pass Host through** menyala, dev server melihat subdomain di `Host` dan harus mengizinkannya sendiri.
+- **Sertifikat:** setelah update ke 0.23, Devid memberi setiap situs sertifikat baru satu kali, untuk `shop.test` dan `*.shop.test`. Sertifikatnya dari CA lokal yang sama, jadi tidak ada yang meminta password Anda.
+- **Tidak di port lokal situs atau lewat Share,** yang tetap memakai nama situs itu sendiri ([Port lokal dan Share](/docs/tunnels)).
+- **Di mana Devid menyebutnya:** halaman situs di aplikasi desktop (**Subdomains**), `devid app` di dalam proyek (`also:`), dan bagian atas menu situs di TUI.
+
+## Laravel [#laravel]
+
+Route untuk sebuah subdomain:
+
+```php
+// routes/web.php
+Route::domain('{account}.shop.test')->group(function () {
+    Route::get('/', fn (string $account) => "Hello, {$account}");
+});
+```
+
+- **Satu login untuk semua subdomain:** isi `SESSION_DOMAIN=.shop.test` di `.env`.
+- **Vite:** plugin Vite Laravel menerima halaman `.test` mana pun, termasuk subdomain. Pengaturan HTTPS-nya ada di [Laravel dan Vite](/docs/laravel-vite).
+
+## Satu database per tenant [#a-database-per-tenant]
+
+Paket tenancy, seperti `stancl/tenancy`, membuat database untuk setiap tenant dengan akun database milik aplikasi itu sendiri. Izinkan akun itu membuat database:
+
+```sh
+devid db user add mysql shop --create-databases     # akun baru
+devid db user create-databases mysql shop on        # akun yang sudah ada, atau off untuk menghentikannya
+```
+
+- **MySQL:** akun boleh membuat dan menghapus database bernama `shop_…`, dan tidak yang lain. Isi prefix database paket dengan nama akun ditambah `_`. Di `stancl/tenancy`, itu `'prefix' => 'shop_'` di bawah `database` pada `config/tenancy.php`.
+- **PostgreSQL:** akun boleh membuat database dengan nama apa pun, dan menjadi pemilik database yang dibuatnya. Database milik akun lain tetap tidak bisa dijangkaunya.
+- **MongoDB:** tidak tersedia.
+- **Di aplikasi desktop:** Databases › **Add account** › **May make databases**, atau **⋯** › **Let it make databases…** pada sebuah akun. **Di TUI:** tampilan akun, `m`.
+
+Penjelasan lain soal akun ada di [Database](/docs/databases).
+
+## Jaringan WordPress [#wordpress-networks]
+
+`devid new` membuat jaringan WordPress Multisite:
+
+```sh
+devid new wordpress blog --multisite subdomain   # situs di shop.blog.test
+devid new wordpress blog --multisite subdir      # situs di blog.test/shop
+cd ~/Sites/blog && wp site create --slug=shop    # menambah situs
+```
+
+- **Di aplikasi desktop:** New project › WordPress › **Sites**. **Di TUI:** kolom Sites di wizard New project.
+- **Di setiap web server:** Devid menulis `.htaccess` resmi WordPress untuk Apache. nginx dan Caddy melayani jaringan subfolder berdasarkan isi `wp-config.php`.
+- **Situs yang Anda ubah sendiri menjadi jaringan** (`wp core multisite-convert`) dilayani dengan cara yang sama di nginx dan Caddy. Di Apache, tambahkan baris `.htaccess` yang ditunjukkan Network Setup WordPress.

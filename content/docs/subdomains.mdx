@@ -1,0 +1,59 @@
+---
+title: Subdomains
+description: "Every site also answers on shop.<name>.test, with a certificate for it: for Laravel's Route::domain(), tenancy packages and WordPress networks."
+---
+
+From Devid 0.23, every site also answers on one level of subdomains. `https://acme.shop.test` reaches the same folder as `https://shop.test`, with the same certificate. There is nothing to turn on.
+
+## How it works
+
+- **One level:** `acme.shop.test` works. `a.b.shop.test` does not: no certificate covers it, so the browser refuses the connection.
+- **Your app sees the name the visitor used:** in the `Host` header, which is `$_SERVER['HTTP_HOST']` in PHP and `request()->getHost()` in Laravel.
+- **Dev servers (Node.js sites):** Devid sends the name in `X-Forwarded-Host` and lets Vite and Next.js accept the subdomain's pages, hot reload included. With **Pass Host through** on, the dev server sees the subdomain in `Host` and must allow it itself.
+- **Certificates:** after the update to 0.23, Devid gives each site a new certificate once, for `shop.test` and `*.shop.test`. It comes from the same local CA, so nothing asks for your password.
+- **Not on a site's local port or through Share,** which stay on the site's own name ([Local port and Share](/docs/tunnels)).
+- **Where Devid says it:** the desktop app's site page (**Subdomains**), `devid app` in a project (`also:`), and the top of a site's menu in the TUI.
+
+## Laravel
+
+Routes for a subdomain:
+
+```php
+// routes/web.php
+Route::domain('{account}.shop.test')->group(function () {
+    Route::get('/', fn (string $account) => "Hello, {$account}");
+});
+```
+
+- **One login for every subdomain:** set `SESSION_DOMAIN=.shop.test` in `.env`.
+- **Vite:** Laravel's Vite plugin accepts any `.test` page, subdomains included. [Laravel and Vite](/docs/laravel-vite) has the HTTPS setup.
+
+## A database per tenant
+
+Tenancy packages, such as `stancl/tenancy`, make a database for each tenant with the app's own database account. Let that account make databases:
+
+```sh
+devid db user add mysql shop --create-databases     # a new account
+devid db user create-databases mysql shop on        # an account you have, or off to stop it
+```
+
+- **MySQL:** the account may make and drop databases named `shop_…`, and no others. Set the package's database prefix to the account's name and `_`. In `stancl/tenancy`, that is `'prefix' => 'shop_'` under `database` in `config/tenancy.php`.
+- **PostgreSQL:** the account may make databases with any name, and owns the ones it makes. Other accounts' databases stay out of its reach.
+- **MongoDB:** not offered.
+- **In the desktop app:** Databases › **Add account** › **May make databases**, or **⋯** › **Let it make databases…** on an account. **In the TUI:** the accounts view, `m`.
+
+More on accounts in [Databases](/docs/databases).
+
+## WordPress networks
+
+`devid new` makes a WordPress Multisite network:
+
+```sh
+devid new wordpress blog --multisite subdomain   # sites at shop.blog.test
+devid new wordpress blog --multisite subdir      # sites at blog.test/shop
+cd ~/Sites/blog && wp site create --slug=shop    # add a site
+```
+
+- **In the desktop app:** New project › WordPress › **Sites**. **In the TUI:** the New project wizard's Sites field.
+- **On every web server:** Devid writes WordPress's own `.htaccess` for Apache. nginx and Caddy serve a network in subfolders from what `wp-config.php` says.
+- **A site you turn into a network yourself** (`wp core multisite-convert`) is served the same way on nginx and Caddy. On Apache, add the `.htaccess` lines that WordPress's Network Setup shows.
