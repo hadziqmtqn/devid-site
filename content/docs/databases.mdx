@@ -46,6 +46,7 @@ Put these lines in the app's `.env` in place of its `DB_` lines. For PostgreSQL,
 | Remove an account; its databases and their data stay | `devid db user remove mysql shop` |
 | Choose the account's database, or none | `devid db user add mysql shop --database store` or `--no-database` |
 | Make a database without an account | `devid db create mysql news` |
+| Let an account make databases, one per tenant ([Subdomains](/docs/subdomains#a-database-per-tenant)) | `devid db user create-databases mysql shop on`, or `--create-databases` on `user add` |
 
 - **Passwords** that Devid makes are 24 letters and digits, with nothing to quote in `.env`. Devid keeps them in a file only you can read, so `devid db env` shows them again any time.
 - **After a new password,** an app that uses the old one cannot connect until its `.env` has the new lines.
@@ -57,7 +58,7 @@ Put these lines in the app's `.env` in place of its `DB_` lines. For PostgreSQL,
 The Databases page has a tab for each engine.
 
 - **The server's card:** its version and address, a switch to start or stop it, **Open in Terminal**, and **⋯** with Restart, Copy `.env` for the main account and Show log.
-- **Accounts:** **Copy .env** on each one, and **⋯** with Copy password, New password… and Remove…. **Add account** asks for a name, its database and its password (generated, or your own), then shows the password and the `.env` lines to copy.
+- **Accounts:** **Copy .env** on each one, and **⋯** with Copy password, New password…, Let it make databases… and Remove…. **Add account** asks for a name, its database and its password (generated, or your own), then shows the password and the `.env` lines to copy.
 - **Settings:** the port, and the series (another series downloads first if needed).
 - **Storage:** the data folder, with Show in Finder.
 
