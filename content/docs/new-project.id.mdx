@@ -1,7 +1,7 @@
 ---
 title: Proyek baru
 description: "Buat proyek Laravel, WordPress, Symfony, CodeIgniter atau Node.js dengan alat resmi framework-nya, langsung disajikan di https://<name>.test."
-translationOf: 'abd3b50fd8c4'
+translationOf: '5433a33ecaca'
 ---
 
 `devid new` membuat proyek dengan alat pembuat resmi framework-nya, misalnya Composer untuk Laravel atau `create-next-app` untuk Next.js, dengan opsi tetap sehingga tidak ada pertanyaan untuk Anda. Devid menaruh proyek itu di folder yang Anda park dan menyajikannya di `https://<name>.test` begitu siap, lengkap dengan database, `.env` dan dev server-nya.
@@ -66,7 +66,7 @@ devid new wordpress blog
 
 - **Login admin:** user `admin` dengan password yang dibuatkan, yang ditampilkan Devid sekali dan tidak disimpan. Masuk di `https://blog.test/wp-admin/` dan ganti password-nya di sana jika Anda mau.
 - **WP-CLI** adalah [perintah terminal](/docs/terminal): `wp` menjalankannya dengan PHP Devid, misalnya `wp plugin install query-monitor --activate` di folder situsnya. Devid mengunduhnya saat Anda pertama kali membuat situs WordPress, diperiksa terhadap SHA-512 yang dipublikasikan.
-- **Multisite** belum didukung.
+- **Multisite:** sejak Devid 0.23, `--multisite subdomain` atau `--multisite subdir` membuat jaringan, bukan satu situs. Lihat [Jaringan WordPress](/docs/subdomains#wordpress-networks).
 
 ## Proyek Node.js [#nodejs-projects]
 
