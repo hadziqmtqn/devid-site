@@ -65,7 +65,7 @@ devid new wordpress blog
 
 - **The admin login:** the user `admin` with a generated password, which Devid prints once and does not keep. Sign in at `https://blog.test/wp-admin/` and change it there if you like.
 - **WP-CLI** is a [terminal command](/docs/terminal): `wp` runs it on Devid's PHP, for example `wp plugin install query-monitor --activate` in the site's folder. Devid downloads it the first time you make a WordPress site, checked against its published SHA-512.
-- **Multisite** is not supported yet.
+- **Multisite:** from Devid 0.23, `--multisite subdomain` or `--multisite subdir` makes a network instead of one site. See [WordPress networks](/docs/subdomains#wordpress-networks).
 
 ## Node.js projects
 

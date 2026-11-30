@@ -18,13 +18,22 @@ export const later: Plan[] = [
 
 /** The newest release, as the landing page sums it up. */
 export const latest: Plan & { version: string } = {
-  version: '0.22',
-  title: 'New projects',
-  note: 'Laravel, WordPress, Symfony, Next.js and more, made with each framework’s own tool and served at https://<name>.test right away.',
+  version: '0.23',
+  title: 'Subdomains',
+  note: 'Every site also answers at https://<sub>.<name>.test with the same certificate, for multi-tenant apps and WordPress networks.',
 };
 
 /** Newest first. The first `RECENT` show; the rest fold under "Show earlier releases". */
 export const releases: Release[] = [
+  {
+    version: '0.23',
+    date: '29 November 2026',
+    items: [
+      'Subdomains: every site also answers at `https://<sub>.<name>.test`, one level deep, with a certificate that covers them, on nginx, Caddy and Apache, proxy sites included',
+      'Accounts that may make databases, one per tenant: MySQL by the account’s name as a prefix, PostgreSQL by `CREATEDB`',
+      'WordPress Multisite with `devid new wordpress --multisite subdomain|subdir`; in the CLI, the TUI and the desktop app',
+    ],
+  },
   {
     version: '0.22',
     date: '27 November 2026',
