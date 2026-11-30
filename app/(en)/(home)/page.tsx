@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { AppWindowSection } from '@/components/app-window/app-window';
 import { InstallTabs } from '@/components/install-tabs';
 import { ErdPromo } from '@/components/erd-promo';
 import { LandingNav } from '@/components/landing-nav';
@@ -74,7 +75,9 @@ export default function HomePage() {
     </div>
     </section>
     </header>
-    
+
+    <AppWindowSection />
+
     <section id="why" style={{ background: "#E3F6EC" }}>
     <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "clamp(48px, 5.6cqi, 80px) 24px", display: "flex", flexDirection: "column", gap: "32px" }}>
     <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
