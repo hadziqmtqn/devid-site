@@ -1,0 +1,80 @@
+---
+title: Agen AI (MCP)
+description: "Biarkan Claude Code, Codex, Cursor dan agen AI lain melihat site, PHP, log, database dan email Anda lewat server MCP Devid."
+translationOf: '88468bb7900f'
+---
+
+Devid tidak punya AI di dalamnya. Devid menyertakan server MCP, `devid mcp`, supaya agen coding yang sudah Anda pakai bisa melihat apa yang dilayani Devid. Agen bisa membaca URL site Anda, versi PHP dan log-nya, baris `.env` untuk database Devid, dan email yang dikirim aplikasi Anda. Kalau Anda izinkan, agen juga bisa mengubah sesuatu, misalnya melayani sebuah folder, menyalakan Xdebug atau menjalankan dev server.
+
+- **Hanya membaca secara bawaan.** Agen tidak mengubah apa pun kecuali Anda menambahkan Devid dengan `--allow-changes`.
+- **Tidak ada yang berjalan di latar belakang.** Agen menjalankan `devid mcp` saat membutuhkannya, dan prosesnya berhenti saat agen berhenti. Saat diam, ia memakai sekitar 2 MB memori dan tidak memakai CPU.
+- **Lokal.** `devid mcp` hanya berbicara dengan daemon Devid di komputer Anda. Hanya `db_start` dan `new_project`, dengan `--allow-changes`, yang membuat Devid mengunduh sesuatu.
+
+## Menambahkannya ke Claude Code atau Codex [#add-it-to-claude-code-or-codex]
+
+```sh
+devid mcp add claude          # Claude Code
+devid mcp add codex           # Codex
+devid mcp agents              # apa yang sudah ditambahkan, dan JSON untuk klien lain
+```
+
+- Devid menjalankan perintah milik agen itu sendiri (`claude mcp add`, `codex mcp add`) dan menampilkan apa yang dijalankannya. Devid tidak pernah mengubah file agen sendiri.
+- Claude Code mendapat Devid di setiap project. Agen bekerja pada site dari folder tempat Anda membukanya.
+- Jalankan `add` lagi untuk berpindah antara hanya membaca dan `--allow-changes`.
+
+## Cursor, VS Code dan Claude Desktop [#cursor-vs-code-and-claude-desktop]
+
+Klien-klien ini membaca sebuah file JSON. `devid mcp agents` mencetak entri untuk masing-masing, dengan path lengkap ke `devid`, untuk Anda tempelkan:
+
+```json
+{
+  "mcpServers": {
+    "devid": { "command": "/Users/anda/.devid/bin/devid", "args": ["mcp"] }
+  }
+}
+```
+
+- **Cursor:** `~/.cursor/mcp.json`, atau `.cursor/mcp.json` di sebuah project.
+- **VS Code:** `.vscode/mcp.json`, di bawah `"servers"` dengan `"type": "stdio"`.
+- **Claude Desktop:** Settings › Developer › Edit Config. Claude Desktop tidak berjalan di sebuah project, jadi sebutkan nama site-nya saat bertanya.
+
+Untuk mengizinkan perubahan, tambahkan `"--allow-changes"` setelah `"mcp"` di `args`.
+
+## Apa yang bisa dibaca agen [#what-the-agent-can-read]
+
+| Tool | Yang diberikan |
+|---|---|
+| `status`, `sites`, `site` | status Devid, semua site, dan site project ini dengan URL `https://<name>.test`-nya |
+| `php_versions`, `php_extensions` | versi PHP, serta Xdebug, PCOV dan extension lainnya |
+| `logs`, `read_log` | log web server, PHP dan setiap command, 200 baris terakhir |
+| `databases`, `db_accounts`, `db_env` | MySQL, PostgreSQL dan MongoDB milik Devid, dan baris `.env` sebuah akun |
+| `mail`, `mail_message` | email yang dikirim aplikasi Anda ([Mail](/docs/mail)); membaca pesan menandainya sudah dibaca |
+| `new_templates` | apa yang bisa dibuat [Project baru](/docs/new-project) |
+
+## Apa yang bisa diubahnya [#what-it-can-change]
+
+Hanya kalau Anda menambahkan Devid dengan `--allow-changes`:
+
+```sh
+devid mcp add claude --allow-changes
+```
+
+| Tool | Yang dilakukan |
+|---|---|
+| `link`, `isolate` | melayani sebuah folder, mengunci PHP sebuah site |
+| `php_extension`, `restart` | menyalakan atau mematikan Xdebug atau PCOV, me-restart PHP atau web server |
+| `commands` | menjalankan atau menghentikan [command](/docs/commands) sebuah site, misalnya Vite |
+| `db_start`, `db_create`, `db_user_add` | menyalakan server database, menambah database atau akun |
+| `mail_clear` | menghapus semua email, ditandai merusak supaya agen bertanya dulu |
+| `new_project` | membuat project, seperti `devid new` |
+
+Agen tidak bisa menghapus site, database atau akun, mematikan server database, atau melakukan apa pun yang membutuhkan password Anda. Server DBngin dan server lain di komputer Anda tidak pernah disentuh.
+
+## Menghapusnya [#remove-it]
+
+```sh
+devid mcp remove claude
+devid mcp remove              # dari setiap agen yang pernah ditambahi Devid
+```
+
+`devid uninstall` juga menghapus Devid dari agen-agen yang pernah ditambahinya.

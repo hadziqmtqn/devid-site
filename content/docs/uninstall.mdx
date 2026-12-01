@@ -12,6 +12,6 @@ devid uninstall --purge --delete-databases   # the databases too, for good
 
 Uninstall stops Devid's databases. `--purge` keeps `~/.devid/data`, where their data is, and says where it is, so a new install finds them again. `--delete-databases` deletes it too, and that cannot be undone.
 
-Uninstall undoes the system setup (with sudo), removes the LaunchAgents, the `PATH` lines (in `~/.zshenv` and `~/.zshrc`, or fish's `devid.fish`) and Devid.app, and deletes `~/.devid/bin`.
+Uninstall undoes the system setup (with sudo), removes the LaunchAgents, the `PATH` lines (in `~/.zshenv` and `~/.zshrc`, or fish's `devid.fish`) and Devid.app, and deletes `~/.devid/bin`. If you added Devid to Claude Code or Codex with `devid mcp add`, it takes Devid out of them first, with their own commands ([AI agents](/docs/mcp)).
 
 On Linux it also undoes the system setup with sudo. Where setup turned systemd-resolved on (Arch with NetworkManager), it puts `/etc/resolv.conf` back and turns systemd-resolved off again. It then removes Devid's certificate authority from Chrome's database and from each Firefox profile, the systemd user unit, and the `PATH` lines (in `~/.bashrc`, `~/.bash_profile` and `~/.profile`, and fish's `~/.config/fish/conf.d/devid.fish`), and deletes `~/.devid/bin`.
