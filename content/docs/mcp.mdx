@@ -3,7 +3,7 @@ title: AI agents (MCP)
 description: "Let Claude Code, Codex, Cursor and other AI agents see your sites, PHP, logs, databases and mail through Devid's MCP server."
 ---
 
-Devid has no AI built in. It does come with an MCP server, `devid mcp`, so the coding agent you already use can see what Devid serves. The agent can read your site's URL, PHP version and logs, the `.env` lines for Devid's databases, and the mail your app sent. If you allow it, the agent can also change things, such as serving a folder, turning on Xdebug or starting a dev server.
+Devid has no AI built in. From Devid 0.24, it comes with an MCP server, `devid mcp`, so the coding agent you already use can see what Devid serves. The agent can read your site's URL, PHP version and logs, the `.env` lines for Devid's databases, and the mail your app sent. If you allow it, the agent can also change things, such as serving a folder, turning on Xdebug or starting a dev server.
 
 - **Read-only by default.** An agent changes nothing unless you add Devid with `--allow-changes`.
 - **Nothing runs in the background.** The agent starts `devid mcp` when it needs it, and it ends when the agent stops. At rest it uses about 2 MB of memory and no CPU.

@@ -18,13 +18,22 @@ export const later: Plan[] = [
 
 /** The newest release, as the landing page sums it up. */
 export const latest: Plan & { version: string } = {
-  version: '0.23',
-  title: 'Subdomains',
-  note: 'Every site also answers at https://<sub>.<name>.test with the same certificate, for multi-tenant apps and WordPress networks.',
+  version: '0.24',
+  title: 'AI agents',
+  note: 'Claude Code, Codex, Cursor and other coding agents see your sites, PHP, logs, databases and mail through Devid’s MCP server.',
 };
 
 /** Newest first. The first `RECENT` show; the rest fold under "Show earlier releases". */
 export const releases: Release[] = [
+  {
+    version: '0.24',
+    date: '1 December 2026',
+    items: [
+      'An MCP server, `devid mcp`, that coding agents start themselves: the site of the folder they work in, PHP and its extensions, logs, the `.env` lines of Devid’s databases, and the mail your app sent',
+      'Read-only unless added with `--allow-changes`, which also lets the agent serve a folder, turn Xdebug on, start dev servers and databases, and create projects',
+      '`devid mcp add claude|codex` and the desktop app’s AI Agents page add it in one step, with the JSON for Cursor, VS Code and Claude Desktop',
+    ],
+  },
   {
     version: '0.23',
     date: '29 November 2026',
