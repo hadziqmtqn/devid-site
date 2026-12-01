@@ -1,0 +1,79 @@
+---
+title: AI agents (MCP)
+description: "Let Claude Code, Codex, Cursor and other AI agents see your sites, PHP, logs, databases and mail through Devid's MCP server."
+---
+
+Devid has no AI built in. It does come with an MCP server, `devid mcp`, so the coding agent you already use can see what Devid serves. The agent can read your site's URL, PHP version and logs, the `.env` lines for Devid's databases, and the mail your app sent. If you allow it, the agent can also change things, such as serving a folder, turning on Xdebug or starting a dev server.
+
+- **Read-only by default.** An agent changes nothing unless you add Devid with `--allow-changes`.
+- **Nothing runs in the background.** The agent starts `devid mcp` when it needs it, and it ends when the agent stops. At rest it uses about 2 MB of memory and no CPU.
+- **Local.** `devid mcp` talks only to Devid's daemon on your computer. Only `db_start` and `new_project`, with `--allow-changes`, make Devid download something.
+
+## Add it to Claude Code or Codex
+
+```sh
+devid mcp add claude          # Claude Code
+devid mcp add codex           # Codex
+devid mcp agents              # what is added, and the JSON for other clients
+```
+
+- Devid runs the agent's own command (`claude mcp add`, `codex mcp add`) and shows you what it ran. It never edits an agent's files itself.
+- Claude Code gets Devid in every project. The agent works on the site of the folder you open it in.
+- Run `add` again to switch between read-only and `--allow-changes`.
+
+## Cursor, VS Code and Claude Desktop
+
+These clients read a JSON file. `devid mcp agents` prints the entry for each one, with the full path to `devid`, for you to paste:
+
+```json
+{
+  "mcpServers": {
+    "devid": { "command": "/Users/you/.devid/bin/devid", "args": ["mcp"] }
+  }
+}
+```
+
+- **Cursor:** `~/.cursor/mcp.json`, or `.cursor/mcp.json` in a project.
+- **VS Code:** `.vscode/mcp.json`, under `"servers"` with `"type": "stdio"`.
+- **Claude Desktop:** Settings › Developer › Edit Config. It does not run in a project, so name the site when you ask.
+
+To allow changes, add `"--allow-changes"` after `"mcp"` in `args`.
+
+## What the agent can read
+
+| Tool | What it gives |
+|---|---|
+| `status`, `sites`, `site` | Devid's state, every site, and this project's site with its `https://<name>.test` URL |
+| `php_versions`, `php_extensions` | the PHP versions, and Xdebug, PCOV and the other extensions |
+| `logs`, `read_log` | the web server's, PHP's and each command's logs, the last 200 lines |
+| `databases`, `db_accounts`, `db_env` | Devid's MySQL, PostgreSQL and MongoDB, and an account's `.env` lines |
+| `mail`, `mail_message` | the mail your apps sent ([Mail](/docs/mail)); reading a message marks it read |
+| `new_templates` | what [New project](/docs/new-project) can create |
+
+## What it can change
+
+Only when you add Devid with `--allow-changes`:
+
+```sh
+devid mcp add claude --allow-changes
+```
+
+| Tool | What it does |
+|---|---|
+| `link`, `isolate` | serve a folder, pin a site's PHP |
+| `php_extension`, `restart` | Xdebug or PCOV on or off, restart PHP or the web server |
+| `commands` | start or stop a site's [commands](/docs/commands), such as Vite |
+| `db_start`, `db_create`, `db_user_add` | start a database server, add a database or an account |
+| `mail_clear` | delete all mail, marked as destructive so the agent asks first |
+| `new_project` | create a project, as `devid new` does |
+
+The agent cannot remove a site, a database or an account, stop a database server, or do anything that needs your password. DBngin's servers and other servers on your computer are never touched.
+
+## Remove it
+
+```sh
+devid mcp remove claude
+devid mcp remove              # from every agent Devid was added to
+```
+
+`devid uninstall` also removes Devid from the agents it was added to.
