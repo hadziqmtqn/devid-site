@@ -28,5 +28,20 @@ Start with `devid doctor`. It checks every part of the installation and prints a
 | Mail does not start: its port is in use | `devid mail` names the program that holds it. Pick another port with `devid mail port <port>`, and set `MAIL_PORT` in your apps' `.env` to match. |
 | Share says cloudflared is not found | Install cloudflared in one of the folders the error names. Without Homebrew, put the official download in `~/.local/bin` (from 0.16; with 0.15, also run `sudo ln -s ~/.local/bin/cloudflared /usr/local/bin/`). See [Local port and Share](/docs/tunnels). |
 | An app's mail does not show up | Check that Mail runs (`devid mail`) and that the app's `.env` has `MAIL_HOST=127.0.0.1` and Devid's `MAIL_PORT`. `devid mail test` sends a test email. |
+| On Windows, a site's first page takes many seconds, and the next ones are fast | Microsoft Defender is scanning the site's files. See [Slow first page on Windows](#slow-first-page-on-windows). |
+
+## Slow first page on Windows
+
+A Laravel page opens several hundred PHP files, and Microsoft Defender scans each one before PHP may read it. It remembers the result, so the next pages are fast. After Windows restarts or Defender updates its signatures, often once a day, the first page is slow again.
+
+On our test server, with an older processor, the first page of a new Laravel project took 19 seconds. Defender's scans were 17 of them, and the next page took 0.1 seconds. A small PHP site has few files to scan, so it opens at once.
+
+You can wait for that first page, or keep your projects on a [Dev Drive](https://learn.microsoft.com/en-us/windows/dev-drive/), Windows 11's volume for source code. There, Defender lets a program open a file first and scans it afterwards. A Dev Drive needs at least 50 GB of free disk space, 8 GB of memory and administrator rights:
+
+1. Open Settings › System › Storage › Advanced storage settings › Disks & volumes, and choose **Create dev drive**.
+2. Move your projects to a folder on the new drive.
+3. Run `devid park` in that folder.
+
+We advise against excluding your projects from Defender. An exclusion turns its scans off for those files, packages from Composer and npm included.
 
 **Reporting a bug:** open a [Bug report](https://github.com/hadziqmtqn/devid/issues/new/choose) with your `devid --version`, macOS version and `devid doctor` output.
