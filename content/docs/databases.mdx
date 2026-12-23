@@ -3,7 +3,7 @@ title: Databases
 description: "MySQL, PostgreSQL and MongoDB on your computer, with an account and its .env lines in one step."
 ---
 
-Devid runs MySQL, PostgreSQL and MongoDB for your apps, from builds in Devid's releases (sha256-checked), on macOS and Linux. Each one is off until you start it. Creating an account for an app, or giving one a new password, is one step.
+Devid runs MySQL, PostgreSQL and MongoDB for your apps, from builds in Devid's releases (sha256-checked), on macOS, Windows and Linux. Each one is off until you start it. Creating an account for an app, or giving one a new password, is one step.
 
 ## Start a database
 
@@ -19,7 +19,7 @@ In the desktop app: **Databases**, the engine's tab, then **Start**. In the TUI:
 
 - **Address:** `127.0.0.1` only, at the usual port (3306, 5432 or 27017) when it is free, else the next free one. The port is kept, so your `.env` files keep working. `devid db port mysql 3310` moves it.
 - **When it runs:** from its first start on, a database starts with Devid. `devid db stop` keeps it off until you start it again.
-- **Memory at rest:** MySQL about 175–225 MB, PostgreSQL 11–26 MB, MongoDB 15–35 MB on macOS (140–190 MB on Linux). Start only what you use.
+- **Memory at rest:** MySQL about 175–225 MB, PostgreSQL 11–26 MB, MongoDB 15–35 MB on macOS (about 95 MB on Windows, 140–190 MB on Linux). Start only what you use.
 
 ## An account for each app
 
@@ -60,9 +60,9 @@ The Databases page has a tab for each engine.
 - **The server's card:** its version and address, a switch to start or stop it, **Open in Terminal**, and **⋯** with Restart, Copy `.env` for the main account and Show log.
 - **Accounts:** **Copy .env** on each one, and **⋯** with Copy password, New password…, Let it make databases… and Remove…. **Add account** asks for a name, its database and its password (generated, or your own), then shows the password and the `.env` lines to copy.
 - **Settings:** the port, and the series (another series downloads first if needed).
-- **Storage:** the data folder, with Show in Finder.
+- **Storage:** the data folder, with Show in Finder or Explorer.
 
-**Open in Terminal** opens `mysql`, `psql` or `mongosh` as the main account, at its prompt. **▾** lists the terminal apps on your Mac that run `.command` files, such as Terminal, iTerm2 or cmux, and the app remembers your pick. MongoDB's `root` is logged in for you, without its password showing.
+**Open in Terminal** opens `mysql`, `psql` or `mongosh` as the main account, at its prompt. **▾** lists the terminal apps on your Mac that run `.command` files, such as Terminal, iTerm2 or cmux. On a Windows PC, it lists Windows Terminal, PowerShell and Command Prompt. The app remembers your pick. MongoDB's `root` is logged in for you, without its password showing.
 
 ## In the TUI
 
@@ -80,6 +80,7 @@ mysqldump shop > shop.sql     # a dump of shop
 
 - `mongosh` connects without logging in. Run `db.getSiblingDB("admin").auth("root", passwordPrompt())` and paste the password from `devid db env mongodb`, or use **Open in Terminal** in the app.
 - Name a host or a port and the client goes there instead, for example DBngin's MySQL: `mysql -h 127.0.0.1 -P 3306 -u root`.
+- **In PowerShell,** let the client read and write the file, because `>` can change its encoding and `<` does not exist: `mysqldump shop --result-file=shop.sql` and `mysql shop -e "source shop.sql"`, or `pg_dump -f shop.sql shop` and `psql -d shop -f shop.sql`.
 
 ## Versions
 

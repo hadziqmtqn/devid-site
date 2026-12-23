@@ -1,7 +1,7 @@
 ---
 title: Web server dan layanan
 description: "nginx, Caddy atau Apache, serta cara menjalankan, menghentikan, dan membaca log-nya."
-translationOf: '7bc7016da9ce'
+translationOf: '0362c38d9ca3'
 ---
 
 Hanya satu web server yang berjalan dalam satu waktu. nginx adalah default-nya.
@@ -12,7 +12,7 @@ devid server install caddy     # nginx/caddy dari rilis Devid; apache (khusus ma
 devid server use caddy         # ganti server; server lama berhenti, yang baru berjalan
 ```
 
-Layanan adalah web server dan satu php-fpm per versi PHP, bernama `nginx`, `caddy`, `apache`, `php-8.4` dan seterusnya.
+Layanan adalah web server dan satu PHP per versi (php-fpm, di Windows php-cgi), bernama `nginx`, `caddy`, `apache`, `php-8.4` dan seterusnya.
 
 ```sh
 devid status                   # daemon, web server, versi PHP, port
@@ -21,9 +21,9 @@ devid stop php-8.4             # tetap berhenti sampai `devid start php-8.4`
 devid stop all                 # hentikan semuanya (restart daemon, mis. saat login, menyalakannya lagi)
 devid start all
 devid autostart off            # setelah login, nginx dan PHP menunggu `devid start all` (default: on)
-devid login-item on            # buka ikon menu bar aplikasi Devid saat login (default: off)
+devid login-item on            # tampilkan ikon aplikasi Devid saat login (default: off)
 devid logs                     # daftar log
-devid logs php85-fpm.log -n 50 --follow
+devid logs php85-fpm.log -n 50 --follow   # php85-cgi.log di Windows
 nginx -t                       # uji konfigurasi nginx Devid (lihat Perintah terminal)
 devid logs nginx-error.log --clear
 ```

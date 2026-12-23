@@ -6,18 +6,19 @@ description: "devid doctor, common problems and reporting a bug."
 Start with `devid doctor`. It checks every part of the installation and prints a fix for each problem:
 
 - `PATH`;
-- the LaunchAgent on macOS, or the systemd user unit on Linux;
+- the LaunchAgent on macOS, the systemd user unit on Linux, or the background task on Windows;
 - the daemon, DNS, the web server and PHP;
 - the system setup;
 - whether ports 80/443 really reach the web server;
 - `.test` resolving;
 - the CA;
-- Valet;
+- on Windows, the DNS rule and whether another program holds Devid's ports;
+- on macOS, Valet;
 - Mail, when it is on.
 
 | Symptom | Fix |
 |---|---|
-| `php` is still Homebrew's or another one | Open a new terminal (or `exec zsh`). `~/.devid/bin` must come first on `PATH`. `devid path` shows whether the line is in `~/.zshenv` and `~/.zshrc`. |
+| `php` is still Homebrew's or another one | Open a new terminal (or `exec zsh`). `~/.devid/bin` must come first on `PATH`. `devid path` shows whether the line is in `~/.zshenv` and `~/.zshrc`. On Windows, a PHP in the system `Path` comes first; `devid doctor` names its folder. See [Terminal commands](/docs/terminal#add-to-path). |
 | `php8.4`, `nginx` or `mailpit`: command not found, in a terminal or an editor | Run `devid path on`, or Settings › Terminal › **Add to PATH** in the app, then open a new terminal. These commands come with 0.16: on an older Devid, run `devid self-update` first. |
 | "daemon is not running" | Run `devid setup` again. It is safe to repeat. Logs: `~/.devid/log/daemon.log`. |
 | `.test` does not resolve, or ports 80/443 do not answer | Run `devid helper status`, then `devid helper install`. |
@@ -28,6 +29,9 @@ Start with `devid doctor`. It checks every part of the installation and prints a
 | Mail does not start: its port is in use | `devid mail` names the program that holds it. Pick another port with `devid mail port <port>`, and set `MAIL_PORT` in your apps' `.env` to match. |
 | Share says cloudflared is not found | Install cloudflared in one of the folders the error names. Without Homebrew, put the official download in `~/.local/bin` (from 0.16; with 0.15, also run `sudo ln -s ~/.local/bin/cloudflared /usr/local/bin/`). See [Local port and Share](/docs/tunnels). |
 | An app's mail does not show up | Check that Mail runs (`devid mail`) and that the app's `.env` has `MAIL_HOST=127.0.0.1` and Devid's `MAIL_PORT`. `devid mail test` sends a test email. |
+| Windows says "An Application Control policy has blocked this file" | Smart App Control blocks programs without a signature, Devid's among them. See [Smart App Control](/docs/windows#smart-app-control). |
+| On Windows, `http://<site>.test` shows IIS's page or nothing | Another program holds port 80, so Devid's web server uses 8088. Open `https://<site>.test`. See [Ports](/docs/windows#ports). |
+| On Windows, `devid.exe` disappears and Defender reports a threat with a name ending in `!ml` | Defender's guess about a new program, which newer signatures often take back. Each release is scanned before it is published. Update the signatures in Windows Security › Virus & threat protection, then install Devid again. If it comes back, please report it. |
 | On Windows, a site's first page takes many seconds, and the next ones are fast | Microsoft Defender is scanning the site's files. See [Slow first page on Windows](#slow-first-page-on-windows). |
 
 ## Slow first page on Windows
@@ -44,4 +48,4 @@ You can wait for that first page, or keep your projects on a [Dev Drive](https:/
 
 We advise against excluding your projects from Defender. An exclusion turns its scans off for those files, packages from Composer and npm included.
 
-**Reporting a bug:** open a [Bug report](https://github.com/hadziqmtqn/devid/issues/new/choose) with your `devid --version`, macOS version and `devid doctor` output.
+**Reporting a bug:** open a [Bug report](https://github.com/hadziqmtqn/devid/issues/new/choose) with your `devid --version`, your macOS, Windows or Linux version, and the output of `devid doctor`.

@@ -28,7 +28,7 @@ Setup puts the folder on your `PATH`. To add it again, or to take it out:
 - **CLI:** `devid path on` or `devid path off`. `devid path` shows whether new terminals get the commands, and lists them. It works while the daemon is stopped.
 - **TUI:** `p` on the Settings page.
 
-It adds one line, marked `# added by devid`, to `~/.zshenv` and `~/.zshrc` (with bash, to `~/.bash_profile`; on Linux with bash, to `~/.bashrc` and to `~/.bash_profile` if you have one, otherwise `~/.profile`):
+On macOS and Linux, it adds one line, marked `# added by devid`, to `~/.zshenv` and `~/.zshrc` (with bash, to `~/.bash_profile`; on Linux with bash, to `~/.bashrc` and to `~/.bash_profile` if you have one, otherwise `~/.profile`):
 
 ```sh
 export PATH="/Users/you/.devid/bin:$PATH" # added by devid
@@ -44,6 +44,8 @@ fish_add_path --global --move --path '/Users/you/.devid/bin' # added by devid
 - `~/.zshrc` keeps Devid's commands ahead of Homebrew's in a terminal. macOS reorders `PATH` after reading `~/.zshenv`, so this second line is what puts Devid first.
 - A terminal window that was open before the change keeps its old `PATH`. Open a new one, or run `exec zsh`.
 - **Remove from PATH** and `devid path off` delete only the lines Devid added.
+
+On Windows, it puts `%USERPROFILE%\.devid\bin` first in your account's own `Path`. Windows reads the system `Path` before yours, so a PHP or nginx that is installed for every user still comes first. `devid doctor` names it. Take its folder out of the system `Path`, or call Devid's PHP by version, such as `php8.5`.
 
 ## Notes
 

@@ -1,7 +1,7 @@
 ---
 title: Aplikasi dan dev server
 description: "Laravel, CodeIgniter, Node.js, Vite, Next.js dan situs statis: dideteksi per situs, dan bisa Anda ubah."
-translationOf: 'cebbb0200116'
+translationOf: '11e5bfa8eea5'
 ---
 
 Devid membaca beberapa file di folder setiap situs untuk mengenali jenisnya, lalu menyajikannya sesuai jenis itu. Situs yang tidak cocok dengan apa pun disajikan sebagai PHP, seperti sebelumnya.
@@ -26,7 +26,7 @@ Sejak 0.12.5, situs proxy baru yang port default-nya sudah dipakai situs lain me
 
 ## Cara situs disajikan [#how-a-site-is-served]
 
-- **PHP:** file `.php` diteruskan ke php-fpm; file lain disajikan apa adanya.
+- **PHP:** file `.php` diteruskan ke PHP; file lain disajikan apa adanya.
 - **Static:** hanya file, dari web root (`dist/` untuk Vite, `out/` untuk Next.js). Jika single-page app aktif, path yang tidak punya file akan memuat `index.html`.
 - **Proxy:** setiap request diteruskan ke dev server Anda di `localhost`, termasuk WebSocket (hot reload). Kalau tidak ada yang menjawab di sana, halamannya menyebutkan port mana yang perlu dijalankan, atau, [on demand](/docs/on-demand), Devid menjalankan dev server itu.
 

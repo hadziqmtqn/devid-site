@@ -1,7 +1,7 @@
 ---
 title: Perintah terminal
 description: "Jalankan PHP, Composer, WP-CLI, nginx, Caddy, Mailpit dan client database milik Devid lewat namanya, dari terminal, editor, atau skrip apa pun."
-translationOf: 'bc491a857450'
+translationOf: '5fa1cb1cb44f'
 ---
 
 Devid menyimpan perintah-perintahnya di `~/.devid/bin`. Jika folder itu ada di `PATH` Anda, terminal bisa menjalankannya lewat namanya:
@@ -29,7 +29,7 @@ Setup menaruh folder itu di `PATH` Anda. Untuk menambahkannya lagi, atau mengelu
 - **CLI:** `devid path on` atau `devid path off`. `devid path` menunjukkan apakah terminal baru mendapat perintah-perintah itu, dan menampilkan daftarnya. Perintah ini tetap bisa dipakai saat daemon berhenti.
 - **TUI:** `p` di halaman Settings.
 
-Ini menambahkan satu baris, bertanda `# added by devid`, ke `~/.zshenv` dan `~/.zshrc` (dengan bash, ke `~/.bash_profile`; di Linux dengan bash, ke `~/.bashrc` dan ke `~/.bash_profile` jika Anda punya, selain itu `~/.profile`):
+Di macOS dan Linux, ini menambahkan satu baris, bertanda `# added by devid`, ke `~/.zshenv` dan `~/.zshrc` (dengan bash, ke `~/.bash_profile`; di Linux dengan bash, ke `~/.bashrc` dan ke `~/.bash_profile` jika Anda punya, selain itu `~/.profile`):
 
 ```sh
 export PATH="/Users/you/.devid/bin:$PATH" # added by devid
@@ -45,6 +45,8 @@ fish_add_path --global --move --path '/Users/you/.devid/bin' # added by devid
 - `~/.zshrc` menjaga perintah Devid tetap di depan perintah Homebrew di terminal. macOS menyusun ulang `PATH` setelah membaca `~/.zshenv`, jadi baris kedua inilah yang menaruh Devid di depan.
 - Jendela terminal yang sudah terbuka sebelum perubahan tetap memakai `PATH` lamanya. Buka jendela baru, atau jalankan `exec zsh`.
 - **Remove from PATH** dan `devid path off` hanya menghapus baris yang ditambahkan Devid.
+
+Di Windows, ini menaruh `%USERPROFILE%\.devid\bin` paling depan di `Path` milik akun Anda sendiri. Windows membaca `Path` sistem sebelum milik Anda, jadi PHP atau nginx yang diinstal untuk semua user tetap didahulukan. `devid doctor` menyebutkannya. Keluarkan foldernya dari `Path` sistem, atau panggil PHP Devid dengan versinya, misalnya `php8.5`.
 
 ## Catatan [#notes]
 

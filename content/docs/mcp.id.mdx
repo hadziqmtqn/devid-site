@@ -1,7 +1,7 @@
 ---
 title: Agen AI (MCP)
 description: "Biarkan Claude Code, Codex, Cursor dan agen AI lain melihat site, PHP, log, database dan email Anda lewat server MCP Devid."
-translationOf: '99524a6ecdc0'
+translationOf: 'e70741773d9e'
 ---
 
 Devid tidak punya AI di dalamnya. Sejak Devid 0.24, Devid menyertakan server MCP, `devid mcp`, supaya agen coding yang sudah Anda pakai bisa melihat apa yang dilayani Devid. Agen bisa membaca URL site Anda, versi PHP dan log-nya, baris `.env` untuk database Devid, dan email yang dikirim aplikasi Anda. Kalau Anda izinkan, agen juga bisa mengubah sesuatu, misalnya melayani sebuah folder, menyalakan Xdebug atau menjalankan dev server.
@@ -21,7 +21,7 @@ devid mcp agents              # apa yang sudah ditambahkan, dan JSON untuk klien
 - Devid menjalankan perintah milik agen itu sendiri (`claude mcp add`, `codex mcp add`) dan menampilkan apa yang dijalankannya. Devid tidak pernah mengubah file agen sendiri.
 - Claude Code mendapat Devid di setiap project. Agen bekerja pada site dari folder tempat Anda membukanya.
 - Jalankan `add` lagi untuk berpindah antara hanya membaca dan `--allow-changes`.
-- Di Devid.app, halaman **AI Agents** melakukan hal yang sama: Add dan Remove untuk setiap agen, switch Allow changes, dan Copy untuk JSON aplikasi lain.
+- Di aplikasi desktop, halaman **AI Agents** melakukan hal yang sama: Add dan Remove untuk setiap agen, switch Allow changes, dan Copy untuk JSON aplikasi lain.
 
 ## Cursor, VS Code dan Claude Desktop [#cursor-vs-code-and-claude-desktop]
 
@@ -35,6 +35,7 @@ Klien-klien ini membaca sebuah file JSON. `devid mcp agents` mencetak entri untu
 }
 ```
 
+- **Di Windows,** path-nya `C:\\Users\\anda\\.devid\\bin\\devid.exe`, dengan setiap `\` ditulis dua kali untuk JSON.
 - **Cursor:** `~/.cursor/mcp.json`, atau `.cursor/mcp.json` di sebuah project.
 - **VS Code:** `.vscode/mcp.json`, di bawah `"servers"` dengan `"type": "stdio"`.
 - **Claude Desktop:** Settings › Developer › Edit Config. Claude Desktop tidak berjalan di sebuah project, jadi sebutkan nama site-nya saat bertanya.
@@ -69,7 +70,7 @@ devid mcp add claude --allow-changes
 | `mail_clear` | menghapus semua email, ditandai merusak supaya agen bertanya dulu |
 | `new_project` | membuat project, seperti `devid new` |
 
-Agen tidak bisa menghapus site, database atau akun, mematikan server database, atau melakukan apa pun yang membutuhkan password Anda. Server DBngin dan server lain di komputer Anda tidak pernah disentuh.
+Agen tidak bisa menghapus site, database atau akun, mematikan server database, atau melakukan apa pun yang membutuhkan password Anda atau administrator. Server DBngin dan server lain di komputer Anda tidak pernah disentuh.
 
 ## Menghapusnya [#remove-it]
 

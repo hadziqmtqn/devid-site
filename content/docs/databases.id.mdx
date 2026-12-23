@@ -1,10 +1,10 @@
 ---
 title: Database
 description: "MySQL, PostgreSQL dan MongoDB di komputer Anda, dengan akun dan baris .env-nya dalam satu langkah."
-translationOf: '08835b9b21b5'
+translationOf: 'a0fd7a83a8fe'
 ---
 
-Devid menjalankan MySQL, PostgreSQL dan MongoDB untuk aplikasi Anda, dari build di rilis Devid (diperiksa sha256-nya), di macOS dan Linux. Masing-masing mati sampai Anda menjalankannya. Membuat akun untuk sebuah aplikasi, atau memberi akun password baru, cukup satu langkah.
+Devid menjalankan MySQL, PostgreSQL dan MongoDB untuk aplikasi Anda, dari build di rilis Devid (diperiksa sha256-nya), di macOS, Windows dan Linux. Masing-masing mati sampai Anda menjalankannya. Membuat akun untuk sebuah aplikasi, atau memberi akun password baru, cukup satu langkah.
 
 ## Menjalankan database [#start-a-database]
 
@@ -20,7 +20,7 @@ Di aplikasi desktop: **Databases**, tab engine-nya, lalu **Start**. Di TUI: hala
 
 - **Alamat:** hanya `127.0.0.1`, di port yang biasa (3306, 5432 atau 27017) jika kosong, atau port kosong berikutnya. Port itu disimpan, jadi file `.env` Anda tetap berfungsi. `devid db port mysql 3310` memindahkannya.
 - **Kapan berjalan:** sejak pertama kali dijalankan, database ikut berjalan bersama Devid. `devid db stop` membuatnya tetap mati sampai Anda menjalankannya lagi.
-- **Memori saat diam:** MySQL sekitar 175–225 MB, PostgreSQL 11–26 MB, MongoDB 15–35 MB di macOS (140–190 MB di Linux). Jalankan hanya yang Anda pakai.
+- **Memori saat diam:** MySQL sekitar 175–225 MB, PostgreSQL 11–26 MB, MongoDB 15–35 MB di macOS (sekitar 95 MB di Windows, 140–190 MB di Linux). Jalankan hanya yang Anda pakai.
 
 ## Satu akun untuk setiap aplikasi [#an-account-for-each-app]
 
@@ -61,9 +61,9 @@ Halaman Databases punya tab untuk setiap engine.
 - **Kartu server:** versi dan alamatnya, sakelar untuk menjalankan atau menghentikannya, **Open in Terminal**, dan **⋯** berisi Restart, Copy `.env` untuk akun utama, dan Show log.
 - **Accounts:** **Copy .env** di masing-masing akun, dan **⋯** berisi Copy password, New password…, Let it make databases… dan Remove…. **Add account** menanyakan nama, database dan password-nya (dibuatkan, atau milik Anda sendiri), lalu menampilkan password dan baris `.env` untuk disalin.
 - **Settings:** port, dan seri (seri lain diunduh dulu jika perlu).
-- **Storage:** folder data, dengan Show in Finder.
+- **Storage:** folder data, dengan Show in Finder atau Explorer.
 
-**Open in Terminal** membuka `mysql`, `psql` atau `mongosh` sebagai akun utama, langsung di prompt-nya. **▾** menampilkan aplikasi terminal di Mac Anda yang bisa menjalankan file `.command`, seperti Terminal, iTerm2 atau cmux, dan aplikasi mengingat pilihan Anda. `root` MongoDB langsung login untuk Anda, tanpa menampilkan password-nya.
+**Open in Terminal** membuka `mysql`, `psql` atau `mongosh` sebagai akun utama, langsung di prompt-nya. **▾** menampilkan aplikasi terminal di Mac Anda yang bisa menjalankan file `.command`, seperti Terminal, iTerm2 atau cmux. Di PC Windows, daftarnya berisi Windows Terminal, PowerShell dan Command Prompt. Aplikasi mengingat pilihan Anda. `root` MongoDB langsung login untuk Anda, tanpa menampilkan password-nya.
 
 ## Di TUI [#in-the-tui]
 
@@ -81,6 +81,7 @@ mysqldump shop > shop.sql     # dump database shop
 
 - `mongosh` tersambung tanpa login. Jalankan `db.getSiblingDB("admin").auth("root", passwordPrompt())` lalu tempel password dari `devid db env mongodb`, atau pakai **Open in Terminal** di aplikasi.
 - Jika Anda menyebutkan host atau port, client itu tersambung ke sana, misalnya ke MySQL milik DBngin: `mysql -h 127.0.0.1 -P 3306 -u root`.
+- **Di PowerShell,** biarkan client yang membaca dan menulis file-nya, karena `>` bisa mengubah encoding-nya dan `<` tidak ada: `mysqldump shop --result-file=shop.sql` dan `mysql shop -e "source shop.sql"`, atau `pg_dump -f shop.sql shop` dan `psql -d shop -f shop.sql`.
 
 ## Versi [#versions]
 

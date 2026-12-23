@@ -1,8 +1,10 @@
 ---
 title: Instalasi
-description: "Satu perintah menginstal Devid, dengan atau tanpa aplikasi desktop."
-translationOf: 'da9fc30792fc'
+description: "Satu perintah menginstal Devid di macOS, Windows atau Linux, dengan atau tanpa aplikasi desktop."
+translationOf: 'ff59f4a176c8'
 ---
+
+## macOS [#macos]
 
 Dengan aplikasi desktop:
 
@@ -16,9 +18,29 @@ Tanpa aplikasi desktop (hanya CLI dan TUI):
 curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh
 ```
 
-Di Linux, instal dulu beberapa paket (`curl` dan `libnss3-tools` di Ubuntu; `curl`, `nss` dan `nftables` di Arch) dan jangan pakai `--gui`; [Linux](/docs/linux) menjelaskan apa saja yang dilakukan setup di sana.
+## Windows [#windows]
 
-Skrip ini mengunduh `devid`, memeriksa sha256-nya, lalu menjalankan `devid setup`. Skrip itu sendiri tidak pernah memakai sudo. Setup menampilkan setiap langkah saat menjalankannya. Di macOS, setup:
+Windows 11 di x64, di PowerShell sebagai diri Anda sendiri, bukan sebagai administrator. Dengan aplikasi desktop:
+
+```powershell
+& ([scriptblock]::Create((irm https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.ps1))) --gui
+```
+
+Tanpa aplikasi desktop:
+
+```powershell
+irm https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.ps1 | iex
+```
+
+Smart App Control harus mati. [Windows](/docs/windows) menjelaskan alasannya, dan apa saja yang dilakukan setup di sana.
+
+## Linux [#linux]
+
+Instal dulu beberapa paket (`curl` dan `libnss3-tools` di Ubuntu; `curl`, `nss` dan `nftables` di Arch), lalu pakai perintah macOS tanpa aplikasi desktop. [Linux](/docs/linux) memuat perintah untuk keduanya, dan apa saja yang dilakukan setup di sana.
+
+## Apa yang dilakukan setup [#what-setup-does]
+
+Skrip ini mengunduh `devid`, memeriksa sha256-nya, lalu menjalankan `devid setup`. Skrip itu sendiri tidak pernah memakai sudo atau hak administrator. Setup menampilkan setiap langkah saat menjalankannya. Di macOS, setup:
 
 1. Menyalin `devid` ke `~/.devid/bin`, dan menambahkan perintah `php`, `composer`, `php8.3`–`php8.6`, `nginx`, `caddy` dan `mailpit` di sana (lihat [Perintah terminal](/docs/terminal)).
 2. Menaruh `~/.devid/bin` paling depan di `PATH` Anda, di `~/.zshenv` dan `~/.zshrc`.
@@ -31,9 +53,13 @@ Skrip ini mengunduh `devid`, memeriksa sha256-nya, lalu menjalankan `devid setup
 6. Mengunduh PHP 8.5 dan nginx (keduanya diperiksa sha256-nya), kecuali jika PHP atau web server sudah terinstal.
 7. Dengan `--gui`, menginstal Devid.app ke `~/Applications` (diperiksa sha256-nya).
 
-Untuk melihat langkah-langkahnya tanpa mengubah apa pun, jalankan `devid setup --dry-run`. Untuk menginstal versi Devid tertentu, jalankan `DEVID_VERSION=0.7.0 sh install.sh`.
+Untuk melihat langkah-langkahnya tanpa mengubah apa pun, jalankan `devid setup --dry-run`.
 
-Untuk memilih versi PHP dan web server, berikan opsi ke setup. Dengan skrip instalasi, taruh opsi itu setelah `sh -s --`:
+Untuk menginstal versi Devid tertentu, jalankan `DEVID_VERSION=0.7.0 sh install.sh`. Di Windows, jalankan `$env:DEVID_VERSION = '0.25.0'` sebelum perintah instalasinya.
+
+## Opsi setup [#setup-options]
+
+Untuk memilih versi PHP dan web server, berikan opsi ke setup. Dengan skrip instalasi, taruh opsi itu setelah `sh -s --`, atau di Windows setelah atau sebagai pengganti `--gui`:
 
 ```sh
 curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh -s -- --php 8.3 --server caddy
@@ -44,4 +70,4 @@ devid setup --no-php --no-server    # hanya bagian sistem; PHP dan server diinst
 
 Anda bisa menambah atau mengganti versi PHP dan web server kapan saja (lihat [PHP](/docs/php) dan [Web server dan layanan](/docs/web-servers)).
 
-Buka terminal baru setelah setup supaya `php`, `composer` dan perintah lainnya berasal dari Devid. Settings › Terminal di aplikasi, atau `devid path on`, menambahkan baris `PATH` itu lagi kalau Anda pernah menghapusnya.
+Buka terminal baru setelah setup supaya `php`, `composer` dan perintah lainnya berasal dari Devid. Settings › Terminal di aplikasi, atau `devid path on`, menambahkan Devid ke `PATH` Anda lagi kalau Anda pernah menghapusnya.
