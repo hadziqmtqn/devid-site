@@ -1,7 +1,7 @@
 ---
 title: Uninstal
 description: "Membatalkan setup, dengan atau tanpa data Anda."
-translationOf: 'bac924284b16'
+translationOf: '3cf51f8d52ca'
 ---
 
 ```sh
@@ -15,7 +15,7 @@ Uninstall menghentikan database Devid. `--purge` menyimpan `~/.devid/data`, temp
 
 Di macOS, uninstall membatalkan pengaturan sistem (dengan sudo), menghapus LaunchAgent, baris `PATH` (di `~/.zshenv` dan `~/.zshrc`, atau `devid.fish` milik fish) dan Devid.app, serta menghapus `~/.devid/bin`.
 
-Di Windows, uninstall meminta administrator sekali (UAC) dan menghapus aturan DNS, certificate authority Devid, layanan `DevidShutdown` dan task latar belakangnya. Setelah itu, uninstall mengeluarkan folder Devid dari `Path` Anda, menghapus aplikasi beserta shortcut-nya di menu Start, dan menghapus `%USERPROFILE%\.devid\bin`.
+Di Windows, uninstall meminta administrator sekali (UAC) dan menghapus aturan DNS, certificate authority Devid, layanan `DevidShutdown` dan task latar belakangnya. Setelah itu, uninstall mengeluarkan folder Devid dari `Path` Anda, menghapus aplikasi beserta shortcut-nya di menu Start, dan menghapus `%USERPROFILE%\.devid\bin`. Windows tidak bisa menghapus program yang sedang berjalan, jadi `devid.exe` yang mengerjakan semua ini pindah ke folder sementara Anda, dan uninstall menampilkan lokasinya.
 
 Di Linux, uninstall membatalkan pengaturan sistem dengan sudo. Jika setup pernah menyalakan systemd-resolved (Arch dengan NetworkManager), uninstall mengembalikan `/etc/resolv.conf` dan mematikan systemd-resolved lagi. Setelah itu, uninstall menghapus certificate authority Devid dari database Chrome dan dari setiap profil Firefox, systemd user unit, dan baris `PATH` (di `~/.bashrc`, `~/.bash_profile` dan `~/.profile`, serta `~/.config/fish/conf.d/devid.fish` milik fish), lalu menghapus `~/.devid/bin`.
 
