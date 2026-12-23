@@ -1,7 +1,7 @@
 ---
 title: Ekstensi PHP
 description: "Ekstensi yang sudah di-build dari katalog Devid, dan ekstensi mana yang bisa ditambahkan."
-translationOf: '98628b44269d'
+translationOf: '3dc644f0c4ed'
 ---
 
 ```sh
@@ -22,14 +22,16 @@ Di TUI: halaman PHP, `enter` pada sebuah versi, lalu **Extensions…**: `space` 
 |---|---|
 | apcu | Juga aktif di CLI (`apc.enable_cli=1`). |
 | igbinary | Opsi serializer untuk Redis dan cache Laravel. PHP 8.5 mendapat 3.2.17RC1, satu-satunya rilis igbinary yang mendukungnya; 8.3 dan 8.4 mendapat 3.2.16 yang stabil. |
-| imagick | JPEG, PNG, GIF, WebP, AVIF, JPEG XL, TIFF dan SVG; HEIC bisa dibaca tetapi tidak bisa ditulis. PDF tidak bisa dibaca (butuh Ghostscript). Gradien SVG dalam satuan `objectBoundingBox`, yang menjadi default SVG, tidak digambar dengan benar ([ImageMagick#9093](https://github.com/ImageMagick/ImageMagick/issues/9093)). Di macOS dan Linux, teks memakai font yang ada di sistem. |
+| imagick | JPEG, PNG, GIF, WebP, AVIF, JPEG XL, TIFF dan SVG; HEIC bisa dibaca tetapi tidak bisa ditulis. PDF tidak bisa dibaca (butuh Ghostscript). Gradien SVG dalam satuan `objectBoundingBox`, yang menjadi default SVG, tidak digambar dengan benar ([ImageMagick#9093](https://github.com/ImageMagick/ImageMagick/issues/9093)). Teks memakai font yang ada di sistem. |
 | ldap | Dari source PHP sendiri, dengan OpenLDAP di dalamnya. |
 | memcached | Dengan libmemcached di dalamnya. Serializer: milik PHP dan JSON, ditambah session handler. Serializer igbinary dan msgpack tidak disertakan, supaya memcached tidak bergantung pada keduanya untuk dimuat lebih dulu. |
 | mongodb | Membawa OpenSSL sendiri. |
 | msgpack | Opsi serializer untuk Redis. |
 | swoole | Untuk CLI (`php artisan octane:start`). TLS, HTTP/2, brotli, async DNS dan coroutine curl hook. Tidak mengubah cara php-fpm menyajikan situs `.test`. |
 
-Di macOS, TLS di mongodb dan ldap memercayai sertifikat sistem. Untuk server dengan sertifikat `.test` dari Devid, berikan `tlsCAFile` (mongodb) atau `LDAP_OPT_X_TLS_CACERTFILE` (ldap) yang menunjuk ke `~/.devid/ca/cacert.pem`.
+Di macOS dan Windows, TLS di mongodb dan ldap memercayai sertifikat sistem. Di Windows, sertifikat `.test` dari Devid juga dipercaya. Di macOS dan Linux, untuk server dengan sertifikat `.test` dari Devid, berikan `tlsCAFile` (mongodb) atau `LDAP_OPT_X_TLS_CACERTFILE` (ldap) yang menunjuk ke `~/.devid/ca/cacert.pem`.
+
+Kalau di Windows Anda punya `C:\openldap\sysconf\ldap.conf` sendiri, ldap mengambil sertifikatnya dari file itu.
 
 ## Ekstensi mana yang bisa ditambahkan [#which-extensions-can-be-added]
 
