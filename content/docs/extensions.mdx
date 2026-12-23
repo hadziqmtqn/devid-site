@@ -5,30 +5,30 @@ description: "Prebuilt extensions from Devid's catalog, and which ones can be ad
 
 ```sh
 devid php ext available 8.4                 # what the catalog offers for PHP 8.4
-devid php ext install 8.4 imagick igbinary # one or more; php-fpm restarts once
+devid php ext install 8.4 imagick igbinary # one or more; PHP restarts once
 devid php ext list 8.4                      # bundled, Xdebug/pcov, and installed catalog extensions
 devid php ext remove 8.4 imagick
 ```
 
 In the TUI: PHP page, `enter` on a version, then **Extensions…**: `space` ticks, `enter` on the Install button installs, `r` removes. In the desktop app: PHP, then **Extensions** on a version.
 
-**The catalog** for PHP 8.3, 8.4 and 8.5: apcu, igbinary, imagick, ldap, memcached, mongodb, msgpack and swoole. For PHP 8.6: imagick, ldap and mongodb so far. apcu, igbinary, memcached, msgpack and swoole follow once their own releases support 8.6.
-- Each comes only from Devid's releases. It is built in CI from its official source for that exact PHP release, and its checksum is verified before install. Nothing is compiled on your Mac.
-- `install` checks that the extension loads in `php` and `php-fpm` before it restarts php-fpm. If it does not load, nothing changes and the sites keep running. Several extensions install in one go, with a single php-fpm restart.
+**The catalog** for PHP 8.3, 8.4 and 8.5: apcu, igbinary, imagick, ldap, memcached, mongodb, msgpack and swoole. For PHP 8.6: imagick, ldap and mongodb so far. apcu, igbinary, memcached, msgpack and swoole follow once their own releases support 8.6. Windows has no memcached and no swoole, and for PHP 8.6 no mongodb yet.
+- Each comes only from Devid's releases. It is built in CI from its official source for that exact PHP release, and its checksum is verified before install. Nothing is compiled on your computer.
+- `install` checks that the extension loads in `php` and in `php-fpm` (on Windows `php-cgi`) before it restarts PHP. If it does not load, nothing changes and the sites keep running. Several extensions install in one go, with a single restart.
 - `devid update` updates them together with PHP. `devid doctor` reports one that no longer loads.
 
 | Extension | Notes |
 |---|---|
 | apcu | Also on in the CLI (`apc.enable_cli=1`). |
 | igbinary | Laravel's Redis and cache serializer option. PHP 8.5 gets 3.2.17RC1, the only igbinary release that supports it; 8.3 and 8.4 get the stable 3.2.16. |
-| imagick | JPEG, PNG, GIF, WebP, AVIF, JPEG XL, TIFF and SVG; HEIC can be read but not written. PDF cannot be read (that needs Ghostscript). SVG gradients in `objectBoundingBox` units, SVG's default, are not drawn correctly ([ImageMagick#9093](https://github.com/ImageMagick/ImageMagick/issues/9093)). Text uses macOS fonts. |
+| imagick | JPEG, PNG, GIF, WebP, AVIF, JPEG XL, TIFF and SVG; HEIC can be read but not written. PDF cannot be read (that needs Ghostscript). SVG gradients in `objectBoundingBox` units, SVG's default, are not drawn correctly ([ImageMagick#9093](https://github.com/ImageMagick/ImageMagick/issues/9093)). On macOS and Linux, text uses fonts that come with the system. |
 | ldap | From PHP's own source, with OpenLDAP built in. |
 | memcached | libmemcached built in. Serializers: PHP's and JSON, plus the session handler. The igbinary and msgpack serializers are left out, so memcached does not depend on loading those first. |
 | mongodb | Carries its own OpenSSL. |
 | msgpack | Redis serializer option. |
 | swoole | For the CLI (`php artisan octane:start`). TLS, HTTP/2, brotli, async DNS and the coroutine curl hook. It does not change how php-fpm serves `.test` sites. |
 
-TLS in mongodb and ldap trusts the macOS system certificates. For a server with a Devid `.test` certificate, pass `tlsCAFile` (mongodb) or `LDAP_OPT_X_TLS_CACERTFILE` (ldap) pointing at `~/.devid/ca/cacert.pem`.
+On macOS, TLS in mongodb and ldap trusts the system's certificates. For a server with a Devid `.test` certificate, pass `tlsCAFile` (mongodb) or `LDAP_OPT_X_TLS_CACERTFILE` (ldap) pointing at `~/.devid/ca/cacert.pem`.
 
 ## Which extensions can be added
 

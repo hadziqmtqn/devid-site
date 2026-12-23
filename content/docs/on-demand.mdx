@@ -34,7 +34,7 @@ It works for proxy sites, such as Next.js, Nuxt, Vite and Node.js servers (see [
 - After the set minutes with no requests and no open connection to the dev server. An open tab keeps its hot-reload WebSocket open, so the site stays awake while you have it open. The check runs every 30 s, so the stop can come up to 30 s later.
 - **Stop** (`devid cmd stop`, the app or the TUI) puts it to sleep at once; the next visit starts it again.
 - It never starts at login. An update's restart leaves it asleep, while other running commands start again.
-- `devid cmd`, `devid sites` and `devid status` say whether it sleeps or runs, and the menu-bar icon counts sleeping sites.
+- `devid cmd`, `devid sites` and `devid status` say whether it sleeps or runs, and the app's icon counts sleeping sites.
 
 ## Things to know
 

@@ -1,0 +1,118 @@
+---
+title: Windows
+description: "Devid di Windows 11: cara menginstalnya, apa yang diubah setup, kapan Devid berjalan, dan apa yang berbeda dari macOS."
+translationOf: '6daea955b5af'
+---
+
+Devid berjalan di Windows 11 di x64 (Intel atau AMD, 64-bit) sejak versi 0.25, dengan command line, [TUI](/docs/tui) dan [aplikasi desktop](/docs/desktop-app). Devid langsung menjalankan program Windows: tanpa WSL, tanpa Docker dan tanpa mesin virtual.
+
+Sebelum setiap rilis, Devid menjalani instalasi, setup, satu situs lewat HTTPS, satu database, self-update dan uninstall di runner Windows milik GitHub. Devid diuji secara manual di Windows 11 lewat command line, dan di Windows Server 2025 juga dengan aplikasi desktop.
+
+## Instalasi [#install]
+
+Buka PowerShell sebagai diri Anda sendiri, bukan sebagai administrator. Windows PowerShell 5.1, yang sudah ada di Windows, dan PowerShell 7 sama-sama bisa dipakai.
+
+Dengan aplikasi desktop:
+
+```powershell
+& ([scriptblock]::Create((irm https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.ps1))) --gui
+```
+
+Hanya command line dan TUI:
+
+```powershell
+irm https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.ps1 | iex
+```
+
+Bentuk pertama juga menerima [opsi setup](/docs/install#setup-options) lainnya sebagai pengganti `--gui`, misalnya `--php 8.3 --server caddy`.
+
+Skrip ini mengunduh `devid.exe`, memeriksa sha256-nya, lalu menjalankan `devid setup`. Setup meminta hak administrator ke Windows satu kali, lewat User Account Control (UAC). Dari akun standar, permintaan itu membutuhkan nama dan password seorang administrator.
+
+Lalu sajikan proyek Anda:
+
+```powershell
+devid park ~\Projects
+devid doctor
+```
+
+Jendela PowerShell yang Anda pakai untuk menginstal langsung mengenali perintah-perintahnya. Buka ulang terminal lain dan editor Anda untuk memakainya di sana.
+
+## Smart App Control [#smart-app-control]
+
+Devid butuh Smart App Control dalam keadaan **mati**. Fitur itu memblokir program baru yang tidak punya tanda tangan, termasuk Devid dan `php.exe` dari proyek PHP sendiri, dengan pesan "An Application Control policy has blocked this file".
+
+Untuk melihat statusnya, buka Windows Security, lalu **App & browser control**, lalu **Smart App Control settings**. Sering kali fitur ini sudah mati: Windows mematikannya sendiri untuk orang yang pekerjaannya akan terganggu, misalnya developer.
+
+Fitur ini melindungi PC Anda dari program yang tidak dikenal dan tidak punya pengecualian per aplikasi, jadi keputusan untuk mematikannya ada di tangan Anda. Dengan pembaruan Windows yang baru, Anda bisa menyalakannya lagi nanti; tanpa itu, Windows perlu di-reset atau diinstal ulang. Lihat [FAQ Smart App Control](https://support.microsoft.com/en-us/windows/smart-app-control-frequently-asked-questions-285ea03d-fa88-4d56-882e-6698afdb7003) dari Microsoft.
+
+Microsoft Defender bisa tetap menyala. Setiap rilis dipindai dengannya sebelum diterbitkan.
+
+## Apa yang diubah setup [#what-setup-changes]
+
+Sebagai user Anda:
+
+- `%USERPROFILE%\.devid`, dengan `devid.exe`, `php.exe`, `composer.exe` dan [perintah terminal](/docs/terminal) lain di folder `bin`-nya.
+- Folder `bin` itu, paling depan di `Path` milik Anda sendiri.
+- Dengan `--gui`, aplikasinya di `%LOCALAPPDATA%\Programs\Devid` dan shortcut-nya di menu Start.
+
+Dengan persetujuan administrator, sekali:
+
+- Aturan di name resolution policy (NRPT) Windows yang mengirim pencarian di bawah `.test` ke DNS Devid di `127.0.0.1`, dan tidak ada yang lain.
+- Certificate authority Devid, di penyimpanan Trusted Root milik komputer. CA ini hanya bisa menandatangani sertifikat untuk `.test` (lihat [HTTPS](/docs/https)).
+- `DevidShutdown`, layanan kecil di `%ProgramFiles%\Devid`. Layanan ini meminta Devid menghentikan database Anda dengan bersih sebelum Windows dimatikan, dan berjalan sebagai akun `LocalService` yang haknya terbatas.
+- Task di Task Scheduler yang menjalankan Devid saat boot. Akun standar mendapat task yang berjalan saat login sebagai gantinya, yang tidak butuh persetujuan (lihat [Kapan Devid berjalan](#when-devid-runs)).
+
+Windows Firewall tidak perlu diubah: Devid hanya mendengarkan di `127.0.0.1`.
+
+`devid setup --dry-run` menampilkan langkah-langkahnya tanpa mengubah apa pun, dan `devid uninstall` membatalkan semuanya (lihat [Uninstal](/docs/uninstall)).
+
+## Kapan Devid berjalan [#when-devid-runs]
+
+| Akun Anda | Devid berjalan |
+|---|---|
+| Administrator | Dari boot sampai komputer dimatikan, sebelum Anda login dan setelah Anda logout |
+| Standar | Dari login sampai logout. Database lalu berakhir tanpa dihentikan dengan bersih, dan memulihkan diri saat dijalankan berikutnya |
+
+Untuk administrator, Devid berjalan di latar belakang tanpa login Anda. Windows lalu tidak memberinya akses ke network share, mapped drive, atau file yang dienkripsi dengan EFS, jadi simpan proyek Anda di disk lokal.
+
+`devid daemon stop` menghentikan Devid sampai Anda menjalankan `devid setup` lagi.
+
+Hanya satu akun Windows per PC yang bisa memakai Devid, karena setiap akun akan butuh port yang sama.
+
+## Port [#ports]
+
+Di Windows tidak ada pengalihan port: web server mendengarkan langsung di `127.0.0.1:80` dan `127.0.0.1:443`, dan DNS Devid di `127.0.0.1:53`.
+
+Jika program lain memakai port 80 atau 443, setup menyebutkan program mana, memindahkan port itu ke 8088 atau 8443, lalu melanjutkan. Port 80 sering dipakai oleh `System` (proses 4), yaitu layanan web milik Windows sendiri, misalnya dengan IIS. HTTPS di port 443 tetap berjalan seperti biasa, jadi buka situs Anda dengan `https://`. Jika port 443 yang harus pindah, alamatnya memuat port barunya: `https://hello.test:8443`.
+
+Untuk kembali setelah port itu kosong, atur `http_port = 80` atau `https_port = 443` di `%USERPROFILE%\.devid\config.toml`, lalu jalankan `devid setup` lagi.
+
+## PHP di Windows [#php-on-windows]
+
+- PHP berasal dari build Windows milik proyek PHP sendiri (x64, non-thread-safe).
+- Windows tidak punya php-fpm. Devid menjalankan `php-cgi` saat ada request, sampai empat per versi, dan menghentikannya setelah 10 detik tanpa request.
+- [Ekstensi bawaan](/docs/extensions)-nya sama seperti di macOS dan Linux, kecuali `pcntl` dan `posix`, yang hanya ada di Unix. Laravel Horizon membutuhkannya, jadi jalankan `php artisan queue:work` sebagai gantinya.
+- Xdebug dan PCOV tersedia untuk 8.3, 8.4 dan 8.5. PHP 8.6 punya PCOV; Xdebug belum punya build Windows untuk versi itu.
+- Halaman pertama sebuah aplikasi besar bisa lambat setelah Windows dinyalakan ulang, karena Microsoft Defender memeriksa setiap file yang dibuka PHP. Dev Drive membantu: lihat [Halaman pertama lambat di Windows](/docs/troubleshooting#slow-first-page-on-windows).
+
+## Perintah dan terminal [#commands-and-the-terminal]
+
+- [Perintah](/docs/commands) sebuah situs berjalan di `cmd.exe`, dengan environment variable akun Anda. **Stop** langsung mengakhiri perintah itu dan semua yang dijalankannya.
+- Devid memakai `node` di `Path` Anda. Devid tidak membaca folder nvm-windows untuk versi per situs.
+- Jika Devid berjalan sejak boot, perintah-perintahnya tidak bisa menampilkan jendela atau mengajukan pertanyaan di desktop Anda. Jalankan perintah seperti itu di terminal Anda sendiri.
+- Perintah-perintahnya bisa dipakai di PowerShell, Command Prompt dan Windows Terminal. Di Windows PowerShell 5.1, biarkan client database yang menulis file-nya: `mysqldump shop --result-file=shop.sql` dan `pg_dump -f shop.sql shop`. `>` akan menyimpan dump sebagai UTF-16, yang tidak bisa dibaca lagi oleh `mysql` dan `psql`.
+
+## Browser [#browsers]
+
+Edge, Chrome dan Firefox 120 atau lebih baru membaca penyimpanan sertifikat Windows, jadi browser itu memercayai situs Anda tanpa langkah tambahan.
+
+- **Firefox** dengan DNS over HTTPS di Max Protection tidak menanyakan nama ke Windows. Buka `about:config` dan tambahkan `test` ke `network.trr.excluded-domains`.
+- **`nslookup`** punya resolver sendiri dan tidak menemukan nama `.test`. Pakai `Resolve-DnsName hello.test` di PowerShell.
+- Di PC yang tergabung dalam domain perusahaan, Group Policy bisa menggantikan aturan DNS Devid. `devid doctor` memberi tahu jika itu terjadi.
+
+## Belum tersedia di Windows [#not-on-windows-yet]
+
+- Apache. Pakai nginx, yang menjadi default, atau Caddy.
+- Ekstensi `memcached` dan `swoole`, yang tidak punya build Windows di katalog Devid.
+- Windows 10, dan Windows di Arm.
+- Program di dalam WSL: membuka situs `.test` dari sana belum diuji.

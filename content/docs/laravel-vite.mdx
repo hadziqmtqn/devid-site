@@ -5,7 +5,7 @@ description: "Vite started from Devid serves HTTPS with the site's certificate, 
 
 From 0.18.0, a Laravel site's Vite dev server serves HTTPS with the site's certificate when Devid starts it. Safari then loads the page's scripts and CSS from Vite, with hot reload.
 
-laravel-vite-plugin writes Vite's address to `public/hot`, and Laravel's `@vite` tags load the page's scripts and CSS from there. Without a certificate that address is plain HTTP, such as `http://[::1]:5173`. Chrome and Firefox let an `https://` page load from it, because it is on your Mac. Safari blocks it, so the page shows up without scripts and CSS.
+laravel-vite-plugin writes Vite's address to `public/hot`, and Laravel's `@vite` tags load the page's scripts and CSS from there. Without a certificate that address is plain HTTP, such as `http://[::1]:5173`. Chrome and Firefox let an `https://` page load from it, because it is on your computer. Safari blocks it, so the page shows up without scripts and CSS.
 
 ## Set it up
 
@@ -57,5 +57,5 @@ VITE_DEV_SERVER_CERT=/Users/<you>/.devid/certs/shop.test.crt
 - A project that sets `VITE_DEV_SERVER_KEY` or `VITE_DEV_SERVER_CERT` itself keeps its own.
 - Devid renews a site's certificate at the same path. A Vite that runs across a renewal keeps the old certificate until it restarts.
 - Vite cannot start [on demand](/docs/on-demand) for a Laravel site: the browser talks to Vite directly, not through the site.
-- **Sharing:** a visitor's page would still load its scripts from the Vite on your Mac. Before you [share](/docs/tunnels) the site, stop Vite, which removes `public/hot`, and run `npm run build`.
+- **Sharing:** a visitor's page would still load its scripts from the Vite on your computer. Before you [share](/docs/tunnels) the site, stop Vite, which removes `public/hot`, and run `npm run build`.
 - Devid looks only for laravel-vite-plugin in `package.json`. Vite in a Symfony or WordPress project reads its own settings.

@@ -1,12 +1,12 @@
 ---
 title: Laravel dan Vite
 description: "Vite yang dijalankan dari Devid menyajikan HTTPS dengan sertifikat situs, sehingga halaman Laravel juga memuat skrip dan CSS-nya di Safari."
-translationOf: '921d844b1b4c'
+translationOf: '583e33fdaa69'
 ---
 
 Sejak 0.18.0, dev server Vite situs Laravel menyajikan HTTPS dengan sertifikat situs jika Devid yang menjalankannya. Safari lalu memuat skrip dan CSS halaman dari Vite, lengkap dengan hot reload.
 
-laravel-vite-plugin menulis alamat Vite ke `public/hot`, dan tag `@vite` Laravel memuat skrip dan CSS halaman dari sana. Tanpa sertifikat, alamat itu berupa HTTP biasa, seperti `http://[::1]:5173`. Chrome dan Firefox mengizinkan halaman `https://` memuat dari alamat itu, karena alamatnya ada di Mac Anda. Safari memblokirnya, sehingga halaman tampil tanpa skrip dan CSS.
+laravel-vite-plugin menulis alamat Vite ke `public/hot`, dan tag `@vite` Laravel memuat skrip dan CSS halaman dari sana. Tanpa sertifikat, alamat itu berupa HTTP biasa, seperti `http://[::1]:5173`. Chrome dan Firefox mengizinkan halaman `https://` memuat dari alamat itu, karena alamatnya ada di komputer Anda. Safari memblokirnya, sehingga halaman tampil tanpa skrip dan CSS.
 
 ## Menyiapkannya [#set-it-up]
 
@@ -58,5 +58,5 @@ VITE_DEV_SERVER_CERT=/Users/<you>/.devid/certs/shop.test.crt
 - Proyek yang mengatur `VITE_DEV_SERVER_KEY` atau `VITE_DEV_SERVER_CERT` sendiri tetap memakai miliknya.
 - Devid memperbarui sertifikat situs di path yang sama. Vite yang tetap berjalan melewati pembaruan itu memakai sertifikat lama sampai dijalankan ulang.
 - Vite tidak bisa dijalankan [on demand](/docs/on-demand) untuk situs Laravel: browser berbicara langsung dengan Vite, bukan lewat situs.
-- **Berbagi:** halaman pengunjung tetap akan memuat skripnya dari Vite di Mac Anda. Sebelum Anda [membagikan](/docs/tunnels) situs, hentikan Vite, yang akan menghapus `public/hot`, lalu jalankan `npm run build`.
+- **Berbagi:** halaman pengunjung tetap akan memuat skripnya dari Vite di komputer Anda. Sebelum Anda [membagikan](/docs/tunnels) situs, hentikan Vite, yang akan menghapus `public/hot`, lalu jalankan `npm run build`.
 - Devid hanya mencari laravel-vite-plugin di `package.json`. Vite di proyek Symfony atau WordPress membaca pengaturannya sendiri.

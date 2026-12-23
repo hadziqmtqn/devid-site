@@ -1,7 +1,7 @@
 ---
 title: Proyek baru
 description: "Buat proyek Laravel, WordPress, Symfony, CodeIgniter atau Node.js dengan alat resmi framework-nya, langsung disajikan di https://<name>.test."
-translationOf: '5433a33ecaca'
+translationOf: '29db6c15ff5e'
 ---
 
 `devid new` membuat proyek dengan alat pembuat resmi framework-nya, misalnya Composer untuk Laravel atau `create-next-app` untuk Next.js, dengan opsi tetap sehingga tidak ada pertanyaan untuk Anda. Devid menaruh proyek itu di folder yang Anda park dan menyajikannya di `https://<name>.test` begitu siap, lengkap dengan database, `.env` dan dev server-nya.
@@ -17,7 +17,7 @@ devid new next web                     # Next.js; kunjungan pertama menjalankan 
 devid new                              # daftar template, dan apa yang kurang di komputer Anda
 ```
 
-Di aplikasi desktop: **Sites**, **+**, **New project…** (atau `⌘N`). Di TUI: `n` di halaman Sites.
+Di aplikasi desktop: **Sites**, **+**, **New project…** (atau `⌘N`, di Windows `Ctrl+N`). Di TUI: `n` di halaman Sites.
 
 - **Nama** proyek menjadi nama foldernya dan alamatnya, `<name>.test`: huruf kecil, angka dan `-`, diawali huruf, paling banyak 32 karakter.
 - **Folder:** `<name>` di folder park pertama Anda. Kalau belum ada folder yang di-park, CLI menawarkan untuk membuat `~/Sites` dan mem-park-nya. `--path ~/code/shop` menaruh proyek di folder lain, yang di-link oleh Devid.
@@ -74,7 +74,7 @@ devid new wordpress blog
 devid new next web
 ```
 
-- **Node.js** adalah milik Anda sendiri: default nvm (`.nvmrc` bisa memilih versi lain), atau `node` di `PATH` Anda. Setiap template butuh versi yang disebutkan framework-nya, dan `devid new` tanpa template memberi tahu jika versi Anda terlalu lama atau tidak ada.
+- **Node.js** adalah milik Anda sendiri: default nvm (`.nvmrc` bisa memilih versi lain), atau `node` di `PATH` Anda. Di Windows selalu `node` di `PATH` Anda. Setiap template butuh versi yang disebutkan framework-nya, dan `devid new` tanpa template memberi tahu jika versi Anda terlalu lama atau tidak ada.
 - **Paket** diinstal dengan npm.
 - **Penyajian:** situs di-proxy ke dev server proyeknya, di port yang biasa dipakai framework itu (5173, 3000 atau 4321) atau port kosong berikutnya. Kunjungan pertama ke `https://web.test` menjalankan `npm run dev`, dan Devid menghentikannya setelah situs itu tidak dipakai (lihat [Dev server on demand](/docs/on-demand)). Hot reload berjalan lewat `https://web.test`.
 - `devid cmd` di folder itu menampilkan perintah `dev`, dan `devid cmd stop web dev` menghentikannya.
@@ -91,11 +91,11 @@ devid new laravel shop --kit vue
 
 ## Di aplikasi desktop [#in-the-desktop-app]
 
-**Sites**, lalu **+**, lalu **New project…**. `⌘N` membukanya dari halaman mana pun.
+**Sites**, lalu **+**, lalu **New project…**. `⌘N`, atau `Ctrl+N` di Windows, membukanya dari halaman mana pun.
 
 - **Formulir:** daftar template, nama beserta alamat yang didapatnya, folder (folder yang di-park, `~/Sites` yang dibuat dan di-park aplikasi untuk Anda, atau folder lain pilihan Anda), dan opsi template: versi PHP, starter kit dan database. Di bawahnya, satu baris untuk setiap hal yang disiapkan Devid, seperti "MySQL is off: Devid starts it first".
 - **Create** menampilkan setiap langkah dengan waktu yang dibutuhkannya dan baris terakhir log-nya. **Hide** membiarkannya tetap berjalan, dan sebuah pemberitahuan muncul saat selesai.
-- **Siap:** alamat, folder dengan Show in Finder dan Open in Terminal, akun database dengan **Copy password** dan **Copy .env**, dan untuk WordPress, login admin yang ditampilkan sekali.
+- **Siap:** alamat, folder dengan Show in Finder (atau Explorer) dan Open in Terminal, akun database dengan **Copy password** dan **Copy .env**, dan untuk WordPress, login admin yang ditampilkan sekali.
 
 ## Di TUI [#in-the-tui]
 
@@ -106,11 +106,11 @@ devid new laravel shop --kit vue
 Devid berhenti di langkah yang gagal, menyebutkan apa yang salah dan di mana log-nya, dan membiarkan apa yang sudah dibuatnya: foldernya, dan akun database jika Devid sempat membuatnya. Pesannya menyebutkan keduanya, beserta perintah untuk menghapusnya:
 
 ```sh
-rm -rf ~/Sites/shop                    # foldernya
+rm -rf ~/Sites/shop                    # foldernya; di PowerShell: rm -r -fo ~\Sites\shop
 devid db user remove mysql shop        # akunnya; database-nya tetap ada
 devid logs new-shop.log -n 50          # baris terakhir output alat-alatnya
 ```
 
-- **Node.js terlalu lama atau tidak ada:** instal yang lebih baru (dengan nvm: `nvm install --lts`), lalu coba lagi. Starter kit dan template Node.js membutuhkannya; template lain tidak.
+- **Node.js terlalu lama atau tidak ada:** instal yang lebih baru (dengan nvm: `nvm install --lts`; di Windows dari [nodejs.org](https://nodejs.org)), lalu coba lagi. Starter kit dan template Node.js membutuhkannya; template lain tidak.
 - **Sudah ada situs dengan nama itu, atau foldernya tidak kosong:** pilih nama lain, atau pakai `--path`.
 - **PHP belum terinstal:** `devid php install 8.5`.

@@ -1,35 +1,35 @@
 ---
 title: Ekstensi PHP
 description: "Ekstensi yang sudah di-build dari katalog Devid, dan ekstensi mana yang bisa ditambahkan."
-translationOf: '4d8eea7bb626'
+translationOf: '98628b44269d'
 ---
 
 ```sh
 devid php ext available 8.4                 # apa yang ditawarkan katalog untuk PHP 8.4
-devid php ext install 8.4 imagick igbinary # satu atau lebih; php-fpm di-restart sekali
+devid php ext install 8.4 imagick igbinary # satu atau lebih; PHP di-restart sekali
 devid php ext list 8.4                      # ekstensi bawaan, Xdebug/pcov, dan ekstensi katalog yang terinstal
 devid php ext remove 8.4 imagick
 ```
 
 Di TUI: halaman PHP, `enter` pada sebuah versi, lalu **Extensions…**: `space` mencentang, `enter` pada tombol Install menginstal, `r` menghapus. Di aplikasi desktop: PHP, lalu **Extensions** pada sebuah versi.
 
-**Katalog** untuk PHP 8.3, 8.4 dan 8.5: apcu, igbinary, imagick, ldap, memcached, mongodb, msgpack dan swoole. Untuk PHP 8.6: sejauh ini imagick, ldap dan mongodb. apcu, igbinary, memcached, msgpack dan swoole menyusul setelah rilis mereka sendiri mendukung 8.6.
-- Setiap ekstensi hanya berasal dari rilis Devid. Ekstensi itu di-build di CI dari source resminya untuk rilis PHP yang persis sama, dan checksum-nya diverifikasi sebelum diinstal. Tidak ada yang dikompilasi di Mac Anda.
-- `install` memeriksa bahwa ekstensinya bisa dimuat di `php` dan `php-fpm` sebelum me-restart php-fpm. Kalau tidak bisa dimuat, tidak ada yang berubah dan situs tetap berjalan. Beberapa ekstensi bisa diinstal sekaligus, dengan satu kali restart php-fpm.
+**Katalog** untuk PHP 8.3, 8.4 dan 8.5: apcu, igbinary, imagick, ldap, memcached, mongodb, msgpack dan swoole. Untuk PHP 8.6: sejauh ini imagick, ldap dan mongodb. apcu, igbinary, memcached, msgpack dan swoole menyusul setelah rilis mereka sendiri mendukung 8.6. Di Windows tidak ada memcached dan swoole, dan untuk PHP 8.6 belum ada mongodb.
+- Setiap ekstensi hanya berasal dari rilis Devid. Ekstensi itu di-build di CI dari source resminya untuk rilis PHP yang persis sama, dan checksum-nya diverifikasi sebelum diinstal. Tidak ada yang dikompilasi di komputer Anda.
+- `install` memeriksa bahwa ekstensinya bisa dimuat di `php` dan di `php-fpm` (di Windows `php-cgi`) sebelum me-restart PHP. Kalau tidak bisa dimuat, tidak ada yang berubah dan situs tetap berjalan. Beberapa ekstensi bisa diinstal sekaligus, dengan satu kali restart.
 - `devid update` memperbaruinya bersama PHP. `devid doctor` melaporkan ekstensi yang tidak bisa dimuat lagi.
 
 | Ekstensi | Catatan |
 |---|---|
 | apcu | Juga aktif di CLI (`apc.enable_cli=1`). |
 | igbinary | Opsi serializer untuk Redis dan cache Laravel. PHP 8.5 mendapat 3.2.17RC1, satu-satunya rilis igbinary yang mendukungnya; 8.3 dan 8.4 mendapat 3.2.16 yang stabil. |
-| imagick | JPEG, PNG, GIF, WebP, AVIF, JPEG XL, TIFF dan SVG; HEIC bisa dibaca tetapi tidak bisa ditulis. PDF tidak bisa dibaca (butuh Ghostscript). Gradien SVG dalam satuan `objectBoundingBox`, yang menjadi default SVG, tidak digambar dengan benar ([ImageMagick#9093](https://github.com/ImageMagick/ImageMagick/issues/9093)). Teks memakai font macOS. |
+| imagick | JPEG, PNG, GIF, WebP, AVIF, JPEG XL, TIFF dan SVG; HEIC bisa dibaca tetapi tidak bisa ditulis. PDF tidak bisa dibaca (butuh Ghostscript). Gradien SVG dalam satuan `objectBoundingBox`, yang menjadi default SVG, tidak digambar dengan benar ([ImageMagick#9093](https://github.com/ImageMagick/ImageMagick/issues/9093)). Di macOS dan Linux, teks memakai font yang ada di sistem. |
 | ldap | Dari source PHP sendiri, dengan OpenLDAP di dalamnya. |
 | memcached | Dengan libmemcached di dalamnya. Serializer: milik PHP dan JSON, ditambah session handler. Serializer igbinary dan msgpack tidak disertakan, supaya memcached tidak bergantung pada keduanya untuk dimuat lebih dulu. |
 | mongodb | Membawa OpenSSL sendiri. |
 | msgpack | Opsi serializer untuk Redis. |
 | swoole | Untuk CLI (`php artisan octane:start`). TLS, HTTP/2, brotli, async DNS dan coroutine curl hook. Tidak mengubah cara php-fpm menyajikan situs `.test`. |
 
-TLS di mongodb dan ldap memercayai sertifikat sistem macOS. Untuk server dengan sertifikat `.test` dari Devid, berikan `tlsCAFile` (mongodb) atau `LDAP_OPT_X_TLS_CACERTFILE` (ldap) yang menunjuk ke `~/.devid/ca/cacert.pem`.
+Di macOS, TLS di mongodb dan ldap memercayai sertifikat sistem. Untuk server dengan sertifikat `.test` dari Devid, berikan `tlsCAFile` (mongodb) atau `LDAP_OPT_X_TLS_CACERTFILE` (ldap) yang menunjuk ke `~/.devid/ca/cacert.pem`.
 
 ## Ekstensi mana yang bisa ditambahkan [#which-extensions-can-be-added]
 

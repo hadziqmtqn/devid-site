@@ -1,0 +1,117 @@
+---
+title: Windows
+description: "Devid on Windows 11: how to install it, what setup changes, when it runs, and what differs from macOS."
+---
+
+Devid runs on Windows 11 on x64 (Intel or AMD, 64-bit) from version 0.25, with the command line, the [TUI](/docs/tui) and the [desktop app](/docs/desktop-app). It runs Windows programs directly: no WSL, no Docker and no virtual machine.
+
+Before each release, it goes through install, setup, a site over HTTPS, a database, a self-update and uninstall on GitHub's Windows runners. It was tested by hand on Windows 11 with the command line, and on Windows Server 2025 with the desktop app as well.
+
+## Install
+
+Open PowerShell as yourself, not as administrator. Windows PowerShell 5.1, which comes with Windows, and PowerShell 7 both work.
+
+With the desktop app:
+
+```powershell
+& ([scriptblock]::Create((irm https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.ps1))) --gui
+```
+
+Only the command line and the TUI:
+
+```powershell
+irm https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.ps1 | iex
+```
+
+The first form also takes the other options of [setup](/docs/install#setup-options) in place of `--gui`, for example `--php 8.3 --server caddy`.
+
+The script downloads `devid.exe`, checks its sha256 and runs `devid setup`. Setup asks Windows for administrator rights once, through User Account Control (UAC). From a standard account, that prompt wants an administrator's name and password.
+
+Then serve your projects:
+
+```powershell
+devid park ~\Projects
+devid doctor
+```
+
+The PowerShell window you installed from has the commands at once. Reopen any other terminal, and your editor, to use them there.
+
+## Smart App Control
+
+Devid needs Smart App Control to be **off**. It blocks new programs that carry no signature, which includes Devid and the PHP project's own `php.exe`, with "An Application Control policy has blocked this file".
+
+To see its state, open Windows Security, then **App & browser control**, then **Smart App Control settings**. It is often off already: Windows turns it off by itself for people whose work it would interrupt, such as developers.
+
+It protects your PC from unknown programs and has no exceptions for single apps, so turning it off is your decision. With recent Windows updates you can turn it on again later; without them, that takes a reset or a new installation of Windows. See Microsoft's [Smart App Control FAQ](https://support.microsoft.com/en-us/windows/smart-app-control-frequently-asked-questions-285ea03d-fa88-4d56-882e-6698afdb7003).
+
+Microsoft Defender can stay on. Each release is scanned with it before it is published.
+
+## What setup changes
+
+As you:
+
+- `%USERPROFILE%\.devid`, with `devid.exe`, `php.exe`, `composer.exe` and the other [terminal commands](/docs/terminal) in its `bin` folder.
+- That `bin` folder, first in your own `Path`.
+- With `--gui`, the app in `%LOCALAPPDATA%\Programs\Devid` and its shortcut in the Start menu.
+
+With an administrator's approval, once:
+
+- A rule in Windows' name resolution policy (NRPT) that sends lookups under `.test` to Devid's DNS on `127.0.0.1`, and nothing else.
+- Devid's certificate authority, in the machine's Trusted Root store. It can sign certificates for `.test` only (see [HTTPS](/docs/https)).
+- `DevidShutdown`, a small service in `%ProgramFiles%\Devid`. It asks Devid to stop your databases cleanly before Windows shuts down, and runs as the limited `LocalService` account.
+- The Task Scheduler task that starts Devid at boot. A standard account gets one that starts at sign-in instead, which needs no approval (see [When Devid runs](#when-devid-runs)).
+
+Windows Firewall needs no change: Devid listens on `127.0.0.1` only.
+
+`devid setup --dry-run` lists the steps without changing anything, and `devid uninstall` takes all of them back (see [Uninstall](/docs/uninstall)).
+
+## When Devid runs
+
+| Your account | Devid runs |
+|---|---|
+| Administrator | From boot to shutdown, before you sign in and after you sign out |
+| Standard | From sign-in to sign-out. The databases then end without a clean stop, which they recover from at their next start |
+
+For an administrator, Devid runs in the background without your sign-in. Windows then gives it no access to network shares, mapped drives or files encrypted with EFS, so keep your projects on a local disk.
+
+`devid daemon stop` stops Devid until you run `devid setup` again.
+
+Only one Windows account per PC can use Devid, since each would need the same ports.
+
+## Ports
+
+Nothing redirects ports on Windows: the web server listens on `127.0.0.1:80` and `127.0.0.1:443` itself, and Devid's DNS on `127.0.0.1:53`.
+
+If another program holds port 80 or 443, setup says which one, moves that port to 8088 or 8443, and goes on. Port 80 is often held by `System` (process 4), which is Windows' own web service, for example with IIS. HTTPS on port 443 then works as usual, so open your sites with `https://`. If port 443 had to move, the address carries the new port: `https://hello.test:8443`.
+
+To go back once the port is free, set `http_port = 80` or `https_port = 443` in `%USERPROFILE%\.devid\config.toml`, then run `devid setup` again.
+
+## PHP on Windows
+
+- PHP comes from the PHP project's own Windows builds (x64, non-thread-safe).
+- Windows has no php-fpm. Devid starts `php-cgi` when a request comes, up to four per version, and stops them after 10 seconds without one.
+- The [bundled extensions](/docs/extensions) are the same as on macOS and Linux, except `pcntl` and `posix`, which exist only on Unix. Laravel Horizon needs them, so run `php artisan queue:work` instead.
+- Xdebug and PCOV come with 8.3, 8.4 and 8.5. PHP 8.6 has PCOV; Xdebug has no Windows build for it yet.
+- The first page of a large app can be slow after Windows restarts, because Microsoft Defender checks every file PHP opens. A Dev Drive helps: see [Slow first page on Windows](/docs/troubleshooting#slow-first-page-on-windows).
+
+## Commands and the terminal
+
+- A site's [commands](/docs/commands) run in `cmd.exe`, with your account's environment variables. **Stop** ends the command and everything it started at once.
+- Devid uses the `node` on your `Path`. It does not read nvm-windows' folders for a version per site.
+- When Devid starts at boot, its commands cannot show a window or ask a question on your desktop. Run a command that does in a terminal of your own.
+- The commands work in PowerShell, Command Prompt and Windows Terminal. In Windows PowerShell 5.1, let the database clients write files themselves: `mysqldump shop --result-file=shop.sql` and `pg_dump -f shop.sql shop`. `>` would save the dump as UTF-16, which `mysql` and `psql` do not read back.
+
+## Browsers
+
+Edge, Chrome and Firefox 120 or newer read Windows' certificate store, so they trust your sites without another step.
+
+- **Firefox** with DNS over HTTPS set to Max Protection does not ask Windows for names. Open `about:config` and add `test` to `network.trr.excluded-domains`.
+- **`nslookup`** has a resolver of its own and does not find `.test` names. Use `Resolve-DnsName hello.test` in PowerShell.
+- On a PC in a company's domain, Group Policy can replace Devid's DNS rule. `devid doctor` says so.
+
+## Not on Windows yet
+
+- Apache. Use nginx, the default, or Caddy.
+- The `memcached` and `swoole` extensions, which have no Windows build in Devid's catalog.
+- Windows 10, and Windows on Arm.
+- Programs inside WSL: opening `.test` sites from there has not been tested.

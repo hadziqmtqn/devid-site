@@ -20,7 +20,7 @@ devid mcp agents              # what is added, and the JSON for other clients
 - Devid runs the agent's own command (`claude mcp add`, `codex mcp add`) and shows you what it ran. It never edits an agent's files itself.
 - Claude Code gets Devid in every project. The agent works on the site of the folder you open it in.
 - Run `add` again to switch between read-only and `--allow-changes`.
-- In Devid.app, the **AI Agents** page does the same: Add and Remove for each agent, an Allow changes switch, and Copy for the other apps' JSON.
+- In the desktop app, the **AI Agents** page does the same: Add and Remove for each agent, an Allow changes switch, and Copy for the other apps' JSON.
 
 ## Cursor, VS Code and Claude Desktop
 
@@ -34,6 +34,7 @@ These clients read a JSON file. `devid mcp agents` prints the entry for each one
 }
 ```
 
+- **On Windows,** the path is `C:\\Users\\you\\.devid\\bin\\devid.exe`, with each `\` doubled for JSON.
 - **Cursor:** `~/.cursor/mcp.json`, or `.cursor/mcp.json` in a project.
 - **VS Code:** `.vscode/mcp.json`, under `"servers"` with `"type": "stdio"`.
 - **Claude Desktop:** Settings › Developer › Edit Config. It does not run in a project, so name the site when you ask.
@@ -68,7 +69,7 @@ devid mcp add claude --allow-changes
 | `mail_clear` | delete all mail, marked as destructive so the agent asks first |
 | `new_project` | create a project, as `devid new` does |
 
-The agent cannot remove a site, a database or an account, stop a database server, or do anything that needs your password. DBngin's servers and other servers on your computer are never touched.
+The agent cannot remove a site, a database or an account, stop a database server, or do anything that needs your password or an administrator. DBngin's servers and other servers on your computer are never touched.
 
 ## Remove it
 
