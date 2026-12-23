@@ -21,14 +21,16 @@ In the TUI: PHP page, `enter` on a version, then **Extensions…**: `space` tick
 |---|---|
 | apcu | Also on in the CLI (`apc.enable_cli=1`). |
 | igbinary | Laravel's Redis and cache serializer option. PHP 8.5 gets 3.2.17RC1, the only igbinary release that supports it; 8.3 and 8.4 get the stable 3.2.16. |
-| imagick | JPEG, PNG, GIF, WebP, AVIF, JPEG XL, TIFF and SVG; HEIC can be read but not written. PDF cannot be read (that needs Ghostscript). SVG gradients in `objectBoundingBox` units, SVG's default, are not drawn correctly ([ImageMagick#9093](https://github.com/ImageMagick/ImageMagick/issues/9093)). On macOS and Linux, text uses fonts that come with the system. |
+| imagick | JPEG, PNG, GIF, WebP, AVIF, JPEG XL, TIFF and SVG; HEIC can be read but not written. PDF cannot be read (that needs Ghostscript). SVG gradients in `objectBoundingBox` units, SVG's default, are not drawn correctly ([ImageMagick#9093](https://github.com/ImageMagick/ImageMagick/issues/9093)). Text uses fonts that come with the system. |
 | ldap | From PHP's own source, with OpenLDAP built in. |
 | memcached | libmemcached built in. Serializers: PHP's and JSON, plus the session handler. The igbinary and msgpack serializers are left out, so memcached does not depend on loading those first. |
 | mongodb | Carries its own OpenSSL. |
 | msgpack | Redis serializer option. |
 | swoole | For the CLI (`php artisan octane:start`). TLS, HTTP/2, brotli, async DNS and the coroutine curl hook. It does not change how php-fpm serves `.test` sites. |
 
-On macOS, TLS in mongodb and ldap trusts the system's certificates. For a server with a Devid `.test` certificate, pass `tlsCAFile` (mongodb) or `LDAP_OPT_X_TLS_CACERTFILE` (ldap) pointing at `~/.devid/ca/cacert.pem`.
+On macOS and Windows, TLS in mongodb and ldap trusts the system's certificates. On Windows it also trusts Devid's `.test` certificates. On macOS and Linux, for a server with a Devid `.test` certificate, pass `tlsCAFile` (mongodb) or `LDAP_OPT_X_TLS_CACERTFILE` (ldap) pointing at `~/.devid/ca/cacert.pem`.
+
+If you have a `C:\openldap\sysconf\ldap.conf` of your own on Windows, ldap takes its certificates from that file instead.
 
 ## Which extensions can be added
 
