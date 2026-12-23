@@ -988,7 +988,7 @@ export function AppWindowSection() {
     <section id="app" className="fx-sec" aria-labelledby="app-window-title">
       <div className="fx-in">
         <div className="fx-head">
-          <span className="fx-eyebrow">Devid.app · macOS</span>
+          <span className="fx-eyebrow">The desktop app · macOS and Windows</span>
           <h2 id="app-window-title" className="fx-h2">Everything Devid runs, in one window</h2>
           <p className="fx-lede">Pick a feature to see where it lives. The window is clickable too.</p>
         </div>
@@ -1100,7 +1100,7 @@ export function AppWindowSection() {
 
           <div className="fx-note">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="1.8" y="2.5" width="12.4" height="11" rx="1.6" /><path d="m4.6 6.2 2 1.8-2 1.8M8.4 10.2h3" /></svg>
-            <div className="fx-note-txt"><span className="fx-note-t">CLI and TUI</span><span className="fx-note-d">The TUI has the same seven pages, and every action is a CLI command too. Both run on macOS and Linux.</span></div>
+            <div className="fx-note-txt"><span className="fx-note-t">CLI and TUI</span><span className="fx-note-d">The TUI has the same seven pages, and every action is a CLI command too. Both run on macOS, Windows and Linux.</span></div>
             <code className="fx-cli"><span className="fx-p" aria-hidden="true">❯</span><span>devid tui</span></code>
           </div>
         </div>

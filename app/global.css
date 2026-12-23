@@ -217,6 +217,15 @@
   color: #a9a7ba;
   font-size: 15px;
 }
+.dv-install-note a {
+  color: #e4e3ee;
+}
+.dv-install-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+}
 .dv-choice {
   display: flex;
   flex-wrap: wrap;
@@ -295,6 +304,7 @@
   font: inherit;
 }
 .dv-cmd-prompt {
+  flex: 0 0 auto;
   color: var(--dv-accent);
   user-select: none;
 }
@@ -339,6 +349,9 @@
   .dv-tab {
     padding: 0 10px;
   }
+  .dv-tab-more {
+    display: none;
+  }
   .dv-tabpanel {
     padding: 16px;
   }
@@ -354,7 +367,7 @@
     margin-left: auto;
   }
 }
-/* The smallest phones: the three tabs still fit on one row. */
+/* The smallest phones: the four tabs still fit on one row. */
 @container dv (max-width: 360px) {
   .dv-tablist {
     gap: 0;
