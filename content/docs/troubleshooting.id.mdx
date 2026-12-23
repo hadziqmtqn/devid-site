@@ -1,7 +1,7 @@
 ---
 title: Pemecahan masalah
 description: "devid doctor, masalah umum, dan cara melaporkan bug."
-translationOf: '4fa7b5323aec'
+translationOf: '7e9c71634b7f'
 ---
 
 Mulailah dengan `devid doctor`. Perintah ini memeriksa setiap bagian instalasi dan menampilkan cara memperbaiki setiap masalah:
@@ -40,6 +40,8 @@ Mulailah dengan `devid doctor`. Perintah ini memeriksa setiap bagian instalasi d
 Satu halaman Laravel membuka ratusan file PHP, dan Microsoft Defender memindai setiap file sebelum PHP boleh membacanya. Hasilnya diingat, jadi halaman berikutnya cepat. Setelah Windows dinyalakan ulang atau signature Defender diperbarui, yang sering terjadi sekali sehari, halaman pertama kembali lambat.
 
 Di server uji kami, yang prosesornya sudah lama, halaman pertama proyek Laravel baru butuh 19 detik. Dari waktu itu, 17 detik dipakai Defender untuk memindai, dan halaman berikutnya hanya butuh 0,1 detik. Situs PHP kecil hanya punya sedikit file untuk dipindai, jadi langsung terbuka.
+
+Kalau halaman itu kosong atau berisi error batas waktu, muat ulang: file yang sudah dipindai tidak dipindai lagi. PHP di Windows ikut menghitung waktu menunggu dalam batas waktunya, jadi di sana Devid memberi satu halaman 60 detik (`max_execution_time`), dua kali bawaan PHP.
 
 Anda bisa menunggu halaman pertama itu, atau menyimpan proyek di [Dev Drive](https://learn.microsoft.com/en-us/windows/dev-drive/), volume khusus kode sumber di Windows 11. Di sana, Defender membiarkan program membuka file lebih dulu, lalu memindainya sesudah itu. Dev Drive butuh ruang disk kosong minimal 50 GB, memori 8 GB, dan hak administrator:
 

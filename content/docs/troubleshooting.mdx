@@ -40,6 +40,8 @@ A Laravel page opens several hundred PHP files, and Microsoft Defender scans eac
 
 On our test server, with an older processor, the first page of a new Laravel project took 19 seconds. Defender's scans were 17 of them, and the next page took 0.1 seconds. A small PHP site has few files to scan, so it opens at once.
 
+If that page comes back empty or with a time-out error, reload it: files that are scanned already are not scanned again. PHP on Windows counts the wait toward its time limit, so Devid gives a page 60 seconds there (`max_execution_time`), twice PHP's default.
+
 You can wait for that first page, or keep your projects on a [Dev Drive](https://learn.microsoft.com/en-us/windows/dev-drive/), Windows 11's volume for source code. There, Defender lets a program open a file first and scans it afterwards. A Dev Drive needs at least 50 GB of free disk space, 8 GB of memory and administrator rights:
 
 1. Open Settings › System › Storage › Advanced storage settings › Disks & volumes, and choose **Create dev drive**.
