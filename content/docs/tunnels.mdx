@@ -30,6 +30,7 @@ devid app port erdbpro-saas off
     ```
   - On Windows it looks where Cloudflare's installer puts it (`C:\Program Files (x86)\cloudflared` or `C:\Program Files\cloudflared`), in the same two folders of your user profile, and on your `Path`.
 - The link is new each time, and anyone with it can open the site until you stop sharing or the daemon stops. A fixed address is the job of your own tunnel with a local port.
+- **A new link can take several minutes to open.** Cloudflare gives the address out before it adds it to its DNS. Until then, browsers say that the address cannot be found. Keep the site shared and try again; a new link starts the wait over.
 - Devid does not touch your own Cloudflare tunnel or its routes.
 - **Links in your app:** an app that builds URLs from `APP_URL` still links to its `.test` address. An app that ignores `X-Forwarded-Proto` may link to `http://`. In Laravel, trust the proxy to fix the second: `$middleware->trustProxies(at: '*')` in `bootstrap/app.php`.
 - **Laravel with Vite:** while Vite runs, a visitor's page loads its scripts and CSS from the Vite on your computer, which they cannot reach. Stop Vite, which removes `public/hot`, and run `npm run build` before you share. See [Laravel and Vite](/docs/laravel-vite).
