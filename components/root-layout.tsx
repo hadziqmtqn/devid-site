@@ -11,8 +11,8 @@ const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], weight: ['500', '600', 
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], weight: ['500', '700'], variable: '--font-jetbrains-mono' });
 
 const descriptions: Record<Lang, string> = {
-  en: 'Local PHP and Node.js development for Intel and Apple silicon Macs, with no Homebrew, Docker or VM.',
-  id: 'Pengembangan PHP dan Node.js lokal untuk Mac Intel dan Apple silicon, tanpa Homebrew, Docker, atau VM.',
+  en: 'Local PHP and Node.js development on macOS, Windows and Linux, with no Homebrew, Docker or VM.',
+  id: 'Pengembangan PHP dan Node.js lokal di macOS, Windows, dan Linux, tanpa Homebrew, Docker, atau VM.',
 };
 
 export function rootMetadata(lang: Lang): Metadata {

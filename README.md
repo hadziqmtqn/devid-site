@@ -57,5 +57,7 @@ When an English page changes and its translation is not stamped again, the Indon
 | certificate, certificate authority | sertifikat, certificate authority (CA) |
 | extension, account | ekstensi, akun |
 | idle | tidak dipakai |
+| menu bar, notification area | menu bar, area notifikasi |
+| sign in, sign out | login, logout |
 | troubleshooting, uninstall (page titles) | Pemecahan masalah, Uninstal |
 | dev server, proxy, port, tunnel, web server, web root, daemon, log, password, database, inbox, hot reload, request, browser, terminal, command line | unchanged |

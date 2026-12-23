@@ -15,11 +15,11 @@ const DESCRIPTION =
   'Every project gets its own https:// address. Laravel on PHP 8.3 to 8.6, Node.js and Vite through your own dev server, with no Homebrew, Docker or VM. Open source under the AGPL-3.0.';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Devid: local PHP and Node.js development for Macs and Linux' },
+  title: { absolute: 'Devid: local PHP and Node.js for macOS, Windows and Linux' },
   description: DESCRIPTION,
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Devid: local PHP and Node.js development for Macs and Linux',
+    title: 'Devid: local PHP and Node.js for macOS, Windows and Linux',
     url: '/',
     siteName: 'Devid',
     type: 'website',
@@ -33,7 +33,7 @@ const JSON_LD = JSON.stringify({
   '@type': 'SoftwareApplication',
   name: 'Devid',
   applicationCategory: 'DeveloperApplication',
-  operatingSystem: 'macOS 12 or later; Ubuntu 24.04 or later and Arch Linux (x86_64)',
+  operatingSystem: 'macOS 12 or later; Windows 11 (x64); Ubuntu 24.04 or later and Arch Linux (x86_64)',
   description: DESCRIPTION,
   url: siteUrl,
   downloadUrl: 'https://github.com/hadziqmtqn/devid-binaries/releases/latest',
@@ -55,7 +55,7 @@ export default function HomePage() {
     <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
     <span style={{ alignSelf: "flex-start", fontFamily: "var(--font-jetbrains-mono), monospace", fontSize: "14px", color: "var(--dv-accent)", border: "1px solid #3A3948", borderRadius: "999px", padding: "6px 14px" }}>No Homebrew? No problem.</span>
     <h1 style={{ margin: "0", fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "clamp(38px, 4.5cqi, 64px)", lineHeight: "1.06", fontWeight: "600", letterSpacing: "-0.03em" }}>Every project gets its own <span style={{ color: "var(--dv-accent)" }}>https://</span> address.</h1>
-    <p style={{ margin: "0", fontSize: "clamp(17px, 1.4cqi, 20px)", color: "#C9C7D6", maxWidth: "32em" }}>Local development for Laravel, PHP and Node.js on Intel and Apple silicon Macs, and on Ubuntu and Arch Linux. Each folder runs at <span style={{ fontFamily: "var(--font-jetbrains-mono), monospace", color: "#F4F4FA" }}>&lt;name&gt;.test</span> with trusted HTTPS. No Homebrew, Docker or VM.</p>
+    <p style={{ margin: "0", fontSize: "clamp(17px, 1.4cqi, 20px)", color: "#C9C7D6", maxWidth: "32em" }}>Local development for Laravel, PHP and Node.js on Intel and Apple silicon Macs, on Windows 11, and on Ubuntu and Arch Linux. Each folder runs at <span style={{ fontFamily: "var(--font-jetbrains-mono), monospace", color: "#F4F4FA" }}>&lt;name&gt;.test</span> with trusted HTTPS. No Homebrew, Docker or VM.</p>
     <div style={{ display: "flex", flexWrap: "wrap", gap: "14px" }}>
     <a href="#install" style={{ display: "inline-flex", alignItems: "center", gap: "10px", minHeight: "52px", padding: "0 26px", borderRadius: "12px", background: "var(--dv-accent)", color: "#16151F", fontWeight: "600", textDecoration: "none" }}>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"></path></svg>
@@ -94,8 +94,8 @@ export default function HomePage() {
     <p style={{ margin: "0", color: "#4A4860" }}>Native processes. At idle, Devid with nginx and two PHP versions uses about 30 MB.</p>
     </article>
     <article style={{ background: "#16151F", color: "#F4F4FA", borderRadius: "16px", padding: "clamp(20px, 1.8cqi, 26px)", display: "flex", flexDirection: "column", gap: "8px" }}>
-    <h3 style={{ margin: "0", fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "22px", fontWeight: "600" }}>Macs and Linux</h3>
-    <p style={{ margin: "0", color: "#C9C7D6" }}>Tested by hand on an M1 with macOS 26, on Intel with macOS 14 Sonoma, and on Ubuntu 24.04, Arch Linux and CachyOS. On Linux, the CLI and the TUI. Next: macOS 15 up to the latest macOS on Intel, as far as GitHub’s runners allow, then Windows.</p>
+    <h3 style={{ margin: "0", fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "22px", fontWeight: "600" }}>macOS, Windows and Linux</h3>
+    <p style={{ margin: "0", color: "#C9C7D6" }}>Tested by hand on an M1 with macOS 26, on Intel with macOS 14 Sonoma, on Windows 11 and Windows Server 2025, and on Ubuntu 24.04, Arch Linux and CachyOS. On Linux, the CLI and the TUI for now: the desktop app is next.</p>
     </article>
     </div>
     </div>
@@ -196,7 +196,7 @@ export default function HomePage() {
     <article className="dv-span2 dv-split" style={{ gridColumn: "span 2", background: "#FFFFFF", border: "1px solid #E4E2EC", borderRadius: "18px", padding: "28px", display: "grid", gridTemplateColumns: "minmax(0, 2fr) minmax(0, 3fr)", gap: "28px", alignItems: "center" }}>
     <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
     <span style={{ fontFamily: "var(--font-jetbrains-mono), monospace", fontSize: "13px", color: "#1D6B44" }}>Interfaces</span>
-    <h3 style={{ margin: "0", fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "26px", lineHeight: "1.2", fontWeight: "600" }}>CLI, TUI or the menu-bar app</h3>
+    <h3 style={{ margin: "0", fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "26px", lineHeight: "1.2", fontWeight: "600" }}>CLI, TUI or the desktop app</h3>
     <p style={{ margin: "0", color: "#5A5870" }}>Every action works the same in all three. <span style={{ fontFamily: "var(--font-jetbrains-mono), monospace", fontSize: "15px" }}>devid doctor</span> checks the whole setup and tells you how to fix what’s wrong.</p>
     </div>
     <div style={{ background: "#FFFFFF", border: "1px solid #D9D6E3", borderRadius: "12px", overflow: "hidden", boxShadow: "0 16px 40px rgba(21,20,43,0.12)" }}>
@@ -281,11 +281,11 @@ export default function HomePage() {
     </div>
     <dl style={{ margin: "0", display: "grid", gridTemplateColumns: "minmax(0, 2fr) minmax(0, 5fr)", columnGap: "16px", borderTop: "1px solid #D9D6E3" }}>
     <dt style={{ padding: "12px 0", borderBottom: "1px solid #D9D6E3", color: "#5A5870" }}>System</dt>
-    <dd style={{ margin: "0", padding: "12px 0", borderBottom: "1px solid #D9D6E3" }}>Intel or Apple silicon Mac with macOS 12 or newer, or Ubuntu 24.04 or 26.04 or Arch Linux on x86_64 (tested by hand on an M1 with macOS 26, on Intel with 14 Sonoma, and on Ubuntu 24.04, Arch Linux and CachyOS)</dd>
+    <dd style={{ margin: "0", padding: "12px 0", borderBottom: "1px solid #D9D6E3" }}>Intel or Apple silicon Mac with macOS 12 or newer, Windows 11 on x64, or Ubuntu 24.04 or 26.04 or Arch Linux on x86_64</dd>
     <dt style={{ padding: "12px 0", borderBottom: "1px solid #D9D6E3", color: "#5A5870" }}>Setup</dt>
-    <dd style={{ margin: "0", padding: "12px 0", borderBottom: "1px solid #D9D6E3" }}>Admin password, once: .test DNS, Devid’s CA and ports 80/443</dd>
+    <dd style={{ margin: "0", padding: "12px 0", borderBottom: "1px solid #D9D6E3" }}>An administrator’s approval, once: .test DNS, Devid’s CA and ports 80/443</dd>
     <dt style={{ padding: "12px 0", borderBottom: "1px solid #D9D6E3", color: "#5A5870" }}>Ports</dt>
-    <dd style={{ margin: "0", padding: "12px 0", borderBottom: "1px solid #D9D6E3" }}>80 and 443 free (stop Valet first)</dd>
+    <dd style={{ margin: "0", padding: "12px 0", borderBottom: "1px solid #D9D6E3" }}>80 and 443 free (stop Valet or IIS first)</dd>
     <dt style={{ padding: "12px 0", borderBottom: "1px solid #D9D6E3", color: "#5A5870" }}>Not included</dt>
     <dd style={{ margin: "0", padding: "12px 0", borderBottom: "1px solid #D9D6E3" }}>Node.js: Devid uses yours</dd>
     </dl>
@@ -296,7 +296,7 @@ export default function HomePage() {
     <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "clamp(48px, 5.6cqi, 80px) 24px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "20px" }}>
     <h2 style={{ margin: "0", fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "clamp(30px, 3.3cqi, 48px)", lineHeight: "1.08", fontWeight: "600", letterSpacing: "-0.03em" }}>Install in one command.</h2>
     <InstallTabs />
-    <p style={{ margin: "0", maxWidth: "720px", fontSize: "15px", color: "#A9A7BA" }}>An open-source personal project, provided as is. The macOS builds are ad-hoc signed and not notarized; the command installs them without a Gatekeeper prompt. Setup asks for your password once for .test DNS, Devid’s CA and ports 80/443, and <span style={{ fontFamily: "var(--font-jetbrains-mono), monospace", color: "#E4E3EE" }}>devid uninstall</span> undoes it.</p>
+    <p style={{ margin: "0", maxWidth: "720px", fontSize: "15px", color: "#A9A7BA" }}>An open-source personal project, provided as is. The macOS builds are ad-hoc signed and not notarized; the command installs them without a Gatekeeper prompt. The Windows builds are not signed. Setup asks once for your password, or for an administrator on Windows, for .test DNS, Devid’s CA and ports 80/443, and <span style={{ fontFamily: "var(--font-jetbrains-mono), monospace", color: "#E4E3EE" }}>devid uninstall</span> undoes it.</p>
     <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "14px" }}>
     <a href="https://github.com/hadziqmtqn/devid-binaries/releases" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 28px", borderRadius: "12px", background: "var(--dv-accent)", color: "#16151F", fontWeight: "600", textDecoration: "none" }}>Releases on GitHub</a>
     <Link href="/docs" style={{ display: "inline-flex", alignItems: "center", minHeight: "52px", padding: "0 28px", borderRadius: "12px", border: "1px solid #4A4858", color: "#F4F4FA", fontWeight: "500", textDecoration: "none" }}>Read the guide</Link>

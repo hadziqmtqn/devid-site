@@ -6,25 +6,35 @@ export type Plan = { title: string; note: string };
 export type Release = { version: string; date: string; items: string[] };
 
 export const next: Plan[] = [
+  { title: 'The desktop app on Linux', note: 'On Ubuntu and the Arch-based distributions.' },
   { title: 'macOS 15 up to the latest macOS', note: 'On Intel, tested as far as GitHub’s macOS runners allow.' },
   { title: 'A shorter install command', note: 'On Devid’s own domain.' },
 ];
 
 export const later: Plan[] = [
-  { title: 'Windows', note: 'The largest effort: its own PHP builds, no php-fpm.' },
-  { title: 'More of Linux', note: 'The desktop app, arm64, and Debian, Fedora and other distributions.' },
+  { title: 'More of Linux', note: 'Debian, Fedora and other distributions, and arm64.' },
   { title: 'Developer tools', note: 'A dump viewer.' },
 ];
 
 /** The newest release, as the landing page sums it up. */
 export const latest: Plan & { version: string } = {
-  version: '0.24',
-  title: 'AI agents',
-  note: 'Claude Code, Codex, Cursor and other coding agents see your sites, PHP, logs, databases and mail through Devid’s MCP server.',
+  version: '0.25',
+  title: 'Windows',
+  note: 'Windows 11 on x64, with the CLI, the TUI and the desktop app: PHP, nginx or Caddy, databases and mail, without WSL.',
 };
 
 /** Newest first. The first `RECENT` show; the rest fold under "Show earlier releases". */
 export const releases: Release[] = [
+  {
+    version: '0.25',
+    date: 'December 2026',
+    items: [
+      'Windows 11 (x64), without WSL: the CLI, the TUI and the desktop app, with PHP 8.3 to 8.6, nginx or Caddy, MySQL, PostgreSQL, MongoDB and Mail',
+      '`.test` through a Windows DNS rule, and Devid’s CA trusted by Edge, Chrome and Firefox, after one administrator prompt at setup',
+      'On an administrator’s account, Devid runs from boot and stops its databases cleanly before Windows shuts down',
+      'Each release goes through install, setup, a site over HTTPS, a self-update and uninstall on Windows, and a Microsoft Defender scan, before it ships',
+    ],
+  },
   {
     version: '0.24',
     date: '1 December 2026',

@@ -22,7 +22,7 @@ function Wrapped({ command }: { command: string }) {
 }
 
 /** One install command in a terminal-style box, with a Copy button. Its styles are the dv-cmd classes in app/global.css. */
-export function InstallCommand({ command, copyLabel }: { command: string; copyLabel: string }) {
+export function InstallCommand({ command, copyLabel, prompt = '❯' }: { command: string; copyLabel: string; prompt?: string }) {
   const [copied, setCopied] = useState<Copied>('idle');
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -40,7 +40,7 @@ export function InstallCommand({ command, copyLabel }: { command: string; copyLa
   return (
     <div className="dv-cmd">
       <pre className="dv-cmd-text">
-        <span className="dv-cmd-prompt" aria-hidden="true">❯</span>
+        <span className="dv-cmd-prompt" aria-hidden="true">{prompt}</span>
         <code>
           <Wrapped command={command} />
         </code>
