@@ -27,7 +27,7 @@ export const latest: Plan & { version: string } = {
 export const releases: Release[] = [
   {
     version: '0.25',
-    date: 'December 2026',
+    date: '24 December 2026',
     items: [
       'Windows 11 (x64), without WSL: the CLI, the TUI and the desktop app, with PHP 8.3 to 8.6, nginx or Caddy, MySQL, PostgreSQL, MongoDB and Mail',
       '`.test` through a Windows DNS rule, and Devid’s CA trusted by Edge, Chrome and Firefox, after one administrator prompt at setup',
