@@ -1,7 +1,7 @@
 ---
 title: Port lokal dan Share
 description: "Sajikan situs di port lokal yang tetap untuk tunnel Anda sendiri, atau bagikan dengan tautan publik sementara."
-translationOf: '05cea65187aa'
+translationOf: 'b5bf5aff1d5a'
 ---
 
 ## Port lokal untuk tunnel Anda sendiri [#a-local-port-for-your-own-tunnel]
@@ -31,6 +31,7 @@ devid app port erdbpro-saas off
     ```
   - Di Windows, Devid mencari di tempat installer Cloudflare menaruhnya (`C:\Program Files (x86)\cloudflared` atau `C:\Program Files\cloudflared`), di dua folder yang sama di profil user Anda, dan di `Path` Anda.
 - Tautannya baru setiap kali, dan siapa pun yang memegangnya bisa membuka situs itu sampai Anda berhenti membagikannya atau daemon berhenti. Alamat yang tetap adalah tugas tunnel Anda sendiri dengan port lokal.
+- **Tautan baru bisa perlu beberapa menit sebelum bisa dibuka.** Cloudflare memberikan alamatnya sebelum memasukkannya ke DNS. Sampai saat itu, browser mengatakan alamatnya tidak ditemukan. Biarkan situsnya tetap dibagikan dan coba lagi; tautan baru mengulang penantian dari awal.
 - Devid tidak menyentuh tunnel Cloudflare milik Anda atau route-nya.
 - **Tautan di aplikasi Anda:** aplikasi yang membuat URL dari `APP_URL` tetap menautkan ke alamat `.test`-nya. Aplikasi yang mengabaikan `X-Forwarded-Proto` mungkin menautkan ke `http://`. Di Laravel, percayai proxy untuk memperbaiki masalah kedua: `$middleware->trustProxies(at: '*')` di `bootstrap/app.php`.
 - **Laravel dengan Vite:** selama Vite berjalan, halaman pengunjung memuat skrip dan CSS dari Vite di komputer Anda, yang tidak bisa mereka jangkau. Hentikan Vite, yang akan menghapus `public/hot`, lalu jalankan `npm run build` sebelum membagikan. Lihat [Laravel dan Vite](/docs/laravel-vite).
