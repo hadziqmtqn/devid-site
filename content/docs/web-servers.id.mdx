@@ -1,7 +1,7 @@
 ---
 title: Web server dan layanan
 description: "nginx, Caddy atau Apache, serta cara menjalankan, menghentikan, dan membaca log-nya."
-translationOf: '0362c38d9ca3'
+translationOf: '1e0f3d977510'
 ---
 
 Hanya satu web server yang berjalan dalam satu waktu. nginx adalah default-nya.
@@ -21,7 +21,7 @@ devid stop php-8.4             # tetap berhenti sampai `devid start php-8.4`
 devid stop all                 # hentikan semuanya (restart daemon, mis. saat login, menyalakannya lagi)
 devid start all
 devid autostart off            # setelah login, nginx dan PHP menunggu `devid start all` (default: on)
-devid login-item on            # tampilkan ikon aplikasi Devid saat login (default: off)
+devid login-item on            # tampilkan ikon aplikasi Devid saat login (default: off; tidak di Linux)
 devid logs                     # daftar log
 devid logs php85-fpm.log -n 50 --follow   # php85-cgi.log di Windows
 nginx -t                       # uji konfigurasi nginx Devid (lihat Perintah terminal)

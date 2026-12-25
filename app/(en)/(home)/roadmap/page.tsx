@@ -7,7 +7,7 @@ import { ogSize } from '@/lib/og';
 
 // Ported from the "Roadmap" boards on the "Devid Landing Page" design canvas.
 const DESCRIPTION =
-  'What Devid does today, release by release, and what comes next: the desktop app on Linux, macOS 15 and newer, and a shorter install command.';
+  'What Devid does today, release by release, and what comes next: macOS 15 and newer on Intel, and a shorter install command.';
 
 export const metadata: Metadata = {
   title: 'Roadmap',

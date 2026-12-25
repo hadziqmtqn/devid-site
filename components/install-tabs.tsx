@@ -6,8 +6,6 @@ import { InstallCommand } from '@/components/install-command';
 // The landing page's install section: one tab per system, each with its command. Styles: the dv-install classes in app/global.css.
 const CLI_COMMAND = 'curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh';
 const GUI_COMMAND = `${CLI_COMMAND} -s -- --gui`;
-const UBUNTU_COMMAND = `sudo apt install curl libnss3-tools && ${CLI_COMMAND}`;
-const ARCH_COMMAND = `sudo pacman -S --needed curl nss nftables && ${CLI_COMMAND}`;
 const PS_COMMAND = 'irm https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.ps1';
 
 type Platform = 'macos' | 'windows' | 'ubuntu' | 'arch';
@@ -20,7 +18,7 @@ const TABS: { id: Platform; label: string; more?: string }[] = [
   { id: 'arch', label: 'Arch', more: ' / CachyOS' },
 ];
 
-// macOS and Windows have the desktop app, so their tabs ask first; both keep the same answer.
+// Every tab asks whether to install the desktop app; all of them keep the same answer.
 type Choice = 'app' | 'cli';
 const CHOICES: { id: Choice; label: string; copyLabel: string }[] = [
   { id: 'app', label: 'With the desktop app', copyLabel: 'Copy the install command with the desktop app' },
@@ -28,6 +26,9 @@ const CHOICES: { id: Choice; label: string; copyLabel: string }[] = [
 ];
 const MAC: Record<Choice, string> = { app: GUI_COMMAND, cli: CLI_COMMAND };
 const WINDOWS: Record<Choice, string> = { app: `& ([scriptblock]::Create((${PS_COMMAND}))) --gui`, cli: `${PS_COMMAND} | iex` };
+const UBUNTU: Record<Choice, string> = { app: `sudo apt install curl libnss3-tools && ${GUI_COMMAND}`, cli: `sudo apt install curl libnss3-tools && ${CLI_COMMAND}` };
+// The app needs WebKitGTK, which Ubuntu's desktop has and Arch's does not. -Syu, since -S fails on old package lists.
+const ARCH: Record<Choice, string> = { app: `sudo pacman -Syu --needed curl nss nftables webkit2gtk-4.1 && ${GUI_COMMAND}`, cli: `sudo pacman -S --needed curl nss nftables && ${CLI_COMMAND}` };
 
 // A Windows browser starts on its own tab, and a Linux one on Ubuntu's, since browsers do not name the distribution.
 // Everything else, phones included, starts on macOS, as does the static HTML until the page hydrates.
@@ -111,12 +112,18 @@ export function InstallTabs() {
           <InstallCommand key={choice} command={WINDOWS[choice]} copyLabel={copyLabel} prompt="PS>" />
         </Panel>
         <Panel base={id} platform="ubuntu" active={active}>
-          <p className="dv-install-note">CLI and TUI only, on Ubuntu 24.04 and 26.04.</p>
-          <InstallCommand command={UBUNTU_COMMAND} copyLabel="Copy the install command for Ubuntu" />
+          <div className="dv-install-head">
+            <ChoiceGroup name={`${id}-ubuntu`} choice={choice} onChoose={setChoice} />
+            <p className="dv-install-note">Ubuntu 24.04 and 26.04 on x86_64.</p>
+          </div>
+          <InstallCommand key={choice} command={UBUNTU[choice]} copyLabel={copyLabel} />
         </Panel>
         <Panel base={id} platform="arch" active={active}>
-          <p className="dv-install-note">CLI and TUI only, on Arch Linux and the distributions built on it.</p>
-          <InstallCommand command={ARCH_COMMAND} copyLabel="Copy the install command for Arch Linux and CachyOS" />
+          <div className="dv-install-head">
+            <ChoiceGroup name={`${id}-arch`} choice={choice} onChoose={setChoice} />
+            <p className="dv-install-note">Arch Linux and the distributions built on it, on x86_64.</p>
+          </div>
+          <InstallCommand key={choice} command={ARCH[choice]} copyLabel={copyLabel} />
         </Panel>
       </div>
     </div>

@@ -6,7 +6,6 @@ export type Plan = { title: string; note: string };
 export type Release = { version: string; date: string; items: string[] };
 
 export const next: Plan[] = [
-  { title: 'The desktop app on Linux', note: 'On Ubuntu and the Arch-based distributions.' },
   { title: 'macOS 15 up to the latest macOS', note: 'On Intel, tested as far as GitHub’s macOS runners allow.' },
   { title: 'A shorter install command', note: 'On Devid’s own domain.' },
 ];
@@ -18,13 +17,22 @@ export const later: Plan[] = [
 
 /** The newest release, as the landing page sums it up. */
 export const latest: Plan & { version: string } = {
-  version: '0.25',
-  title: 'Windows',
-  note: 'Windows 11 on x64, with the CLI, the TUI and the desktop app: PHP, nginx or Caddy, databases and mail, without WSL.',
+  version: '0.26',
+  title: 'The desktop app on Linux',
+  note: 'On Ubuntu, Arch Linux and CachyOS: a window from the application menu, with the same pages as on macOS and Windows.',
 };
 
 /** Newest first. The first `RECENT` show; the rest fold under "Show earlier releases". */
 export const releases: Release[] = [
+  {
+    version: '0.26',
+    date: 'December 2026',
+    items: [
+      'The desktop app on Linux: Ubuntu 24.04 and 26.04, Arch Linux and the distributions built on it, with `devid setup --gui`',
+      'A window from the application menu, with your desktop’s own folder dialog, notifications, file manager and terminal; closing it leaves your sites and databases running',
+      'The Databases page shows its icons in color, on every system',
+    ],
+  },
   {
     version: '0.25',
     date: '24 December 2026',
