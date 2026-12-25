@@ -16,5 +16,6 @@ Everything lives in `~/.devid`, on Windows `%USERPROFILE%\.devid`:
 | `ca/`, `certs/` | The local CA, the CA bundle and per-site certificates |
 | `db/` | Database programs, one folder per series (`mysql-8.4/`), and `mongosh/` (see [Databases](/docs/databases)) |
 | `data/` | Each database series' data, and the passwords Devid keeps for its accounts. `devid uninstall --purge` keeps it |
+| `app/` | On Linux, the [desktop app](/docs/desktop-app) |
 | `log/` | Daemon, PHP, web server and database logs, each command's (`app-<site>-<name>.log`), each share's (`share-<site>.log`) and each [new project's](/docs/new-project) (`new-<name>.log`) |
 | `run/` | The daemon socket and pid files, including running commands', and, on macOS and Linux, the databases' sockets |
