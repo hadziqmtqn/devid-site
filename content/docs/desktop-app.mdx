@@ -1,9 +1,9 @@
 ---
 title: The desktop app
-description: "An icon in the menu bar or the notification area, and a window with the same pages as the TUI."
+description: "A window with the same pages as the TUI and, on macOS and Windows, an icon in the menu bar or the notification area."
 ---
 
-The desktop app, for macOS and Windows, is an icon in the menu bar, on Windows in the notification area, with a window that has the same pages as the TUI: Sites, PHP, Web Server, Mail, Databases, Logs and Settings. It is optional: your sites run without it.
+The desktop app, for macOS, Windows and Linux, is a window that has the same pages as the TUI: Sites, PHP, Web Server, Mail, Databases, Logs and Settings. On macOS it also has an icon in the menu bar, and on Windows in the notification area. It is optional: your sites run without it.
 
 ```sh
 # at the first install, in one command (no sudo for the app itself):
@@ -23,17 +23,26 @@ devid setup --gui              # install it; open Devid from the Start menu
 devid login-item on            # show its icon after every sign-in (default: off)
 ```
 
+On Linux, from version 0.26 (see [Linux](/docs/linux#install) for the packages to install first):
+
+```sh
+# at the first install, in one command:
+curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh -s -- --gui
+# or later, in a new terminal:
+devid setup --gui              # install it; open Devid from the application menu
+```
+
 Without `--gui`, Devid installs no app.
 
 - **Gatekeeper (macOS):** the app is ad-hoc signed and not notarized. Installed by `devid setup --gui`, it opens without a prompt. If you download `Devid-darwin-x86_64.zip` (Intel) or `Devid-darwin-arm64.zip` (Apple silicon) in a browser instead, run `xattr -dr com.apple.quarantine Devid.app` after unzipping it.
-- **Sites:** a table with each site's type, what serves it (its PHP version, Static, or the port it is proxied to) and its running commands. The filter on the Sites line switches between served sites and parked sites you removed. **+** at the top makes a [new project](/docs/new-project) (**New project…**, or `⌘N` from any page, on Windows `Ctrl+N`) or links a folder from anywhere (**Link a folder…**): after you choose it, Devid shows its domain and app type, and lets you pick its PHP version or, for a Node.js app, the dev server port, before you link it. **Add folder** parks a folder, so every project inside is served.
+- **Sites:** a table with each site's type, what serves it (its PHP version, Static, or the port it is proxied to) and its running commands. The filter on the Sites line switches between served sites and parked sites you removed. **+** at the top makes a [new project](/docs/new-project) (**New project…**, or `⌘N` from any page, on Windows and Linux `Ctrl+N`) or links a folder from anywhere (**Link a folder…**): after you choose it, Devid shows its domain and app type, and lets you pick its PHP version or, for a Node.js app, the dev server port, before you link it. **Add folder** parks a folder, so every project inside is served.
 - **Site details:** click a site for its type and how it is served, its local port, its [commands](/docs/commands) (Start, Stop, logs, Add command), [On demand](/docs/on-demand) for a proxy site, and [Share](/docs/tunnels). Explanations are behind each title's ⓘ, and **Open in browser** opens the site, which also wakes a sleeping one.
 - **Quick menu:** **⋯** on the web server card, at the bottom of the sidebar, lists the sites with their PHP versions, stops or restarts everything, switches the default PHP, and opens Settings or quits Devid.
 - **Mail:** the inbox for the mail your apps send: the messages with search, each one with its HTML, text, headers, source and attachments, and a notification for new mail if you want one. Turned off, the page turns Mail on. See [Mail](/docs/mail).
 - **Databases:** a tab for MySQL, PostgreSQL and MongoDB. Each has its server with a switch and **Open in Terminal** (its client at the prompt, in the terminal app you pick), its accounts with **Copy .env**, Copy password, New password… and **Add account**, and its port and series. See [Databases](/docs/databases).
-- **Logs:** the sources are on the left, grouped as web server, PHP and each site's commands. The log is on the right, with All, Warnings and Errors, search and Follow. A red count marks errors that arrive while the page is open. **⋯** shows the file in Finder or Explorer, or copies its path. Colors and progress bars written for a terminal are shown as plain text.
+- **Logs:** the sources are on the left, grouped as web server, PHP and each site's commands. The log is on the right, with All, Warnings and Errors, search and Follow. A red count marks errors that arrive while the page is open. **⋯** shows the file in Finder, Explorer or your file manager, or copies its path. Colors and progress bars written for a terminal are shown as plain text.
 - **Its icon,** in the menu bar or the notification area, shows whether Devid runs, a dot when updates are available, and how many commands run. Its menu starts, stops and restarts everything, stops a command or a share, opens a sleeping on-demand site (which wakes it), opens the inbox or sends a test email, and opens the window or Settings. On Windows, a click opens the window and a right click the menu. Windows hides new icons behind the notification area's arrow; Settings › Personalization › Taskbar › **Other system tray icons** keeps Devid's in view.
-- **With its window closed,** the app is only that icon (under 10 MB, no CPU at idle). It leaves the Dock and Cmd+Tab, or the taskbar on Windows.
+- **With its window closed,** the app is only that icon (under 10 MB, no CPU at idle). It leaves the Dock and Cmd+Tab, or the taskbar on Windows. On Linux there is no icon, so closing the window ends the app; your sites and databases keep running. [Linux](/docs/linux#the-desktop-app) lists what else differs there.
 - **Terminal:** Settings › Terminal › **Add to PATH** puts Devid's commands (`php`, `php8.4`, `composer`, `nginx`, `caddy`, `mailpit`…) on your `PATH` for new terminals, and **Remove from PATH** takes them off again. See [Terminal commands](/docs/terminal).
 - **Updates:** Settings › Update Devid (from 0.12.1) downloads and installs the new version in the background, restarts the daemon, and reopens the window as the new version. From 0.13.0, Settings shows each update's progress: the step, the percentage, the megabytes downloaded, the speed and the time left, for Devid itself and for PHP, the web servers and extensions; the sidebar shows the percentage too. A failed update says which step stopped. **Try again** runs it again; for PHP and the web servers it picks up from the one that failed. The update from an older version to 0.13.0 shows no progress yet, because the older app runs it. A terminal opens only if the system setup needs your password, or an administrator on Windows. `devid self-update` in a terminal does the same and updates the app too; an app with no window open moves to the new version by itself.
 - **Removal:** `devid uninstall` removes the app.

@@ -26,6 +26,7 @@ Start with `devid doctor`. It checks every part of the installation and prints a
 | A site shows the wrong PHP version | Run `devid sites` to see each site's version, then `devid isolate <version>` inside the project. |
 | A Laravel page shows no styles or scripts in Safari, while Chrome shows it | Vite runs on plain HTTP, which Safari blocks on an `https://` page. Set `APP_URL=https://<site>.test` in `.env`, then start Vite from Devid (0.18 or later). See [Laravel and Vite](/docs/laravel-vite). |
 | The certificate is not trusted | Run `devid helper install` to trust the CA again, then restart the browser. |
+| The desktop app does not open on Linux | WebKitGTK 4.1 is probably missing: `devid doctor` checks it and names the package to install. |
 | Mail does not start: its port is in use | `devid mail` names the program that holds it. Pick another port with `devid mail port <port>`, and set `MAIL_PORT` in your apps' `.env` to match. |
 | Share says cloudflared is not found | Install cloudflared in one of the folders the error names. Without Homebrew, put the official download in `~/.local/bin` (from 0.16; with 0.15, also run `sudo ln -s ~/.local/bin/cloudflared /usr/local/bin/`). See [Local port and Share](/docs/tunnels). |
 | An app's mail does not show up | Check that Mail runs (`devid mail`) and that the app's `.env` has `MAIL_HOST=127.0.0.1` and Devid's `MAIL_PORT`. `devid mail test` sends a test email. |

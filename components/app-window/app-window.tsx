@@ -988,7 +988,7 @@ export function AppWindowSection() {
     <section id="app" className="fx-sec" aria-labelledby="app-window-title">
       <div className="fx-in">
         <div className="fx-head">
-          <span className="fx-eyebrow">The desktop app · macOS and Windows</span>
+          <span className="fx-eyebrow">The desktop app · macOS, Windows, Linux</span>
           <h2 id="app-window-title" className="fx-h2">Everything Devid runs, in one window</h2>
           <p className="fx-lede">Pick a feature to see where it lives. The window is clickable too.</p>
         </div>

@@ -1,36 +1,47 @@
 ---
 title: Linux
-description: "Devid di Ubuntu dan Arch Linux: apa yang diinstal dulu, apa yang diubah setup, dan browser-nya."
-translationOf: 'd1062eccbac8'
+description: "Devid di Ubuntu dan Arch Linux: apa yang diinstal dulu, aplikasi desktop, apa yang diubah setup, dan browser-nya."
+translationOf: '11fc79363869'
 ---
 
-Devid berjalan di Ubuntu 24.04 dan 26.04 sejak versi 0.19, dan di Arch Linux serta distribusi turunannya sejak versi 0.20, di x86_64 (Intel atau AMD 64-bit). Di Linux, Anda memakainya dari command line dan [TUI](/docs/tui); aplikasi desktop hanya untuk macOS dan Windows.
+Devid berjalan di Ubuntu 24.04 dan 26.04 sejak versi 0.19, dan di Arch Linux serta distribusi turunannya sejak versi 0.20, di x86_64 (Intel atau AMD 64-bit). Anda memakainya dari command line, [TUI](/docs/tui) atau, sejak versi 0.26, [aplikasi desktop](#the-desktop-app).
 
-Devid diuji secara manual di Ubuntu 24.04, di Arch Linux dengan KDE Plasma, dan di CachyOS dengan KDE Plasma dan fish. Sebelum setiap rilis, Devid menjalani setup, satu situs lewat HTTPS, dan uninstall di Ubuntu dan Arch, di runner GitHub.
+Devid diuji secara manual di Ubuntu 24.04, di Arch Linux dengan KDE Plasma, dan di CachyOS dengan KDE Plasma dan fish. Sebelum setiap rilis, Devid menjalani setup, satu situs lewat HTTPS, dan uninstall di Ubuntu dan Arch, dan aplikasi desktopnya menjalani instalasi, pembaruan, dan uninstall di Ubuntu, di runner GitHub.
 
 ## Instalasi [#install]
 
-Devid butuh curl, `certutil` untuk browser dan, di Arch, nftables. Instal semuanya, lalu jalankan perintah instalasi.
+Devid butuh curl, `certutil` untuk browser dan, di Arch, nftables. Aplikasi desktop juga butuh WebKitGTK 4.1, yang sudah ada di desktop Ubuntu. Instal semuanya, lalu jalankan perintah instalasi.
 
 Di Ubuntu, yang belum menyertakan curl (`certutil` ada di `libnss3-tools`):
 
 ```sh
 sudo apt install curl libnss3-tools
-curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh
+curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh -s -- --gui
 ```
 
-Di Arch Linux, CachyOS dan distribusi lain berbasis Arch (`certutil` ada di `nss`; CachyOS sudah punya ketiganya):
+Di Arch Linux, CachyOS dan distribusi lain berbasis Arch (`certutil` ada di `nss`; `-Syu` juga meng-upgrade sistem, yang memang diharapkan Arch sebelum menginstal paket baru):
 
 ```sh
-sudo pacman -S --needed curl nss nftables
-curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh
+sudo pacman -Syu --needed curl nss nftables webkit2gtk-4.1
+curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh -s -- --gui
 ```
 
-Kalau ada paket yang belum terinstal, setup menyebutkan namanya beserta perintah `apt` atau `pacman`-nya.
+Untuk CLI dan TUI saja, hilangkan `-s -- --gui` dan `webkit2gtk-4.1`. Kalau ada paket yang belum terinstal, setup menyebutkan namanya beserta perintah `apt` atau `pacman`-nya.
 
 Buka Firefox sekali sebelum menginstal, supaya Firefox punya profil tempat setup menambahkan certificate authority Devid. Kalau Anda baru membukanya pertama kali setelah itu, jalankan `devid setup` lagi.
 
-Setup menerima opsi yang sama seperti di macOS (lihat [Instalasi](/docs/install)), kecuali `--gui` dan `--server apache`.
+Setup menerima opsi yang sama seperti di macOS (lihat [Instalasi](/docs/install)), kecuali `--server apache`.
+
+## Aplikasi desktop [#the-desktop-app]
+
+Untuk menambahkannya ke Devid yang sudah terinstal, jalankan `devid self-update`, lalu `devid setup --gui`. Buka Devid dari menu aplikasi; GNOME kadang butuh beberapa detik untuk menampilkannya.
+
+Halamannya sama seperti di macOS dan Windows (lihat [Aplikasi desktop](/docs/desktop-app)). Yang berbeda:
+
+- **Hanya berupa jendela,** tanpa ikon di panel atau bar atas, dan tidak terbuka sendiri saat login. Menutup jendela mengakhiri aplikasi. Situs, database, dan Mail Anda tetap berjalan, karena daemon yang menyajikannya.
+- **Notifikasi** email baru muncul selama aplikasi terbuka.
+- **Setelah pembaruan** dari terminal, tutup Devid lalu buka lagi untuk mendapat versi barunya.
+- **WebKitGTK 4.1** menggambar halaman-halamannya. Kalau belum ada, setup dan `devid doctor` menyebutkan paketnya: `libwebkit2gtk-4.1-0` di Ubuntu, `webkit2gtk-4.1` di Arch. Setelah paket itu terinstal, aplikasi bisa dibuka; Anda tidak perlu menjalankan setup lagi.
 
 ## Apa yang diubah setup [#what-setup-changes]
 
@@ -45,6 +56,7 @@ Sebagai user Anda, di folder home Anda:
   Buka terminal baru untuk memakainya. Aplikasi yang Anda jalankan dari menu desktop baru melihatnya setelah Anda login lagi (diperiksa di KDE Plasma dengan SDDM dan dengan Plasma Login Manager).
 - Daemon, sebagai systemd user unit: `~/.config/systemd/user/devid.service`. Daemon berjalan saat Anda login dan berhenti saat Anda logout.
 - Certificate authority Devid di database sertifikat milik browser, dengan `certutil` (lihat [Browser](#browsers)).
+- Dengan `--gui`, aplikasi di `~/.devid/app`, entri menunya di `~/.local/share/applications` dan ikonnya di `~/.local/share/icons/hicolor`.
 
 Dengan password Anda, sekali (sudo):
 
@@ -74,10 +86,10 @@ Di Arch, Firefox dan Chromium dari paket Arch juga membaca penyimpanan sistem, l
 ## Aplikasi Flatpak dan terminal [#flatpak-apps-and-terminals]
 
 - Aplikasi yang diinstal sebagai Flatpak, misalnya dari Discover KDE, berjalan di sandbox dan tidak melihat program di luarnya, termasuk `php` Devid. Editor dari paket distribusi Anda (atau AUR) bisa melihatnya.
-- Discover menginstal Konsole sebagai Flatpak, yang selalu terbuka di folder home Anda. Aksi **open in Terminal** di TUI butuh terminal yang terbuka di folder situs, jadi instal terminal dari paket distribusi Anda, misalnya `sudo pacman -S --needed konsole` atau `gnome-terminal`. Instalasi KDE di Arch (profil KDE `archinstall`) tidak menyertakan terminal sendiri.
+- Discover menginstal Konsole sebagai Flatpak, yang selalu terbuka di folder home Anda. Untuk membuka folder situs di terminal dari TUI atau aplikasi, Anda butuh terminal yang bisa dibuka di folder tertentu, jadi instal terminal dari paket distribusi Anda, misalnya `sudo pacman -S --needed konsole` atau `gnome-terminal`. Instalasi KDE di Arch (profil KDE `archinstall`) tidak menyertakan terminal sendiri.
 
 ## Belum tersedia di Linux [#not-on-linux-yet]
 
-- Aplikasi desktop.
+- Ikon untuk aplikasi desktop, dan membukanya saat login.
 - Apache. Pakai nginx, yang menjadi default, atau Caddy.
 - Linux di arm64. Debian, Fedora dan distribusi lain belum diuji, dan distribusi tanpa systemd (Artix, Void) tidak didukung.

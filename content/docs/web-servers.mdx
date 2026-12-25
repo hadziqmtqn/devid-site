@@ -20,7 +20,7 @@ devid stop php-8.4             # stays stopped until `devid start php-8.4`
 devid stop all                 # stop everything (a daemon restart, e.g. at login, brings it back)
 devid start all
 devid autostart off            # after login, nginx and PHP wait for `devid start all` (default: on)
-devid login-item on            # show the Devid app's icon at login (default: off)
+devid login-item on            # show the Devid app's icon at login (default: off; not on Linux)
 devid logs                     # list logs
 devid logs php85-fpm.log -n 50 --follow   # php85-cgi.log on Windows
 nginx -t                       # test Devid's nginx config (see Terminal commands)

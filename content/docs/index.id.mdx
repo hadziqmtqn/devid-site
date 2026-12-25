@@ -1,10 +1,10 @@
 ---
 title: Pengantar
 description: Pengembangan PHP dan Node.js lokal untuk Mac Intel dan Apple silicon, untuk Windows 11, dan untuk Linux (Ubuntu dan Arch). Setiap proyek mendapat alamat https:// sendiri.
-translationOf: '5eb0145ee56e'
+translationOf: '116eb678815f'
 ---
 
-Devid adalah lingkungan pengembangan lokal untuk aplikasi PHP dan Node.js di macOS, di Windows 11, dan di Linux (Ubuntu, serta Arch Linux dan distribusi turunannya). Setiap folder yang Anda link atau park disajikan di `https://<name>.test` dengan sertifikat tepercaya. Devid menjalankan PHP 8.3, 8.4, 8.5 dan 8.6 berdampingan, dengan nginx, Caddy atau Apache sebagai web server. Aplikasi Node.js, Vite dan Next.js disajikan lewat dev server Anda sendiri, yang bisa dijalankan dan dihentikan Devid untuk Anda. `devid new` membuat proyek Laravel, WordPress, Symfony, CodeIgniter atau Node.js baru dengan alat resmi framework-nya, siap dibuka. Devid juga bisa menangkap email yang dikirim aplikasi Anda ke sebuah inbox di komputer Anda, dan menjalankan MySQL, PostgreSQL dan MongoDB untuknya. Devid tidak butuh Homebrew, Docker, atau mesin virtual. Anda memakainya dari command line, dari antarmuka terminal (TUI), atau, di macOS dan Windows, dari aplikasi desktop.
+Devid adalah lingkungan pengembangan lokal untuk aplikasi PHP dan Node.js di macOS, di Windows 11, dan di Linux (Ubuntu, serta Arch Linux dan distribusi turunannya). Setiap folder yang Anda link atau park disajikan di `https://<name>.test` dengan sertifikat tepercaya. Devid menjalankan PHP 8.3, 8.4, 8.5 dan 8.6 berdampingan, dengan nginx, Caddy atau Apache sebagai web server. Aplikasi Node.js, Vite dan Next.js disajikan lewat dev server Anda sendiri, yang bisa dijalankan dan dihentikan Devid untuk Anda. `devid new` membuat proyek Laravel, WordPress, Symfony, CodeIgniter atau Node.js baru dengan alat resmi framework-nya, siap dibuka. Devid juga bisa menangkap email yang dikirim aplikasi Anda ke sebuah inbox di komputer Anda, dan menjalankan MySQL, PostgreSQL dan MongoDB untuknya. Devid tidak butuh Homebrew, Docker, atau mesin virtual. Anda memakainya dari command line, dari antarmuka terminal (TUI), atau dari aplikasi desktop.
 
 Devid adalah open source dengan lisensi [GNU AGPL v3](https://github.com/hadziqmtqn/devid/blob/main/LICENSE). Kode sumbernya ada di [hadziqmtqn/devid](https://github.com/hadziqmtqn/devid); rilisnya ada di [devid-binaries](https://github.com/hadziqmtqn/devid-binaries), dan laporan bug dikirim ke [issues devid](https://github.com/hadziqmtqn/devid/issues/new/choose).
 
@@ -38,19 +38,21 @@ Tanpa aplikasi desktop:
 irm https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.ps1 | iex
 ```
 
-Di Linux, instal dulu beberapa paket (lihat [Linux](/docs/linux)). Di Ubuntu:
+Di Linux, instal dulu beberapa paket (lihat [Linux](/docs/linux)). Dengan aplikasi desktop, di Ubuntu:
 
 ```sh
 sudo apt install curl libnss3-tools
-curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh
+curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh -s -- --gui
 ```
 
 Di Arch Linux dan CachyOS:
 
 ```sh
-sudo pacman -S --needed curl nss nftables
-curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh
+sudo pacman -Syu --needed curl nss nftables webkit2gtk-4.1
+curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh -s -- --gui
 ```
+
+Tanpa aplikasi desktop, hilangkan `-s -- --gui` dan `webkit2gtk-4.1`.
 
 Lalu buka terminal baru dan sajikan proyek Anda:
 
@@ -62,10 +64,10 @@ devid doctor
 <Cards>
   <Card title="Instalasi" href="/docs/install" description="Setiap langkah setup dan opsinya." />
   <Card title="Windows" href="/docs/windows" description="Smart App Control, port, dan apa yang berbeda dari macOS." />
-  <Card title="Linux" href="/docs/linux" description="Ubuntu dan Arch: paket yang diinstal dulu, dan browser-nya." />
+  <Card title="Linux" href="/docs/linux" description="Ubuntu dan Arch: paket yang diinstal dulu, aplikasinya, dan browser-nya." />
   <Card title="Situs" href="/docs/sites" description="Park, link, dan versi PHP per situs." />
   <Card title="Proyek baru" href="/docs/new-project" description="Laravel, WordPress, Next.js dan lainnya, langsung disajikan." />
   <Card title="Ekstensi PHP" href="/docs/extensions" description="imagick, mongodb, swoole dan lainnya, sudah di-build." />
   <Card title="Database" href="/docs/databases" description="MySQL, PostgreSQL dan MongoDB, dengan satu akun per aplikasi." />
-  <Card title="Aplikasi desktop" href="/docs/desktop-app" description="Ikonnya, jendelanya dan pembaruannya." />
+  <Card title="Aplikasi desktop" href="/docs/desktop-app" description="Jendelanya, ikonnya dan pembaruannya." />
 </Cards>

@@ -35,4 +35,4 @@ devid app port erdbpro-saas off
 - **Links in your app:** an app that builds URLs from `APP_URL` still links to its `.test` address. An app that ignores `X-Forwarded-Proto` may link to `http://`. In Laravel, trust the proxy to fix the second: `$middleware->trustProxies(at: '*')` in `bootstrap/app.php`.
 - **Laravel with Vite:** while Vite runs, a visitor's page loads its scripts and CSS from the Vite on your computer, which they cannot reach. Stop Vite, which removes `public/hot`, and run `npm run build` before you share. See [Laravel and Vite](/docs/laravel-vite).
 
-The desktop app has a Share card under a site's details, with the link and a Copy button. The app's icon lists shared sites with Stop sharing. In the TUI, press `h` in a site's menu.
+The desktop app has a Share card under a site's details, with the link and a Copy button. On macOS and Windows, the app's icon lists shared sites with Stop sharing. In the TUI, press `h` in a site's menu.

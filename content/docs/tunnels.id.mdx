@@ -1,7 +1,7 @@
 ---
 title: Port lokal dan Share
 description: "Sajikan situs di port lokal yang tetap untuk tunnel Anda sendiri, atau bagikan dengan tautan publik sementara."
-translationOf: 'b5bf5aff1d5a'
+translationOf: '9609919eba0a'
 ---
 
 ## Port lokal untuk tunnel Anda sendiri [#a-local-port-for-your-own-tunnel]
@@ -36,4 +36,4 @@ devid app port erdbpro-saas off
 - **Tautan di aplikasi Anda:** aplikasi yang membuat URL dari `APP_URL` tetap menautkan ke alamat `.test`-nya. Aplikasi yang mengabaikan `X-Forwarded-Proto` mungkin menautkan ke `http://`. Di Laravel, percayai proxy untuk memperbaiki masalah kedua: `$middleware->trustProxies(at: '*')` di `bootstrap/app.php`.
 - **Laravel dengan Vite:** selama Vite berjalan, halaman pengunjung memuat skrip dan CSS dari Vite di komputer Anda, yang tidak bisa mereka jangkau. Hentikan Vite, yang akan menghapus `public/hot`, lalu jalankan `npm run build` sebelum membagikan. Lihat [Laravel dan Vite](/docs/laravel-vite).
 
-Aplikasi desktop punya kartu Share di detail situs, dengan tautannya dan tombol Copy. Ikon aplikasi menampilkan daftar situs yang dibagikan, dengan Stop sharing. Di TUI, tekan `h` di menu situs.
+Aplikasi desktop punya kartu Share di detail situs, dengan tautannya dan tombol Copy. Di macOS dan Windows, ikon aplikasi menampilkan daftar situs yang dibagikan, dengan Stop sharing. Di TUI, tekan `h` di menu situs.

@@ -1,35 +1,46 @@
 ---
 title: Linux
-description: "Devid on Ubuntu and on Arch Linux: what to install first, what setup changes, and the browsers."
+description: "Devid on Ubuntu and on Arch Linux: what to install first, the desktop app, what setup changes, and the browsers."
 ---
 
-Devid runs on Ubuntu 24.04 and 26.04 from version 0.19, and on Arch Linux and the distributions built on it from version 0.20, on x86_64 (64-bit Intel or AMD). On Linux you use it from the command line and the [TUI](/docs/tui); the desktop app is for macOS and Windows.
+Devid runs on Ubuntu 24.04 and 26.04 from version 0.19, and on Arch Linux and the distributions built on it from version 0.20, on x86_64 (64-bit Intel or AMD). You use it from the command line, the [TUI](/docs/tui) or, from version 0.26, the [desktop app](#the-desktop-app).
 
-It is tested by hand on Ubuntu 24.04, on Arch Linux with KDE Plasma and on CachyOS with KDE Plasma and fish. Before each release, it goes through setup, a site over HTTPS and uninstall on Ubuntu and on Arch, on GitHub's runners.
+It is tested by hand on Ubuntu 24.04, on Arch Linux with KDE Plasma and on CachyOS with KDE Plasma and fish. Before each release, it goes through setup, a site over HTTPS and uninstall on Ubuntu and on Arch, and the desktop app through install, update and uninstall on Ubuntu, on GitHub's runners.
 
 ## Install
 
-Devid needs curl, `certutil` for the browsers and, on Arch, nftables. Install them, then run the install command.
+Devid needs curl, `certutil` for the browsers and, on Arch, nftables. The desktop app also needs WebKitGTK 4.1, which Ubuntu's desktop has already. Install them, then run the install command.
 
 On Ubuntu, which comes without curl (`certutil` is in `libnss3-tools`):
 
 ```sh
 sudo apt install curl libnss3-tools
-curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh
+curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh -s -- --gui
 ```
 
-On Arch Linux, CachyOS and other Arch-based distributions (`certutil` is in `nss`; CachyOS has all three already):
+On Arch Linux, CachyOS and other Arch-based distributions (`certutil` is in `nss`; `-Syu` also upgrades the system, which Arch expects before a new package):
 
 ```sh
-sudo pacman -S --needed curl nss nftables
-curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh
+sudo pacman -Syu --needed curl nss nftables webkit2gtk-4.1
+curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-latest/install.sh | sh -s -- --gui
 ```
 
-If a package is missing, setup names it, with `apt` or `pacman`.
+For the CLI and the TUI only, leave out `-s -- --gui` and `webkit2gtk-4.1`. If a package is missing, setup names it, with `apt` or `pacman`.
 
 Open Firefox once before you install, so it has a profile for setup to add Devid's certificate authority to. If you open it for the first time later, run `devid setup` again.
 
-Setup takes the same options as on macOS (see [Install](/docs/install)), except `--gui` and `--server apache`.
+Setup takes the same options as on macOS (see [Install](/docs/install)), except `--server apache`.
+
+## The desktop app
+
+To add it to a Devid you already have, run `devid self-update`, then `devid setup --gui`. Open Devid from the application menu; GNOME can take a few seconds to list it.
+
+It has the same pages as on macOS and Windows (see [The desktop app](/docs/desktop-app)). What differs:
+
+- **It is a window only,** without an icon in the panel or the top bar, and it does not open at login. Closing the window ends the app. Your sites, databases and Mail keep running, since the daemon serves them.
+- **Notifications** for new mail come while the app is open.
+- **After an update** made in a terminal, close Devid and open it again to get the new version.
+- **WebKitGTK 4.1** draws its pages. If it is missing, setup and `devid doctor` name the package: `libwebkit2gtk-4.1-0` on Ubuntu, `webkit2gtk-4.1` on Arch. Once it is installed, the app opens; you do not need to run setup again.
 
 ## What setup changes
 
@@ -44,6 +55,7 @@ As you, in your home folder:
   Open a new terminal to use it. Apps you start from the desktop's menu see it after you log in again (checked on KDE Plasma with SDDM and with Plasma Login Manager).
 - The daemon, as a systemd user unit: `~/.config/systemd/user/devid.service`. It starts when you log in and stops when you log out.
 - Devid's certificate authority in the browsers' own databases, with `certutil` (see [Browsers](#browsers)).
+- With `--gui`, the app in `~/.devid/app`, its entry in `~/.local/share/applications` and its icons in `~/.local/share/icons/hicolor`.
 
 With your password, once (sudo):
 
@@ -73,10 +85,10 @@ On Arch, Firefox and Chromium from Arch's packages also read the system store, t
 ## Flatpak apps and terminals
 
 - Apps installed as Flatpaks, for example from KDE's Discover, run in a sandbox and do not see programs outside it, Devid's `php` included. Editors from your distribution's packages (or the AUR) do.
-- Discover installs Konsole as a Flatpak, which always starts in your home folder. The TUI's **open in Terminal** action needs a terminal that opens in the site's folder, so install one from your distribution's packages, for example `sudo pacman -S --needed konsole` or `gnome-terminal`. Arch's KDE install (`archinstall`'s KDE profile) comes without a terminal of its own.
+- Discover installs Konsole as a Flatpak, which always starts in your home folder. To open a site's folder in a terminal from the TUI or the app, you need a terminal that starts in a given folder, so install one from your distribution's packages, for example `sudo pacman -S --needed konsole` or `gnome-terminal`. Arch's KDE install (`archinstall`'s KDE profile) comes without a terminal of its own.
 
 ## Not on Linux yet
 
-- The desktop app.
+- An icon for the desktop app, and opening it at login.
 - Apache. Use nginx, the default, or Caddy.
 - Linux on arm64. Debian, Fedora and other distributions are not tested yet, and distributions without systemd (Artix, Void) are not supported.

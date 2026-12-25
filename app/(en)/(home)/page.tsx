@@ -95,7 +95,7 @@ export default function HomePage() {
     </article>
     <article style={{ background: "#16151F", color: "#F4F4FA", borderRadius: "16px", padding: "clamp(20px, 1.8cqi, 26px)", display: "flex", flexDirection: "column", gap: "8px" }}>
     <h3 style={{ margin: "0", fontFamily: "var(--font-space-grotesk), sans-serif", fontSize: "22px", fontWeight: "600" }}>macOS, Windows and Linux</h3>
-    <p style={{ margin: "0", color: "#C9C7D6" }}>Tested by hand on an M1 with macOS 26, on Intel with macOS 14 Sonoma, on Windows 11 and Windows Server 2025, and on Ubuntu 24.04, Arch Linux and CachyOS. On Linux, the CLI and the TUI for now: the desktop app is next.</p>
+    <p style={{ margin: "0", color: "#C9C7D6" }}>Tested by hand on an M1 with macOS 26, on Intel with macOS 14 Sonoma, on Windows 11 and Windows Server 2025, and on Ubuntu 24.04, Arch Linux and CachyOS. The CLI, the TUI and the desktop app run on all three.</p>
     </article>
     </div>
     </div>
