@@ -26,7 +26,7 @@ export const latest: Plan & { version: string } = {
 export const releases: Release[] = [
   {
     version: '0.26',
-    date: 'December 2026',
+    date: '26 December 2026',
     items: [
       'The desktop app on Linux: Ubuntu 24.04 and 26.04, Arch Linux and the distributions built on it, with `devid setup --gui`',
       'A window from the application menu, with your desktop’s own folder dialog, notifications, file manager and terminal; closing it leaves your sites and databases running',
