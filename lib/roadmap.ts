@@ -26,7 +26,7 @@ export const latest: Plan & { version: string } = {
 export const releases: Release[] = [
   {
     version: '0.27',
-    date: 'December 2026',
+    date: '27 December 2026',
     items: [
       'MariaDB 11.8 and 12.3 on macOS, Linux and Windows, with `devid db start mariadb`: next to MySQL, with a port, data and accounts of its own, and about half its memory at rest',
       'A MariaDB tab on the desktop app’s Databases page, `mariadb` and `mariadb-dump` in the terminal, and the same tools for coding agents in `devid mcp`',
