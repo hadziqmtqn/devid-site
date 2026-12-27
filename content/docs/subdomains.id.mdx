@@ -1,7 +1,7 @@
 ---
 title: Subdomain
 description: "Setiap situs juga menjawab di shop.<nama>.test, dengan sertifikatnya: untuk Route::domain() Laravel, paket tenancy dan jaringan WordPress."
-translationOf: '8576b64c8464'
+translationOf: '2e6bcf2a0be8'
 ---
 
 Mulai Devid 0.23, setiap situs juga menjawab di satu tingkat subdomain. `https://acme.shop.test` menuju folder yang sama dengan `https://shop.test`, dengan sertifikat yang sama. Tidak ada yang perlu dinyalakan.
@@ -38,7 +38,7 @@ devid db user add mysql shop --create-databases     # akun baru
 devid db user create-databases mysql shop on        # akun yang sudah ada, atau off untuk menghentikannya
 ```
 
-- **MySQL:** akun boleh membuat dan menghapus database bernama `shop_…`, dan tidak yang lain. Isi prefix database paket dengan nama akun ditambah `_`. Di `stancl/tenancy`, itu `'prefix' => 'shop_'` di bawah `database` pada `config/tenancy.php`.
+- **MySQL dan MariaDB:** akun boleh membuat dan menghapus database bernama `shop_…`, dan tidak yang lain. Isi prefix database paket dengan nama akun ditambah `_`. Di `stancl/tenancy`, itu `'prefix' => 'shop_'` di bawah `database` pada `config/tenancy.php`.
 - **PostgreSQL:** akun boleh membuat database dengan nama apa pun, dan menjadi pemilik database yang dibuatnya. Database milik akun lain tetap tidak bisa dijangkaunya.
 - **MongoDB:** tidak tersedia.
 - **Di aplikasi desktop:** Databases › **Add account** › **May make databases**, atau **⋯** › **Let it make databases…** pada sebuah akun. **Di TUI:** tampilan akun, `m`.

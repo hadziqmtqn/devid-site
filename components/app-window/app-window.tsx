@@ -96,7 +96,7 @@ const INITIAL: State = {
   page: 'sites', site: null, sheet: false, tpl: 'laravel', npName: 'crm', addMenu: false,
   ext: null, extTab: 'catalog', extSel: {},
   mail: 1, read: { 1: true }, mailTab: 'preview', mailFilter: 'all', mailQ: '',
-  db: 'mysql', dbOn: { mysql: true, postgresql: false, mongodb: false }, dbPort: {},
+  db: 'mysql', dbOn: { mysql: true, mariadb: false, postgresql: false, mongodb: false }, dbPort: {},
   log: 'app-shop-queue.log', level: 'all', logQ: '', srcQ: '', open: {}, follow: true,
   sw: { autostart: true, login: true, xdebug: false, pcov: false },
   stopped: {}, odOff: {}, shares: { client: SHARE_URL }, ports: { client: '8080' }, roots: {}, ups: {},
@@ -632,7 +632,7 @@ function DatabasesPage({ s, set, spot }: PageProps) {
             <h4 className="aw-h2">Settings</h4>
             <div className="aw-card">
               <div className="aw-row">
-                <div className="aw-grow"><label htmlFor="aw-db-port">Port</label><Tip label={'The usual port for ' + X.label + '. It stays the same, so .env files keep working.'} /></div>
+                <div className="aw-grow"><label htmlFor="aw-db-port">Port</label><Tip label={(X.usual ? 'The usual port ' + X.usual + ' was taken, so Devid took the next free one.' : 'The usual port for ' + X.label + '.') + ' It stays the same, so .env files keep working.'} /></div>
                 <input className="aw-input port aw-mono" id="aw-db-port" type="text" value={s.dbPort[s.db] ?? String(X.port)} onChange={(e) => { const v = e.target.value; set((st) => ({ dbPort: { ...st.dbPort, [st.db]: v } })); }} spellCheck={false} autoComplete="off" />
               </div>
               <div className="aw-row">
@@ -733,7 +733,7 @@ function SettingsPage({ s, set, spot }: PageProps) {
       <h4 className="aw-h2">Terminal</h4>
       <div className="aw-card">
         <div className="aw-row"><div className="aw-grow"><div>Devid&apos;s commands in Terminal</div><div className="aw-sub">On PATH in ~/.zshrc. A terminal window opened before this needs reopening.</div></div><Shown className="aw-btn">Remove from PATH</Shown></div>
-        <div className="aw-row"><span className="aw-sub aw-mono">php  php8.3  php8.4  php8.5  composer  nginx  caddy  mailpit  mysql  mysqldump  psql  pg_dump</span></div>
+        <div className="aw-row"><span className="aw-sub aw-mono">php  php8.3  php8.4  php8.5  composer  nginx  caddy  mailpit  mysql  mysqldump  mariadb  mariadb-dump  psql  pg_dump</span></div>
       </div>
       <h4 className="aw-h2">Domains</h4>
       <div className="aw-card">
@@ -781,7 +781,8 @@ function NewProjectSheet({ s, set, onClose, dialogRef }: Omit<PageProps, 'spot'>
   if (!port && t !== 'static') opts.push({ label: 'PHP', value: 'Default (8.5)', tip: 'Default follows Devid’s default PHP. A version pins the site to it, as Isolate does.' });
   if (t === 'laravel') opts.push({ label: 'Starter kit', value: 'None', tip: 'Laravel’s starter kits build with Vite+, which needs Node.js 22.18+, 24.11+ or 26+; this Mac has 24.11.1. They come from each kit’s main branch, as Laravel’s installer takes them.' });
   if (t === 'symfony') opts.push({ label: 'Kind', value: 'Web app', tip: 'The web app adds Twig, Doctrine, forms and Mailer (composer require webapp), without Docker files. The skeleton is the bare kernel, with no database layer.' });
-  if (t === 'laravel' || t === 'symfony') opts.push({ label: 'Database', value: 'SQLite', tip: 'SQLite needs no server. MySQL or PostgreSQL: Devid makes an account and a database named after the project, writes them to ' + (t === 'symfony' ? '.env.local' : '.env') + (t === 'laravel' ? ' and migrates' : '') + '. A database that is off starts first.' });
+  if (t === 'laravel' || t === 'symfony') opts.push({ label: 'Database', value: 'SQLite', tip: 'SQLite needs no server. For the others, Devid makes an account and a database named after the project, writes them to ' + (t === 'symfony' ? '.env.local' : '.env') + (t === 'laravel' ? ' and migrates' : '') + '. A database that is off starts first.' });
+  if (t === 'wordpress') opts.push({ label: 'Database', value: 'MySQL', tip: 'Devid makes an account and a database named after the project, writes them to wp-config.php. A database that is off starts first.' });
   if (t === 'wordpress') opts.push({ label: 'Sites', value: 'One site', tip: 'One site, or a network of sites with one install. In subfolders: name.test/shop. On subdomains: shop.name.test, which Devid serves with the site’s certificate.' });
   const facts: { t: string; mono?: string }[] = [];
   if (port) facts.push({ t: 'Your Node.js 24.11.1 and npm' }, { t: 'Dev server on a free port from ' + port + ', started by the site’s first visit' });
@@ -966,7 +967,7 @@ export function AppWindowSection() {
 
   const detail = s.page === 'sites' && s.site ? s.site : null;
   const unread = MAILS.filter((m) => !s.read[m.id]).length;
-  const dbRunning = (['mysql', 'postgresql'] as const).filter((e) => s.dbOn[e]).length;
+  const dbRunning = DB_ORDER.filter((e) => s.dbOn[e]).length;
   const overlayKey = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'Escape') {
       e.stopPropagation();

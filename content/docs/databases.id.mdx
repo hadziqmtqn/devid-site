@@ -1,15 +1,16 @@
 ---
 title: Database
-description: "MySQL, PostgreSQL dan MongoDB di komputer Anda, dengan akun dan baris .env-nya dalam satu langkah."
-translationOf: '515df82bc3ef'
+description: "MySQL, MariaDB, PostgreSQL dan MongoDB di komputer Anda, dengan akun dan baris .env-nya dalam satu langkah."
+translationOf: '9843423254af'
 ---
 
-Devid menjalankan MySQL, PostgreSQL dan MongoDB untuk aplikasi Anda, dari build di rilis Devid (diperiksa sha256-nya), di macOS, Windows dan Linux. Masing-masing mati sampai Anda menjalankannya. Membuat akun untuk sebuah aplikasi, atau memberi akun password baru, cukup satu langkah.
+Devid menjalankan MySQL, MariaDB, PostgreSQL dan MongoDB untuk aplikasi Anda, dari build di rilis Devid (diperiksa sha256-nya), di macOS, Windows dan Linux. Masing-masing mati sampai Anda menjalankannya. Membuat akun untuk sebuah aplikasi, atau memberi akun password baru, cukup satu langkah.
 
 ## Menjalankan database [#start-a-database]
 
 ```sh
 devid db start mysql        # pertama kali: mengunduh MySQL 8.4, menyiapkannya, memilih port-nya
+devid db start mariadb      # MariaDB 11.8
 devid db start postgresql   # PostgreSQL 18
 devid db start mongodb      # MongoDB 8.0, dengan mongosh
 devid db                    # status, versi dan alamat masing-masing
@@ -18,9 +19,10 @@ devid db stop mysql         # menghentikannya dan membiarkannya mati; datanya te
 
 Di aplikasi desktop: **Databases**, tab engine-nya, lalu **Start**. Di TUI: halaman `5`, `enter` pada database-nya.
 
-- **Alamat:** hanya `127.0.0.1`, di port yang biasa (3306, 5432 atau 27017) jika kosong, atau port kosong berikutnya. Port itu disimpan, jadi file `.env` Anda tetap berfungsi. `devid db port mysql 3310` memindahkannya.
+- **Alamat:** hanya `127.0.0.1`, di port yang biasa (3306 untuk MySQL dan MariaDB, 5432 atau 27017) jika kosong, atau port kosong berikutnya. Port itu disimpan, jadi file `.env` Anda tetap berfungsi. `devid db port mysql 3310` memindahkannya.
+- **MySQL dan MariaDB** bisa berjalan bersamaan. Masing-masing punya port, data dan akun sendiri, dan yang dijalankan belakangan memakai port kosong berikutnya.
 - **Kapan berjalan:** sejak pertama kali dijalankan, database ikut berjalan bersama Devid. `devid db stop` membuatnya tetap mati sampai Anda menjalankannya lagi.
-- **Memori saat diam:** MySQL sekitar 175–225 MB, PostgreSQL 11–26 MB, MongoDB 15–35 MB di macOS (sekitar 95 MB di Windows, 140–190 MB di Linux). Jalankan hanya yang Anda pakai.
+- **Memori saat diam:** MySQL sekitar 175–225 MB, MariaDB sekitar 95 MB (120 MB di Windows), PostgreSQL 11–26 MB, MongoDB 15–35 MB di macOS (sekitar 95 MB di Windows, 140–190 MB di Linux). Jalankan hanya yang Anda pakai.
 
 ## Satu akun untuk setiap aplikasi [#an-account-for-each-app]
 
@@ -38,7 +40,7 @@ DB_USERNAME=shop
 DB_PASSWORD=…
 ```
 
-Taruh baris-baris ini di `.env` aplikasi, menggantikan baris `DB_`-nya. Untuk PostgreSQL, `DB_CONNECTION` berisi `pgsql`. Untuk MongoDB, barisnya adalah `DB_URI` dan `DB_DATABASE`, sesuai yang dibaca paket MongoDB untuk Laravel.
+Taruh baris-baris ini di `.env` aplikasi, menggantikan baris `DB_`-nya. Untuk MariaDB, `DB_CONNECTION` berisi `mariadb`, yang dikenal Laravel sejak versi 11; di aplikasi yang lebih lama, tulis `mysql` di situ. Untuk PostgreSQL, isinya `pgsql`. Untuk MongoDB, barisnya adalah `DB_URI` dan `DB_DATABASE`, sesuai yang dibaca paket MongoDB untuk Laravel.
 
 | Untuk | Perintah |
 |---|---|
@@ -51,19 +53,19 @@ Taruh baris-baris ini di `.env` aplikasi, menggantikan baris `DB_`-nya. Untuk Po
 
 - **Password** yang dibuat Devid terdiri dari 24 huruf dan angka, tanpa karakter yang perlu dikutip di `.env`. Devid menyimpannya di file yang hanya bisa Anda baca, jadi `devid db env` bisa menampilkannya lagi kapan saja.
 - **Setelah password baru,** aplikasi yang masih memakai password lama tidak bisa tersambung sampai `.env`-nya berisi baris yang baru.
-- **Akun utama:** `root` MySQL dan `postgres` PostgreSQL tidak butuh password dari komputer Anda, seperti di DBngin. `root` MongoDB punya password, yang ditampilkan oleh `devid db env mongodb`.
-- **PHP:** PHP Devid sudah menyertakan `pdo_mysql`, `mysqli`, `pdo_pgsql` dan `pgsql`. Untuk MongoDB, tambahkan ekstensi `mongodb`: `devid php ext install 8.5 mongodb` (lihat [Ekstensi](/docs/extensions)).
+- **Akun utama:** `root` MySQL dan MariaDB serta `postgres` PostgreSQL tidak butuh password dari komputer Anda, seperti di DBngin. `root` MongoDB punya password, yang ditampilkan oleh `devid db env mongodb`.
+- **PHP:** PHP Devid sudah menyertakan `pdo_mysql` dan `mysqli`, untuk MySQL dan MariaDB, serta `pdo_pgsql` dan `pgsql`. Untuk MongoDB, tambahkan ekstensi `mongodb`: `devid php ext install 8.5 mongodb` (lihat [Ekstensi](/docs/extensions)).
 
 ## Di aplikasi desktop [#in-the-desktop-app]
 
-Halaman Databases punya tab untuk setiap engine.
+Halaman Databases punya tab untuk setiap engine, dengan port dari engine yang sedang berjalan. Di jendela yang sempit, port tidak ditampilkan di tab.
 
 - **Kartu server:** versi dan alamatnya, sakelar untuk menjalankan atau menghentikannya, **Open in Terminal**, dan **⋯** berisi Restart, Copy `.env` untuk akun utama, dan Show log.
 - **Accounts:** **Copy .env** di masing-masing akun, dan **⋯** berisi Copy password, New password…, Let it make databases… dan Remove…. **Add account** menanyakan nama, database dan password-nya (dibuatkan, atau milik Anda sendiri), lalu menampilkan password dan baris `.env` untuk disalin.
 - **Settings:** port, dan seri (seri lain diunduh dulu jika perlu).
 - **Storage:** folder data, dengan Show in Finder, Explorer atau file manager Anda.
 
-**Open in Terminal** membuka `mysql`, `psql` atau `mongosh` sebagai akun utama, langsung di prompt-nya. **▾** menampilkan aplikasi terminal di Mac Anda yang bisa menjalankan file `.command`, seperti Terminal, iTerm2 atau cmux. Di PC Windows, daftarnya berisi Windows Terminal, PowerShell dan Command Prompt, dan di Linux terminal yang ditemukannya, seperti GNOME Terminal atau Konsole. Aplikasi mengingat pilihan Anda. `root` MongoDB langsung login untuk Anda, tanpa menampilkan password-nya.
+**Open in Terminal** membuka `mysql`, `mariadb`, `psql` atau `mongosh` sebagai akun utama, langsung di prompt-nya. **▾** menampilkan aplikasi terminal di Mac Anda yang bisa menjalankan file `.command`, seperti Terminal, iTerm2 atau cmux. Di PC Windows, daftarnya berisi Windows Terminal, PowerShell dan Command Prompt, dan di Linux terminal yang ditemukannya, seperti GNOME Terminal atau Konsole. Aplikasi mengingat pilihan Anda. `root` MongoDB langsung login untuk Anda, tanpa menampilkan password-nya.
 
 ## Di TUI [#in-the-tui]
 
@@ -71,33 +73,53 @@ Halaman `5` menampilkan daftar database. `enter` pada salah satunya menampilkan 
 
 ## Dari terminal [#from-a-terminal]
 
-Setelah database terinstal, client-nya menjadi [perintah terminal](/docs/terminal): `mysql` dan `mysqldump`, `psql`, `pg_dump` dan `pg_restore`, serta `mongosh`. Tanpa host atau port, masing-masing tersambung ke server Devid sebagai akun utama:
+Setelah database terinstal, client-nya menjadi [perintah terminal](/docs/terminal): `mysql` dan `mysqldump`, `mariadb` dan `mariadb-dump`, `psql`, `pg_dump` dan `pg_restore`, serta `mongosh`. Tanpa host atau port, masing-masing tersambung ke server Devid sebagai akun utama:
 
 ```sh
 mysql                         # mysql> sebagai root
+mariadb                       # prompt MariaDB, sebagai root
 psql                          # postgres=# sebagai postgres
 mysqldump shop > shop.sql     # dump database shop
 ```
 
 - `mongosh` tersambung tanpa login. Jalankan `db.getSiblingDB("admin").auth("root", passwordPrompt())` lalu tempel password dari `devid db env mongodb`, atau pakai **Open in Terminal** di aplikasi.
 - Jika Anda menyebutkan host atau port, client itu tersambung ke sana, misalnya ke MySQL milik DBngin: `mysql -h 127.0.0.1 -P 3306 -u root`.
-- **Di PowerShell,** biarkan client yang membaca dan menulis file-nya, karena `>` bisa mengubah encoding-nya dan `<` tidak ada: `mysqldump shop --result-file=shop.sql` dan `mysql shop -e "source shop.sql"`, atau `pg_dump -f shop.sql shop` dan `psql -d shop -f shop.sql`.
+- `mysql` dan `mysqldump` selalu berarti MySQL Devid, sedangkan `mariadb` dan `mariadb-dump` berarti MariaDB-nya. Untuk server MySQL di tempat lain, pakai `mysql`: client `mariadb` tidak bisa login ke akun MySQL 8.4 yang biasa.
+- **Di Windows,** `mariadb` memperingatkan bahwa `--ssl-verify-server-cert` dinonaktifkan, karena `root` login tanpa password di sana. Peringatan itu tidak berbahaya: koneksinya tetap di PC Anda.
+- **Di PowerShell,** biarkan client yang membaca dan menulis file-nya, karena `>` bisa mengubah encoding-nya dan `<` tidak ada: `mysqldump shop --result-file=shop.sql` dan `mysql shop -e "source shop.sql"` (sama dengan `mariadb-dump` dan `mariadb`), atau `pg_dump -f shop.sql shop` dan `psql -d shop -f shop.sql`.
 
 ## Versi [#versions]
 
 | Engine | Seri | Default |
 |---|---|---|
 | MySQL | 8.4, 9.7 | 8.4 |
+| MariaDB | 11.8, 12.3 | 11.8 |
 | PostgreSQL | 15, 16, 17, 18, 19 | 18 |
 | MongoDB | 7.0, 8.0, 9.0 | 8.0 |
 
+- Kedua seri MariaDB adalah rilis jangka panjang: MariaDB memelihara 11.8 sampai Juni 2028 dan 12.3 sampai Juni 2029.
 - `devid db list --available` menampilkan seri yang bisa dijalankan komputer Anda.
 - `devid db use postgresql 17` menjalankan seri lain sebagai gantinya. Setiap seri menyimpan data dan akunnya sendiri. Untuk memindahkan data antarseri, dump dari satu seri lalu restore ke seri lainnya.
 - `devid update` memindahkan setiap seri yang terinstal ke build terbarunya. Datanya tetap.
 - **Batasan:**
-  - di macOS 12 dan 13, tidak ada MySQL, dan tidak ada MongoDB 8.0 atau 9.0 (7.0 bisa berjalan);
+  - di macOS 12 dan 13, tidak ada MySQL, dan tidak ada MongoDB 8.0 atau 9.0 (7.0 bisa berjalan). MariaDB di-build untuk macOS 12 dan yang lebih baru, tetapi baru dicoba di macOS 15 dan yang lebih baru;
   - MongoDB di prosesor Intel atau AMD butuh AVX;
-  - di Mac Intel, MySQL tidak mendapat perbaikan lagi setelah 8.4.11 dan 9.7.4, build terakhir yang dibuat Oracle untuk Mac Intel.
+  - di Mac Intel, MySQL tidak mendapat perbaikan lagi setelah 8.4.11 dan 9.7.4, build terakhir yang dibuat Oracle untuk Mac Intel. MariaDB di-build sendiri oleh Devid, juga untuk Intel.
+
+## Dari MySQL ke MariaDB [#from-mysql-to-mariadb]
+
+Database sebuah aplikasi bisa dipindahkan dengan dump. Dengan kedua server berjalan:
+
+```sh
+mysqldump shop > shop.sql        # dari MySQL Devid
+devid db user add mariadb shop   # akun dan database-nya di MariaDB
+mariadb shop < shop.sql          # ke MariaDB Devid
+devid db env mariadb shop        # baris baru untuk .env aplikasi
+```
+
+- Database di MySQL tetap seperti semula. Hapus akun dan datanya hanya setelah aplikasi berfungsi di MariaDB.
+- Collation default MySQL 8 bisa dimuat apa adanya, begitu juga view dan kolom generated. Kolom JSON menjadi `longtext` dengan pemeriksaan bahwa isinya JSON yang valid.
+- Tabel yang memakai fungsi yang tidak dimiliki MariaDB, misalnya `UUID_TO_BIN()` sebagai nilai default, tidak bisa dimuat. Ubah dulu di file dump-nya.
 
 ## Berdampingan dengan DBngin atau Homebrew [#next-to-dbngin-or-homebrew]
 

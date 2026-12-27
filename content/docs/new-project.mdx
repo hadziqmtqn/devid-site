@@ -32,7 +32,7 @@ In the desktop app: **Sites**, **+**, **New project…** (or `⌘N`, on Windows 
 | `php` | An `index.php` | The site |
 | `static` | An `index.html` | The site |
 | `laravel` | `composer create-project laravel/laravel`, or a starter kit with `--kit react`, `vue`, `svelte` or `livewire` | `APP_URL`, the database, Mail's lines while [Mail](/docs/mail) is on, and `migrate` |
-| `wordpress` | WP-CLI: WordPress's own download, checked against its checksums, then `wp config create` and `wp core install` | A MySQL account and database, and an admin login |
+| `wordpress` | WP-CLI: WordPress's own download, checked against its checksums, then `wp config create` and `wp core install` | A MySQL (or MariaDB) account and database, and an admin login |
 | `symfony` | `composer create-project symfony/skeleton`, then the web app (`composer require webapp`), without Docker files. `--kit skeleton` stops at the skeleton | `DATABASE_URL`, and `MAILER_DSN` while Mail is on, in `.env.local` |
 | `codeigniter` | `composer create-project codeigniter4/appstarter` | `.env`: `CI_ENVIRONMENT = development` and `app.baseURL` |
 | `react`, `vue`, `svelte`, `vite` | `npm create vite`, with TypeScript (`vite` is Vite's vanilla template) | The dev server, started by the first visit |
@@ -49,12 +49,13 @@ The tools are always their newest release, as their own docs run them. Devid che
 Laravel and Symfony's web app use SQLite unless you pick another database:
 
 ```sh
-devid new laravel shop --db mysql    # or --db pgsql
+devid new laravel shop --db mysql       # or --db mariadb, --db pgsql
 devid new symfony shop --db pgsql
+devid new wordpress blog --db mariadb   # instead of MySQL
 ```
 
-- **With `--db mysql` or `--db pgsql`,** Devid starts the [database](/docs/databases), downloading it the first time. It makes an account and a database named after the project (`my-shop` becomes `my_shop`) with a generated password, and writes their lines into `.env` (`.env.local` for Symfony). Laravel then migrates.
-- **WordPress** always gets a MySQL account and database.
+- **With `--db mysql`, `--db mariadb` or `--db pgsql`,** Devid starts the [database](/docs/databases), downloading it the first time. It makes an account and a database named after the project (`my-shop` becomes `my_shop`) with a generated password, and writes their lines into `.env` (`.env.local` for Symfony). Laravel then migrates.
+- **WordPress** needs a database server. It gets a MySQL account and database, or MariaDB ones with `--db mariadb`.
 - **The password** is printed at the end. `devid db env mysql shop` shows the `.env` lines again any time.
 
 ## WordPress

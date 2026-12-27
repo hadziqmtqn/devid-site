@@ -56,7 +56,7 @@ export const FEATURES: Feature[] = [
   { key: 'php', name: 'PHP', line: '8.3 to 8.6, extensions from a catalog', cli: 'devid php install 8.6' },
   { key: 'server', name: 'Web server', line: 'nginx, Caddy or Apache', cli: 'devid server use caddy' },
   { key: 'mail', name: 'Mail', line: 'An inbox for the mail your apps send', cli: 'devid mail on' },
-  { key: 'db', name: 'Databases', line: 'MySQL, PostgreSQL and MongoDB, with accounts', cli: 'devid db user add mysql shop' },
+  { key: 'db', name: 'Databases', line: 'MySQL, MariaDB, PostgreSQL and MongoDB', cli: 'devid db user add mysql shop' },
   { key: 'share', name: 'Share', line: 'A public link, or a local port', cli: 'devid share' },
   { key: 'logs', name: 'Logs', line: 'Every log, with search and Follow', cli: 'devid logs' },
   { key: 'updates', name: 'Updates', line: 'Newer builds of Devid, PHP and the servers', cli: 'devid update' },
@@ -165,11 +165,13 @@ export const EXTENSIONS: [string, string, boolean?][] = [
 
 export const PHP_VERSIONS: [string, number][] = [['8.3', 1204], ['8.4', 1206], ['8.5', 1208], ['8.6', 0]];
 
-export type DbKey = 'mysql' | 'postgresql' | 'mongodb';
+export type DbKey = 'mysql' | 'mariadb' | 'postgresql' | 'mongodb';
 
 export interface Database {
   label: string;
   port: number;
+  /** The engine's usual port, when another server has it. */
+  usual?: number;
   tile: string;
   series?: string;
   client?: string;
@@ -184,13 +186,17 @@ export const DATABASES: Record<DbKey, Database> = {
     label: 'MySQL', series: '8.4', port: 3306, tile: '#2F7FB5', client: 'mysql', clients: 'mysql · mysqldump', main: 'root', data: '~/.devid/data/mysql-8.4',
     users: [['root', 'Main account'], ['blog', 'Database blog'], ['shop', 'Database shop · makes databases']],
   },
+  mariadb: {
+    label: 'MariaDB', series: '11.8', port: 3307, usual: 3306, tile: '#8A5A3C', client: 'mariadb', clients: 'mariadb · mariadb-dump', main: 'root', data: '~/.devid/data/mariadb-11.8',
+    users: [['root', 'Main account · no password from this Mac'], ['store', 'Database store']],
+  },
   postgresql: {
     label: 'PostgreSQL', series: '18', port: 5432, tile: '#4A67B0', client: 'psql', clients: 'psql · pg_dump · pg_restore', main: 'postgres', data: '~/.devid/data/postgresql-18',
     users: [['postgres', 'Main account · no password from this Mac']],
   },
   mongodb: { label: 'MongoDB', port: 27017, tile: '#2F9E5B' },
 };
-export const DB_ORDER: DbKey[] = ['mysql', 'postgresql', 'mongodb'];
+export const DB_ORDER: DbKey[] = ['mysql', 'mariadb', 'postgresql', 'mongodb'];
 
 // New project: the templates in the app's order, the tool each one runs, and the dev server port of the Node.js ones.
 export type Template = 'laravel' | 'wordpress' | 'symfony' | 'codeigniter' | 'php' | 'static' | 'react' | 'vue' | 'svelte' | 'vite' | 'next' | 'nuxt' | 'sveltekit' | 'astro' | 'express';
@@ -233,7 +239,7 @@ export const PAGE_SUBTITLE: Record<Page, string> = {
   php: 'PHP 8.3 to 8.6 side by side; pick one per site.',
   server: 'Status, engine choice and configuration.',
   mail: 'SMTP 127.0.0.1:2525 · 3 messages',
-  databases: 'MySQL, PostgreSQL and MongoDB, run by Devid on this Mac.',
+  databases: 'MySQL, MariaDB, PostgreSQL and MongoDB, run by Devid on this Mac.',
   logs: 'Log files in ~/.devid/log.',
   settings: 'Preferences for Devid on this Mac.',
 };

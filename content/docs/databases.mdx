@@ -1,14 +1,15 @@
 ---
 title: Databases
-description: "MySQL, PostgreSQL and MongoDB on your computer, with an account and its .env lines in one step."
+description: "MySQL, MariaDB, PostgreSQL and MongoDB on your computer, with an account and its .env lines in one step."
 ---
 
-Devid runs MySQL, PostgreSQL and MongoDB for your apps, from builds in Devid's releases (sha256-checked), on macOS, Windows and Linux. Each one is off until you start it. Creating an account for an app, or giving one a new password, is one step.
+Devid runs MySQL, MariaDB, PostgreSQL and MongoDB for your apps, from builds in Devid's releases (sha256-checked), on macOS, Windows and Linux. Each one is off until you start it. Creating an account for an app, or giving one a new password, is one step.
 
 ## Start a database
 
 ```sh
 devid db start mysql        # the first time: downloads MySQL 8.4, sets it up, picks its port
+devid db start mariadb      # MariaDB 11.8
 devid db start postgresql   # PostgreSQL 18
 devid db start mongodb      # MongoDB 8.0, with mongosh
 devid db                    # each one's state, version and address
@@ -17,9 +18,10 @@ devid db stop mysql         # stops it and keeps it off; the data stays
 
 In the desktop app: **Databases**, the engine's tab, then **Start**. In the TUI: page `5`, `enter` on the database.
 
-- **Address:** `127.0.0.1` only, at the usual port (3306, 5432 or 27017) when it is free, else the next free one. The port is kept, so your `.env` files keep working. `devid db port mysql 3310` moves it.
+- **Address:** `127.0.0.1` only, at the usual port (3306 for MySQL and MariaDB, 5432 or 27017) when it is free, else the next free one. The port is kept, so your `.env` files keep working. `devid db port mysql 3310` moves it.
+- **MySQL and MariaDB** can run at the same time. Each has its own port, data and accounts, and the one you start second takes the next free port.
 - **When it runs:** from its first start on, a database starts with Devid. `devid db stop` keeps it off until you start it again.
-- **Memory at rest:** MySQL about 175–225 MB, PostgreSQL 11–26 MB, MongoDB 15–35 MB on macOS (about 95 MB on Windows, 140–190 MB on Linux). Start only what you use.
+- **Memory at rest:** MySQL about 175–225 MB, MariaDB about 95 MB (120 MB on Windows), PostgreSQL 11–26 MB, MongoDB 15–35 MB on macOS (about 95 MB on Windows, 140–190 MB on Linux). Start only what you use.
 
 ## An account for each app
 
@@ -37,7 +39,7 @@ DB_USERNAME=shop
 DB_PASSWORD=…
 ```
 
-Put these lines in the app's `.env` in place of its `DB_` lines. For PostgreSQL, `DB_CONNECTION` is `pgsql`. For MongoDB, the lines are `DB_URI` and `DB_DATABASE`, as Laravel's MongoDB package reads them.
+Put these lines in the app's `.env` in place of its `DB_` lines. For MariaDB, `DB_CONNECTION` is `mariadb`, which Laravel knows since version 11; in an older app, write `mysql` there. For PostgreSQL, it is `pgsql`. For MongoDB, the lines are `DB_URI` and `DB_DATABASE`, as Laravel's MongoDB package reads them.
 
 | To | Command |
 |---|---|
@@ -50,19 +52,19 @@ Put these lines in the app's `.env` in place of its `DB_` lines. For PostgreSQL,
 
 - **Passwords** that Devid makes are 24 letters and digits, with nothing to quote in `.env`. Devid keeps them in a file only you can read, so `devid db env` shows them again any time.
 - **After a new password,** an app that uses the old one cannot connect until its `.env` has the new lines.
-- **The main account:** MySQL's `root` and PostgreSQL's `postgres` need no password from your computer, as in DBngin. MongoDB's `root` has a password, which `devid db env mongodb` shows.
-- **PHP:** Devid's PHP has `pdo_mysql`, `mysqli`, `pdo_pgsql` and `pgsql` built in. For MongoDB, add the `mongodb` extension: `devid php ext install 8.5 mongodb` (see [Extensions](/docs/extensions)).
+- **The main account:** MySQL's and MariaDB's `root` and PostgreSQL's `postgres` need no password from your computer, as in DBngin. MongoDB's `root` has a password, which `devid db env mongodb` shows.
+- **PHP:** Devid's PHP has `pdo_mysql` and `mysqli`, for MySQL and MariaDB, and `pdo_pgsql` and `pgsql` built in. For MongoDB, add the `mongodb` extension: `devid php ext install 8.5 mongodb` (see [Extensions](/docs/extensions)).
 
 ## In the desktop app
 
-The Databases page has a tab for each engine.
+The Databases page has a tab for each engine, with the port of each one that runs. A narrow window leaves the ports out of the tabs.
 
 - **The server's card:** its version and address, a switch to start or stop it, **Open in Terminal**, and **⋯** with Restart, Copy `.env` for the main account and Show log.
 - **Accounts:** **Copy .env** on each one, and **⋯** with Copy password, New password…, Let it make databases… and Remove…. **Add account** asks for a name, its database and its password (generated, or your own), then shows the password and the `.env` lines to copy.
 - **Settings:** the port, and the series (another series downloads first if needed).
 - **Storage:** the data folder, with Show in Finder, Explorer or your file manager.
 
-**Open in Terminal** opens `mysql`, `psql` or `mongosh` as the main account, at its prompt. **▾** lists the terminal apps on your Mac that run `.command` files, such as Terminal, iTerm2 or cmux. On a Windows PC, it lists Windows Terminal, PowerShell and Command Prompt, and on Linux the terminals it finds, such as GNOME Terminal or Konsole. The app remembers your pick. MongoDB's `root` is logged in for you, without its password showing.
+**Open in Terminal** opens `mysql`, `mariadb`, `psql` or `mongosh` as the main account, at its prompt. **▾** lists the terminal apps on your Mac that run `.command` files, such as Terminal, iTerm2 or cmux. On a Windows PC, it lists Windows Terminal, PowerShell and Command Prompt, and on Linux the terminals it finds, such as GNOME Terminal or Konsole. The app remembers your pick. MongoDB's `root` is logged in for you, without its password showing.
 
 ## In the TUI
 
@@ -70,33 +72,53 @@ Page `5` lists the databases. `enter` on one shows its actions: start or stop, A
 
 ## From a terminal
 
-Once a database is installed, its clients are [terminal commands](/docs/terminal): `mysql` and `mysqldump`, `psql`, `pg_dump` and `pg_restore`, and `mongosh`. With no host or port, each one reaches Devid's server as the main account:
+Once a database is installed, its clients are [terminal commands](/docs/terminal): `mysql` and `mysqldump`, `mariadb` and `mariadb-dump`, `psql`, `pg_dump` and `pg_restore`, and `mongosh`. With no host or port, each one reaches Devid's server as the main account:
 
 ```sh
 mysql                         # mysql> as root
+mariadb                       # MariaDB's prompt, as root
 psql                          # postgres=# as postgres
 mysqldump shop > shop.sql     # a dump of shop
 ```
 
 - `mongosh` connects without logging in. Run `db.getSiblingDB("admin").auth("root", passwordPrompt())` and paste the password from `devid db env mongodb`, or use **Open in Terminal** in the app.
 - Name a host or a port and the client goes there instead, for example DBngin's MySQL: `mysql -h 127.0.0.1 -P 3306 -u root`.
-- **In PowerShell,** let the client read and write the file, because `>` can change its encoding and `<` does not exist: `mysqldump shop --result-file=shop.sql` and `mysql shop -e "source shop.sql"`, or `pg_dump -f shop.sql shop` and `psql -d shop -f shop.sql`.
+- `mysql` and `mysqldump` always mean Devid's MySQL, and `mariadb` and `mariadb-dump` its MariaDB. For a MySQL server elsewhere, use `mysql`: the `mariadb` client cannot sign in to MySQL 8.4's usual accounts.
+- **On Windows,** `mariadb` warns that `--ssl-verify-server-cert` is disabled, because `root` signs in without a password there. It is harmless: the connection stays on your PC.
+- **In PowerShell,** let the client read and write the file, because `>` can change its encoding and `<` does not exist: `mysqldump shop --result-file=shop.sql` and `mysql shop -e "source shop.sql"` (the same with `mariadb-dump` and `mariadb`), or `pg_dump -f shop.sql shop` and `psql -d shop -f shop.sql`.
 
 ## Versions
 
 | Engine | Series | Default |
 |---|---|---|
 | MySQL | 8.4, 9.7 | 8.4 |
+| MariaDB | 11.8, 12.3 | 11.8 |
 | PostgreSQL | 15, 16, 17, 18, 19 | 18 |
 | MongoDB | 7.0, 8.0, 9.0 | 8.0 |
 
+- Both MariaDB series are long-term releases: MariaDB maintains 11.8 until June 2028 and 12.3 until June 2029.
 - `devid db list --available` shows the series your computer can run.
 - `devid db use postgresql 17` runs another series instead. Each series keeps its own data and accounts. To move data between series, dump it from one and restore it into the other.
 - `devid update` moves each installed series to its newest build. The data stays.
 - **Limits:**
-  - on macOS 12 and 13, no MySQL, and no MongoDB 8.0 or 9.0 (7.0 runs);
+  - on macOS 12 and 13, no MySQL, and no MongoDB 8.0 or 9.0 (7.0 runs). MariaDB is built for macOS 12 and newer, but has only been tried on macOS 15 and newer;
   - MongoDB on an Intel or AMD processor needs AVX;
-  - on Intel Macs, MySQL gets no more fixes after 8.4.11 and 9.7.4, the last builds Oracle made for them.
+  - on Intel Macs, MySQL gets no more fixes after 8.4.11 and 9.7.4, the last builds Oracle made for them. MariaDB comes from a build Devid makes itself, for Intel too.
+
+## From MySQL to MariaDB
+
+A dump moves an app's database from one to the other. With both servers running:
+
+```sh
+mysqldump shop > shop.sql        # from Devid's MySQL
+devid db user add mariadb shop   # the account and its database in MariaDB
+mariadb shop < shop.sql          # into Devid's MariaDB
+devid db env mariadb shop        # the new lines for the app's .env
+```
+
+- MySQL's database stays as it was. Remove its account and data only once the app works on MariaDB.
+- MySQL 8's default collation loads as it is, and so do views and generated columns. JSON columns become `longtext` with a check that the text is valid JSON.
+- A table that uses a function MariaDB does not have, such as `UUID_TO_BIN()` as a default, does not load. Change it in the dump first.
 
 ## Next to DBngin or Homebrew
 

@@ -37,7 +37,7 @@ devid db user add mysql shop --create-databases     # a new account
 devid db user create-databases mysql shop on        # an account you have, or off to stop it
 ```
 
-- **MySQL:** the account may make and drop databases named `shop_…`, and no others. Set the package's database prefix to the account's name and `_`. In `stancl/tenancy`, that is `'prefix' => 'shop_'` under `database` in `config/tenancy.php`.
+- **MySQL and MariaDB:** the account may make and drop databases named `shop_…`, and no others. Set the package's database prefix to the account's name and `_`. In `stancl/tenancy`, that is `'prefix' => 'shop_'` under `database` in `config/tenancy.php`.
 - **PostgreSQL:** the account may make databases with any name, and owns the ones it makes. Other accounts' databases stay out of its reach.
 - **MongoDB:** not offered.
 - **In the desktop app:** Databases › **Add account** › **May make databases**, or **⋯** › **Let it make databases…** on an account. **In the TUI:** the accounts view, `m`.

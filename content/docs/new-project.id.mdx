@@ -1,7 +1,7 @@
 ---
 title: Proyek baru
 description: "Buat proyek Laravel, WordPress, Symfony, CodeIgniter atau Node.js dengan alat resmi framework-nya, langsung disajikan di https://<name>.test."
-translationOf: '8dd8d2fe085c'
+translationOf: 'd597f392d30e'
 ---
 
 `devid new` membuat proyek dengan alat pembuat resmi framework-nya, misalnya Composer untuk Laravel atau `create-next-app` untuk Next.js, dengan opsi tetap sehingga tidak ada pertanyaan untuk Anda. Devid menaruh proyek itu di folder yang Anda park dan menyajikannya di `https://<name>.test` begitu siap, lengkap dengan database, `.env` dan dev server-nya.
@@ -33,7 +33,7 @@ Di aplikasi desktop: **Sites**, **+**, **New project…** (atau `⌘N`, di Windo
 | `php` | Sebuah `index.php` | Situsnya |
 | `static` | Sebuah `index.html` | Situsnya |
 | `laravel` | `composer create-project laravel/laravel`, atau starter kit dengan `--kit react`, `vue`, `svelte` atau `livewire` | `APP_URL`, database, baris Mail selama [Mail](/docs/mail) menyala, dan `migrate` |
-| `wordpress` | WP-CLI: unduhan resmi WordPress, diperiksa terhadap checksum-nya, lalu `wp config create` dan `wp core install` | Akun dan database MySQL, serta login admin |
+| `wordpress` | WP-CLI: unduhan resmi WordPress, diperiksa terhadap checksum-nya, lalu `wp config create` dan `wp core install` | Akun dan database MySQL (atau MariaDB), serta login admin |
 | `symfony` | `composer create-project symfony/skeleton`, lalu web app-nya (`composer require webapp`), tanpa file Docker. `--kit skeleton` berhenti di skeleton | `DATABASE_URL`, dan `MAILER_DSN` selama Mail menyala, di `.env.local` |
 | `codeigniter` | `composer create-project codeigniter4/appstarter` | `.env`: `CI_ENVIRONMENT = development` dan `app.baseURL` |
 | `react`, `vue`, `svelte`, `vite` | `npm create vite`, dengan TypeScript (`vite` adalah template vanilla dari Vite) | Dev server, yang dijalankan oleh kunjungan pertama |
@@ -50,12 +50,13 @@ Alat-alat itu selalu memakai rilis terbarunya, seperti yang dijalankan dokumenta
 Laravel dan web app Symfony memakai SQLite kecuali Anda memilih database lain:
 
 ```sh
-devid new laravel shop --db mysql    # atau --db pgsql
+devid new laravel shop --db mysql       # atau --db mariadb, --db pgsql
 devid new symfony shop --db pgsql
+devid new wordpress blog --db mariadb   # sebagai ganti MySQL
 ```
 
-- **Dengan `--db mysql` atau `--db pgsql`,** Devid menjalankan [database](/docs/databases)-nya, dan mengunduhnya jika ini yang pertama kali. Devid membuat akun dan database bernama sama dengan proyeknya (`my-shop` menjadi `my_shop`) dengan password yang dibuatkan, lalu menulis barisnya ke `.env` (`.env.local` untuk Symfony). Laravel lalu menjalankan migrasi.
-- **WordPress** selalu mendapat akun dan database MySQL.
+- **Dengan `--db mysql`, `--db mariadb` atau `--db pgsql`,** Devid menjalankan [database](/docs/databases)-nya, dan mengunduhnya jika ini yang pertama kali. Devid membuat akun dan database bernama sama dengan proyeknya (`my-shop` menjadi `my_shop`) dengan password yang dibuatkan, lalu menulis barisnya ke `.env` (`.env.local` untuk Symfony). Laravel lalu menjalankan migrasi.
+- **WordPress** butuh server database. WordPress mendapat akun dan database MySQL, atau MariaDB dengan `--db mariadb`.
 - **Password** ditampilkan di akhir. `devid db env mysql shop` menampilkan baris `.env`-nya lagi kapan saja.
 
 ## WordPress [#wordpress]
