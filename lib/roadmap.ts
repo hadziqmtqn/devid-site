@@ -17,13 +17,22 @@ export const later: Plan[] = [
 
 /** The newest release, as the landing page sums it up. */
 export const latest: Plan & { version: string } = {
-  version: '0.26',
-  title: 'The desktop app on Linux',
-  note: 'On Ubuntu, Arch Linux and CachyOS: a window from the application menu, with the same pages as on macOS and Windows.',
+  version: '0.27',
+  title: 'MariaDB next to MySQL',
+  note: 'MariaDB 11.8 and 12.3 on macOS, Linux and Windows, each app with its own account, in the CLI, the TUI and the desktop app.',
 };
 
 /** Newest first. The first `RECENT` show; the rest fold under "Show earlier releases". */
 export const releases: Release[] = [
+  {
+    version: '0.27',
+    date: 'December 2026',
+    items: [
+      'MariaDB 11.8 and 12.3 on macOS, Linux and Windows, with `devid db start mariadb`: next to MySQL, with a port, data and accounts of its own, and about half its memory at rest',
+      'A MariaDB tab on the desktop app’s Databases page, `mariadb` and `mariadb-dump` in the terminal, and the same tools for coding agents in `devid mcp`',
+      '`devid new --db mariadb` for Laravel, Symfony and WordPress, which could only use MySQL before',
+    ],
+  },
   {
     version: '0.26',
     date: '26 December 2026',
