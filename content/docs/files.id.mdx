@@ -1,18 +1,19 @@
 ---
 title: File
 description: "Isi ~/.devid."
-translationOf: '0cf2c8158280'
+translationOf: '068f79376c99'
 ---
 
 Semuanya ada di `~/.devid`, di Windows `%USERPROFILE%\.devid`:
 
 | Path | Isinya |
 |---|---|
-| `bin/` | `devid`, ditambah `php`, `composer`, `php8.3`–`php8.6`, `nginx`, `caddy`, `mailpit`, `wp` dan client database yang terinstal (hard link ke `devid`, berakhiran `.exe` di Windows; lihat [Perintah terminal](/docs/terminal)) |
+| `bin/` | `devid`, ditambah `php`, `composer`, `php8.3`–`php8.6`, `nginx`, `caddy`, `mailpit`, `wp`, `node` beserta tool-nya dan client database yang terinstal (hard link ke `devid`, berakhiran `.exe` di Windows; lihat [Perintah terminal](/docs/terminal)) |
 | `config.toml` | Pengaturan: domain `.test`, web server, PHP default, port (8088/8443 di balik pf atau, di Linux, nftables; DNS 53535; di Windows langsung 80, 443 dan DNS 53), folder yang di-park, link, situs yang dikunci ke satu versi PHP dan yang diabaikan, `autostart`, `update_check_minutes`, dan per situs di bawah `[apps.<site>]` perubahan tipenya, port lokal dan perintahnya. Sebaiknya pakai perintah daripada menyunting file ini. |
 | `php/<version>/` | Binary PHP, `etc/php.ini` (boleh Anda sunting), `etc/conf.d/` (sakelar untuk Xdebug, pcov dan ekstensi katalog) |
 | `php-ext/<version>/` | Ekstensi katalog (`devid php ext install`), satu folder per ekstensi |
 | `composer/`, `wp-cli/` | `composer.phar`, dan phar WP-CLI setelah Anda membuat situs WordPress, masing-masing diperiksa terhadap checksum yang dipublikasikan |
+| `node/`, `bun/`, `pnpm/`, `corepack/` | [Node.js](/docs/node) Devid, satu folder per seri (`node/26/`), dan package manager-nya. `node/global/` berisi paket dari `npm install -g` |
 | `nginx/`, `caddy/`, `apache/` | Binary web server dan konfigurasi yang dibuat Devid (ditulis ulang oleh Devid) |
 | `ca/`, `certs/` | CA lokal, bundle CA dan sertifikat per situs |
 | `db/` | Program database, satu folder per seri (`mysql-8.4/`), dan `mongosh/` (lihat [Database](/docs/databases)) |

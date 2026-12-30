@@ -1,7 +1,7 @@
 ---
 title: Proyek baru
-description: "Buat proyek Laravel, WordPress, Symfony, CodeIgniter atau Node.js dengan alat resmi framework-nya, langsung disajikan di https://<name>.test."
-translationOf: 'd597f392d30e'
+description: "Buat proyek Laravel, WordPress, Symfony, CodeIgniter, Ghost atau Node.js dengan alat resmi framework-nya, langsung disajikan di https://<name>.test."
+translationOf: 'dfe40e73e634'
 ---
 
 `devid new` membuat proyek dengan alat pembuat resmi framework-nya, misalnya Composer untuk Laravel atau `create-next-app` untuk Next.js, dengan opsi tetap sehingga tidak ada pertanyaan untuk Anda. Devid menaruh proyek itu di folder yang Anda park dan menyajikannya di `https://<name>.test` begitu siap, lengkap dengan database, `.env` dan dev server-nya.
@@ -14,6 +14,7 @@ devid new laravel shop --db mysql      # dengan akun dan database MySQL untuknya
 devid new laravel shop --kit react     # starter kit React dari Laravel
 devid new wordpress blog               # WordPress, sudah terinstal, dengan database MySQL-nya
 devid new next web                     # Next.js; kunjungan pertama menjalankan dev server-nya
+devid new ghost journal                # Ghost, dengan SQLite
 devid new                              # daftar template, dan apa yang kurang di komputer Anda
 ```
 
@@ -35,6 +36,7 @@ Di aplikasi desktop: **Sites**, **+**, **New project…** (atau `⌘N`, di Windo
 | `laravel` | `composer create-project laravel/laravel`, atau starter kit dengan `--kit react`, `vue`, `svelte` atau `livewire` | `APP_URL`, database, baris Mail selama [Mail](/docs/mail) menyala, dan `migrate` |
 | `wordpress` | WP-CLI: unduhan resmi WordPress, diperiksa terhadap checksum-nya, lalu `wp config create` dan `wp core install` | Akun dan database MySQL (atau MariaDB), serta login admin |
 | `symfony` | `composer create-project symfony/skeleton`, lalu web app-nya (`composer require webapp`), tanpa file Docker. `--kit skeleton` berhenti di skeleton | `DATABASE_URL`, dan `MAILER_DSN` selama Mail menyala, di `.env.local` |
+| `ghost` | Installer resmi Ghost: `ghost install local` | Alamatnya, server yang dijalankan kunjungan pertama, dan Mail. Dengan `--db mysql`, akun dan database |
 | `codeigniter` | `composer create-project codeigniter4/appstarter` | `.env`: `CI_ENVIRONMENT = development` dan `app.baseURL` |
 | `react`, `vue`, `svelte`, `vite` | `npm create vite`, dengan TypeScript (`vite` adalah template vanilla dari Vite) | Dev server, yang dijalankan oleh kunjungan pertama |
 | `next` | `create-next-app`: TypeScript, ESLint, Tailwind CSS dan App Router | Sama |
@@ -57,6 +59,7 @@ devid new wordpress blog --db mariadb   # sebagai ganti MySQL
 
 - **Dengan `--db mysql`, `--db mariadb` atau `--db pgsql`,** Devid menjalankan [database](/docs/databases)-nya, dan mengunduhnya jika ini yang pertama kali. Devid membuat akun dan database bernama sama dengan proyeknya (`my-shop` menjadi `my_shop`) dengan password yang dibuatkan, lalu menulis barisnya ke `.env` (`.env.local` untuk Symfony). Laravel lalu menjalankan migrasi.
 - **WordPress** butuh server database. WordPress mendapat akun dan database MySQL, atau MariaDB dengan `--db mariadb`.
+- **Ghost** memakai SQLite, atau MySQL 8.4 dengan `--db mysql` (lihat [Ghost](#ghost)).
 - **Password** ditampilkan di akhir. `devid db env mysql shop` menampilkan baris `.env`-nya lagi kapan saja.
 
 ## WordPress [#wordpress]
@@ -69,15 +72,37 @@ devid new wordpress blog
 - **WP-CLI** adalah [perintah terminal](/docs/terminal): `wp` menjalankannya dengan PHP Devid, misalnya `wp plugin install query-monitor --activate` di folder situsnya. Devid mengunduhnya saat Anda pertama kali membuat situs WordPress, diperiksa terhadap SHA-512 yang dipublikasikan.
 - **Multisite:** sejak Devid 0.23, `--multisite subdomain` atau `--multisite subdir` membuat jaringan, bukan satu situs. Lihat [Jaringan WordPress](/docs/subdomains#wordpress-networks).
 
+## Ghost [#ghost]
+
+```sh
+devid new ghost journal                # dengan SQLite
+devid new ghost journal --db mysql     # dengan MySQL 8.4 Devid
+```
+
+Sejak Devid 0.28. Buka `https://journal.test/ghost` lebih dulu: di sana Anda membuat akun pemilik situsnya.
+
+- **Ghost butuh** Node.js 22.24, 24.24 atau 26.15.1, atau rilis yang lebih baru dari seri yang sama, dan pnpm 11.10 atau lebih baru. Devid memakai milik Anda jika cocok, dan jika tidak menawarkan miliknya sendiri (lihat [Node.js](/docs/node)). `--pm` tidak berlaku, karena Ghost menginstal dirinya dengan pnpm.
+- **Database:** Ghost hanya mendukung MySQL 8, jadi `--db mysql` butuh MySQL Devid di 8.4. Jika milik Anda di 9.7, Devid memberi tahu sebelum membuat apa pun. MariaDB dan PostgreSQL tidak ditawarkan.
+- **Saat berjalan:** kunjungan pertama menjalankan Ghost, dan Devid menghentikannya setelah 10 menit tanpa kunjungan. Di M1, Ghost yang sedang tidur menampilkan halamannya dalam sekitar 2 detik dan memakai sekitar 150 MB memori selama berjalan.
+- **Tulisan terjadwal** menunggu selama situsnya tidur. `devid cmd on-demand journal dev --idle 0` membuatnya terus berjalan setelah dijalankan.
+- **Email** masuk ke [Mail](/docs/mail) Devid, misalnya kode masuk dan reset password. Jika Mail mati, nyalakan dengan `devid mail on`.
+- **Tema** ada di `content/themes`. Perubahannya terlihat saat halaman dimuat ulang; setelah menambahkan file, jalankan `devid cmd stop journal dev`, dan kunjungan berikutnya menjalankan Ghost lagi.
+- **Jangan memindahkan atau mengganti nama foldernya:** Ghost menyimpan path lengkapnya di file-nya sendiri. Untuk alamat lain, jalankan `devid link <name>` di folder itu.
+- **Disk:** satu Ghost memakai sekitar 600 sampai 800 MB.
+- **Di Windows, Ghost lambat.** Di server Windows milik GitHub, membuat situsnya butuh 2 sampai 4 menit dan halaman pertamanya 35 sampai 65 detik; start berikutnya butuh sekitar 15 detik. Di server kecil dengan 2 prosesor dan memori 2 GB, membuatnya butuh 20 sampai 25 menit dan halaman pertamanya 3 sampai 4 menit, sebagian besar karena Microsoft Defender memeriksa berkas-berkas Ghost. Sementara itu, browser menampilkan halaman Starting dari Devid, paling lama 5 menit.
+
+Ghost yang Anda instal sendiri dengan `ghost install local` dikenali saat foldernya Anda link atau park (lihat [Aplikasi](/docs/apps)).
+
 ## Proyek Node.js [#nodejs-projects]
 
 ```sh
 devid new next web
+devid new next web --pm pnpm           # npm (default), pnpm, yarn atau bun
 ```
 
-- **Node.js** adalah milik Anda sendiri: default nvm (`.nvmrc` bisa memilih versi lain), atau `node` di `PATH` Anda. Di Windows selalu `node` di `PATH` Anda. Setiap template butuh versi yang disebutkan framework-nya, dan `devid new` tanpa template memberi tahu jika versi Anda terlalu lama atau tidak ada.
-- **Paket** diinstal dengan npm.
-- **Penyajian:** situs di-proxy ke dev server proyeknya, di port yang biasa dipakai framework itu (5173, 3000 atau 4321) atau port kosong berikutnya. Kunjungan pertama ke `https://web.test` menjalankan `npm run dev`, dan Devid menghentikannya setelah situs itu tidak dipakai (lihat [Dev server on demand](/docs/on-demand)). Hot reload berjalan lewat `https://web.test`.
+- **Node.js** memakai milik Anda sendiri jika cocok: default nvm, fnm atau Volta, atau `node` di `PATH` Anda. Setiap template butuh versi yang disebutkan framework-nya. Jika versi Anda terlalu lama atau tidak ada, Devid menawarkan untuk menginstal [miliknya sendiri](/docs/node), beserta ukuran unduhannya. `--yes` menjawab pertanyaan itu untuk skrip.
+- **Paket** diinstal dengan npm, atau dengan package manager yang Anda sebutkan lewat `--pm`, yang lalu juga menjalankan dev server-nya. Devid menawarkan untuk menginstal yang belum Anda punya.
+- **Penyajian:** situs di-proxy ke dev server proyeknya, di port yang biasa dipakai framework itu (5173, 3000 atau 4321) atau port kosong berikutnya. Kunjungan pertama ke `https://web.test` menjalankan dev server-nya (`npm run dev`), dan Devid menghentikannya setelah situs itu tidak dipakai (lihat [Dev server on demand](/docs/on-demand)). Hot reload berjalan lewat `https://web.test`.
 - `devid cmd` di folder itu menampilkan perintah `dev`, dan `devid cmd stop web dev` menghentikannya.
 
 ## Starter kit Laravel [#laravels-starter-kits]
@@ -87,20 +112,21 @@ devid new laravel shop --kit vue
 ```
 
 - **Starter kit** (React, Vue, Svelte dan Livewire) diambil dari repository resmi Laravel, seperti yang dilakukan Laravel installer. Composer mem-build front end-nya sekali saat membuat proyek, jadi situsnya sudah berfungsi sebelum ada dev server yang berjalan.
-- **Starter kit butuh Node.js** 22.18 atau lebih baru, 24.11 atau lebih baru, atau 26 atau lebih baru. Devid memeriksanya sebelum Composer mulai.
+- **Starter kit butuh Node.js** 22.18 atau lebih baru, 24.11 atau lebih baru, atau 26 atau lebih baru, milik Anda atau [milik Devid](/docs/node). Devid memeriksanya sebelum Composer mulai.
 - **Hot reload:** Devid menyimpan perintah `vite` (`npm run dev`). `devid cmd start vite` di folder itu menjalankan Vite, lewat HTTPS dengan sertifikat situsnya (lihat [Laravel dan Vite](/docs/laravel-vite)).
 
 ## Di aplikasi desktop [#in-the-desktop-app]
 
 **Sites**, lalu **+**, lalu **New project…**. `⌘N`, atau `Ctrl+N` di Windows dan Linux, membukanya dari halaman mana pun.
 
-- **Formulir:** daftar template, nama beserta alamat yang didapatnya, folder (folder yang di-park, `~/Sites` yang dibuat dan di-park aplikasi untuk Anda, atau folder lain pilihan Anda), dan opsi template: versi PHP, starter kit dan database. Di bawahnya, satu baris untuk setiap hal yang disiapkan Devid, seperti "MySQL is off: Devid starts it first".
+- **Formulir:** daftar template, nama beserta alamat yang didapatnya, folder (folder yang di-park, `~/Sites` yang dibuat dan di-park aplikasi untuk Anda, atau folder lain pilihan Anda), dan opsi template: versi PHP, starter kit, database dan package manager. Di bawahnya, satu baris untuk setiap hal yang disiapkan Devid, seperti "MySQL is off: Devid starts it first".
+- **Jika Node.js atau package manager belum ada,** formulir memberi tahu bahwa Devid menginstal miliknya lebih dulu, dan berapa ukurannya.
 - **Create** menampilkan setiap langkah dengan waktu yang dibutuhkannya dan baris terakhir log-nya. **Hide** membiarkannya tetap berjalan, dan sebuah pemberitahuan muncul saat selesai.
 - **Siap:** alamat, folder dengan Show in Finder (atau Explorer, atau file manager Anda) dan Open in Terminal, akun database dengan **Copy password** dan **Copy .env**, dan untuk WordPress, login admin yang ditampilkan sekali.
 
 ## Di TUI [#in-the-tui]
 
-`n` di halaman Sites membuka formulir New project. `↑` dan `↓` berpindah antara template, nama, kit dan database, `←` dan `→` mengubahnya, dan `enter` pada Create membuat proyeknya. Setiap langkah tampil di baris pesan, lalu ringkasan seperti di CLI.
+`n` di halaman Sites membuka formulir New project. `↑` dan `↓` berpindah antara template, nama dan opsinya, `←` dan `→` mengubahnya, dan `enter` pada Create membuat proyeknya. Setiap langkah tampil di baris pesan, lalu ringkasan seperti di CLI.
 
 ## Kalau ada yang gagal [#when-something-fails]
 
@@ -112,6 +138,6 @@ devid db user remove mysql shop        # akunnya; database-nya tetap ada
 devid logs new-shop.log -n 50          # baris terakhir output alat-alatnya
 ```
 
-- **Node.js terlalu lama atau tidak ada:** instal yang lebih baru (dengan nvm: `nvm install --lts`; di Windows dari [nodejs.org](https://nodejs.org)), lalu coba lagi. Starter kit dan template Node.js membutuhkannya; template lain tidak.
+- **Node.js terlalu lama atau tidak ada:** `devid node install` menginstal milik Devid, atau instal sendiri yang lebih baru (dengan nvm: `nvm install --lts`), lalu coba lagi. Starter kit, Ghost dan template Node.js membutuhkannya; template lain tidak.
 - **Sudah ada situs dengan nama itu, atau foldernya tidak kosong:** pilih nama lain, atau pakai `--path`.
 - **PHP belum terinstal:** `devid php install 8.5`.

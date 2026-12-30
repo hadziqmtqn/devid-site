@@ -79,7 +79,8 @@ position:relative;container-type:inline-size;container-name:aw;height:700px;over
 .aw-nav .aw-ico{width:20px;height:20px;padding:3.5px;border-radius:5px;color:#fff;stroke-width:1.7;background:#8E8E93}
 .aw-nav:nth-child(1) .aw-ico{background:#0A84FF}
 .aw-nav:nth-child(2) .aw-ico{background:#5E5CE6}
-.aw-nav:nth-child(3) .aw-ico{background:#30B158}
+.aw-nav:nth-child(3) .aw-ico{background:#A9760A}
+.aw-nav:nth-child(4) .aw-ico{background:#30B158}
 .aw-nav.is-mail .aw-ico{background:#F07818}
 .aw-nav.is-db .aw-ico{background:#0E7C8A}
 .aw-nav .aw-chip{background:none;color:var(--text-2);font-weight:400}

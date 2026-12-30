@@ -97,7 +97,7 @@ To go back once the port is free, set `http_port = 80` or `https_port = 443` in 
 ## Commands and the terminal
 
 - A site's [commands](/docs/commands) run in `cmd.exe`, with your account's environment variables. **Stop** ends the command and everything it started at once.
-- Devid uses the `node` on your `Path`. It does not read nvm-windows' folders for a version per site.
+- **Node.js:** a site's commands get the version it asks for, from nvm-windows, fnm or Volta, or from [Devid](/docs/node). In a terminal, a Node.js on the computer's own `Path` comes first; `devid node` says which one that is.
 - When Devid starts at boot, its commands cannot show a window or ask a question on your desktop. Run a command that does in a terminal of your own.
 - The commands work in PowerShell, Command Prompt and Windows Terminal. In Windows PowerShell 5.1, let the database clients write files themselves: `mysqldump shop --result-file=shop.sql` and `pg_dump -f shop.sql shop`. `>` would save the dump as UTF-16, which `mysql` and `psql` do not read back.
 

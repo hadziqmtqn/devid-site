@@ -153,7 +153,7 @@ export default function HomePage() {
     <svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="#5A5870" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1 7h19M14 1l6 6-6 6"></path></svg>
     <span style={{ padding: "6px 10px", borderRadius: "8px", background: "#F4F3F8" }}>localhost:5173</span>
     </div>
-    <p style={{ margin: "0", color: "#5A5870" }}>Detected per folder and proxied to your dev server, hot reload included. Node is yours, e.g. from nvm.</p>
+    <p style={{ margin: "0", color: "#5A5870" }}>Detected per folder and proxied to your dev server, hot reload included. Node is yours, e.g. from nvm, or one that Devid installs.</p>
     </article>
     
     <article style={{ background: "#FFFFFF", border: "1px solid #E4E2EC", borderRadius: "18px", padding: "28px", display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -287,7 +287,7 @@ export default function HomePage() {
     <dt style={{ padding: "12px 0", borderBottom: "1px solid #D9D6E3", color: "#5A5870" }}>Ports</dt>
     <dd style={{ margin: "0", padding: "12px 0", borderBottom: "1px solid #D9D6E3" }}>80 and 443 free (stop Valet or IIS first)</dd>
     <dt style={{ padding: "12px 0", borderBottom: "1px solid #D9D6E3", color: "#5A5870" }}>Not included</dt>
-    <dd style={{ margin: "0", padding: "12px 0", borderBottom: "1px solid #D9D6E3" }}>Node.js: Devid uses yours</dd>
+    <dd style={{ margin: "0", padding: "12px 0", borderBottom: "1px solid #D9D6E3" }}>Node.js: Devid uses yours, or installs one when you ask</dd>
     </dl>
     </div>
     </section>

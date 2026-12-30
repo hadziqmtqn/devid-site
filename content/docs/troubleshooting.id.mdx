@@ -1,7 +1,7 @@
 ---
 title: Pemecahan masalah
 description: "devid doctor, masalah umum, dan cara melaporkan bug."
-translationOf: 'a85915b63fcc'
+translationOf: '104521dc71c2'
 ---
 
 Mulailah dengan `devid doctor`. Perintah ini memeriksa setiap bagian instalasi dan menampilkan cara memperbaiki setiap masalah:
@@ -22,6 +22,7 @@ Mulailah dengan `devid doctor`. Perintah ini memeriksa setiap bagian instalasi d
 | `php` masih milik Homebrew atau yang lain | Buka terminal baru (atau `exec zsh`). `~/.devid/bin` harus paling depan di `PATH`. `devid path` menunjukkan apakah barisnya ada di `~/.zshenv` dan `~/.zshrc`. Di Windows, PHP di `Path` sistem didahulukan; `devid doctor` menyebutkan foldernya. Lihat [Perintah terminal](/docs/terminal#add-to-path). |
 | `php8.4`, `nginx` atau `mailpit`: command not found, di terminal atau editor | Jalankan `devid path on`, atau Settings › Terminal › **Add to PATH** di aplikasi, lalu buka terminal baru. Perintah-perintah ini hadir sejak 0.16: di Devid yang lebih lama, jalankan `devid self-update` dulu. |
 | "daemon is not running" | Jalankan `devid setup` lagi. Aman untuk diulang. Log: `~/.devid/log/daemon.log`. |
+| `node` bukan versi yang Anda pilih | `devid node` menyebutkan mana yang dijalankan terminal baru, dan alasannya. Baris version manager Anda mungkin ada setelah baris Devid di file startup shell. Lihat [Node.js](/docs/node#which-one-a-terminal-runs). |
 | `.test` tidak ter-resolve, atau port 80/443 tidak menjawab | Jalankan `devid helper status`, lalu `devid helper install`. |
 | Situs berhenti menjawab di 80/443 setelah Docker, OrbStack atau UTM berjalan. `devid doctor` menyebut port 80/443 tidak sampai ke web server; sejak 0.14, aplikasi menampilkan banner dan ikon menu bar berubah merah. | Aplikasi lain mematikan pf di loopback: Internet Sharing di macOS melakukan ini saat jaringan VM berjalan. Jalankan `devid helper install`. Sejak 0.14, perintah ini menyalakan lagi pf untuk loopback. |
 | Situs menampilkan versi PHP yang salah | Jalankan `devid sites` untuk melihat versi setiap situs, lalu `devid isolate <version>` di dalam proyek. |

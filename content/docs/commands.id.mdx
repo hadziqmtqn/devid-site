@@ -1,7 +1,7 @@
 ---
 title: Perintah
 description: "Jalankan dev server, queue worker, atau watcher sebuah proyek dari Devid, tanpa terminal."
-translationOf: 'd6efd889f014'
+translationOf: 'e2f047147735'
 ---
 
 Simpan perintah yang biasa Anda ketik di terminal untuk sebuah proyek, lalu jalankan dan hentikan dari Devid, satu per satu atau sekaligus.
@@ -28,7 +28,7 @@ devid cmd stop dev
 ## Cara perintah berjalan [#how-a-command-runs]
 
 - Di folder situs, dengan environment login shell Anda (`$SHELL -l`), jadi `~/.cargo/bin` dan path lain dari profil Anda tersedia. Di Windows: di `cmd.exe`, dengan environment variable akun Anda.
-- Node berasal dari nvm: versi di `.nvmrc` folder itu, atau versi default nvm. Di Windows, yang dipakai adalah `node` di `PATH` Anda. `php` dan `composer` Devid didahulukan, jadi `php artisan` memakai versi PHP situs.
+- `node` adalah versi milik situs itu jika Anda mengaturnya atau file-nya memintanya (`.nvmrc`, `.node-version`, `engines.node`), selain itu default-nya, milik Anda atau milik Devid: lihat [Node.js](/docs/node#which-one-a-site-gets). Sebelum 0.28, `node` berasal dari nvm, atau di Windows dari `PATH` Anda. `php` dan `composer` Devid didahulukan, jadi `php artisan` memakai versi PHP situs.
 - Sejak 0.12.4, perintah situs proxy mendapat `PORT` berisi port dev server-nya ("Forward to"). Next.js, Express dan server lain yang membaca `PORT` lalu mendengarkan di port yang dituju Devid. `PORT=` di perintah itu sendiri tetap didahulukan (`PORT=4000 npm run api`), jadi server kedua di proyek yang sama bisa memakai port lain. Vite mengabaikan `PORT`: berikan `--port <n> --strictPort`. Perintah yang sedang berjalan tetap memakai port saat ia dijalankan, jadi jalankan ulang setelah mengubah "Forward to".
 - Sejak 0.18.0, perintah situs Laravel mendapat `VITE_DEV_SERVER_KEY` dan `VITE_DEV_SERVER_CERT` jika `APP_URL` proyeknya menyebut situs itu, sehingga Vite menyajikan HTTPS dengan sertifikat situs. Lihat [Laravel dan Vite](/docs/laravel-vite).
 - Input ditutup, jadi perintah yang mengajukan pertanyaan akan berhenti dengan error, dan log-nya menjelaskan alasannya.

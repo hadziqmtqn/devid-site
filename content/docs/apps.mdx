@@ -1,6 +1,6 @@
 ---
 title: Apps and dev servers
-description: "Laravel, CodeIgniter, Node.js, Vite, Next.js and static sites: detected per site, and yours to change."
+description: "Laravel, CodeIgniter, Ghost, Node.js, Vite, Next.js and static sites: detected per site, and yours to change."
 ---
 
 Devid reads a few files in each site's folder to tell what it is, and serves it to match. A site where nothing matches is served as PHP, as before.
@@ -12,6 +12,7 @@ Devid reads a few files in each site's folder to tell what it is, and serves it 
 | `system/CodeIgniter.php` or `system/core/CodeIgniter.php` | CodeIgniter 3 | PHP |
 | `bin/console`, and `symfony/framework-bundle` | Symfony | PHP |
 | `wp-config.php` or `wp-load.php` | WordPress | PHP |
+| `.ghost-cli` and `current/index.js`, from `ghost install local` | [Ghost](/docs/new-project#ghost) (from 0.28) | proxy to the port in its config, `localhost:2368` by default |
 | `composer.json`, `index.php` or `public/index.php` | PHP | PHP |
 | `next` in `package.json` | Next.js | proxy to `localhost:3000` |
 | `nuxt` | Nuxt | proxy to `localhost:3000` |

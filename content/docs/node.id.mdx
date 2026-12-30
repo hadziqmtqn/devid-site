@@ -1,0 +1,97 @@
+---
+title: Node.js
+description: "Node.js, Bun, pnpm dan Yarn: milik Anda sendiri jika sudah ada, atau milik Devid, untuk situs dan terminal Anda."
+translationOf: '461c53cd876b'
+---
+
+Devid memakai Node.js yang sudah Anda punya, dari nvm, fnm, Volta, Homebrew, distribusi Anda atau nodejs.org. Sejak Devid 0.28, Devid juga bisa menginstal Node.js 22, 24 dan 26, Bun, pnpm dan Yarn untuk Anda. Tidak ada yang diinstal sampai Anda memintanya, atau menjawab ya saat [proyek baru](/docs/new-project) membutuhkannya, dan Devid tidak pernah mengubah milik Anda.
+
+## Yang sudah Anda punya [#what-you-have]
+
+```sh
+devid node
+```
+
+```text
+  Node.js  26.15.1    Devid's                     default
+  Node.js  24.24.0    yours (nvm)                          /Users/you/.nvm/versions/node/v24.24.0/bin/node
+  Bun      1.5.0      Devid's                     default
+node in a new terminal: Devid's Node.js 26.15.1
+Sites with a version of their own:
+  shop                24.24.0 (yours, nvm's)      .nvmrc asks for 24
+```
+
+`devid bun`, `devid pnpm` dan `devid yarn` menampilkan hal yang sama untuk satu tool.
+
+## Menginstal [#install]
+
+```sh
+devid node install             # Node.js 26, seri terbaru
+devid node install 24          # atau 22
+devid bun install
+devid pnpm install
+devid yarn install
+```
+
+- **Jika Anda sudah punya,** Devid memberi tahu, menyebutkan ukuran unduhannya dan bertanya dulu. Situs dan perintah bisa memakai milik Anda apa adanya.
+- **Asalnya:** rilis resmi pembuatnya, diperiksa terhadap sha256 yang dipublikasikan Devid untuk setiap versi. Devid menambahkan versi baru setelah versi itu terbukti berjalan di macOS, Linux dan Windows.
+- **Ukuran di disk:** sekitar 200 MB untuk satu Node.js (100 MB di Windows), 140 sampai 160 MB untuk Bun dan 55 sampai 70 MB untuk pnpm.
+- **Yarn** datang lewat Corepack, yang hanya setengah megabyte: proyek mendapat Yarn yang disebutkannya di `package.json`, dan 1.22 jika tidak menyebutkan apa pun.
+- **macOS:** Node.js 24 dan 26 butuh macOS 13.5, dan Bun butuh macOS 13. Di macOS yang lebih lama, Devid menginstal Node.js 22.
+- **Linux:** Node.js 26 butuh `libatomic.so.1`, dan arsip Bun butuh `unzip` atau `bsdtar`. Jika salah satunya tidak ada, Devid menyebutkan paketnya sebelum mengunduh apa pun.
+
+Tidak satu pun dari semua ini berjalan di latar belakang, jadi tidak ada memori yang terpakai sampai ada yang menjalankannya.
+
+## Yang dijalankan terminal [#which-one-a-terminal-runs]
+
+- **Jika Anda belum punya Node.js,** milik Devid menjadi default: `node`, `npm`, `npx` dan `corepack` memakainya di setiap terminal baru.
+- **Jika Anda sudah punya,** milik Anda tetap menjadi default sampai Anda mengubahnya:
+
+```sh
+devid node use 26              # milik Devid
+devid node use own             # kembali ke milik Anda
+devid pnpm use devid           # sama untuk bun, pnpm dan yarn, atau own
+```
+
+- `devid node use` lebih dulu menyebutkan apa yang dijalankan terminal baru sekarang dan nanti, lalu bertanya.
+- **`node22`, `node24` dan `node26`** menjalankan salinan Devid dari seri itu, apa pun default-nya.
+- **Berdampingan dengan nvm, fnm atau Volta,** yang dipakai adalah yang barisnya paling akhir di file startup shell Anda. Jika baris milik mereka ada setelah baris Devid, `node` di terminal tetap milik mereka; `devid doctor` memberi tahu, beserta perbaikannya. Di fish, version manager selalu didahulukan.
+- **Selama milik Devid menjadi default,** `nvm use` bisa menampilkan versi yang tidak dijalankan `node`. Kembalilah dengan `devid node use own`.
+- **Di Windows,** Node.js di `Path` milik komputer didahulukan daripada milik Devid di terminal. Installer Node.js menaruhnya di sana, begitu juga Volta.
+
+Situs Anda tetap mengikuti default, karena Devid sendiri yang menjalankan perintahnya.
+
+## Yang didapat sebuah situs [#which-one-a-site-gets]
+
+Untuk [perintah](/docs/commands) sebuah situs, dan untuk `node` di foldernya selama milik Devid menjadi default:
+
+1. **Pengaturan situs:** `devid node use 24 --site shop`, atau `--site` saja di foldernya. `devid node use default --site shop` membatalkannya.
+2. **Yang diminta proyek:** `.nvmrc`, lalu `.node-version`, lalu `engines.node` di `package.json`.
+3. **Default-nya.**
+
+Yang dihitung hanya serinya. Proyek yang meminta 24.11.0 mendapat milik Anda jika Anda punya persis versi itu, selain itu 24 yang terbaru. Jika situs meminta versi yang tidak ada di sini, Devid memberi tahu dan menyebutkan perintah untuk menginstalnya. Perintah yang sedang berjalan tetap memakai Node.js-nya sampai dijalankan ulang.
+
+## Paket global [#global-packages]
+
+`npm install -g` dengan Node.js Devid menyimpan paket di `~/.devid/node/global`, satu folder per seri, jadi pembaruan tidak menghapusnya. Perintah dari paket itu bisa dipakai di terminal selama Node.js Devid menjadi default. Paket yang Anda instal dengan Node.js Anda sendiri tetap ada di sana.
+
+## Sertifikat [#certificates]
+
+Devid mengatur `NODE_EXTRA_CA_CERTS` untuk Node.js dan Bun miliknya dan untuk perintah setiap situs, jadi `fetch` dari satu situs `.test` ke situs lain berfungsi. Nilai yang Anda atur sendiri tidak diubah. Untuk Node.js Anda sendiri di terminal, lihat [HTTPS](/docs/https).
+
+## Memperbarui dan menghapus [#update-and-remove]
+
+```sh
+devid update                   # Node.js, Bun dan pnpm Devid juga, bersama PHP dan lainnya
+devid node remove 24
+devid bun remove               # atau pnpm, yarn
+```
+
+- Penghapusan bertanya dulu jika ada situs yang diatur ke versi itu. Jika versi itu default, milik Anda menggantikannya, atau versi terbaru milik Devid.
+- Paket global tetap ada, untuk saat Anda menginstal seri itu lagi.
+- Di Windows, Node.js yang sedang berjalan tidak bisa dihapus: hentikan perintah situsnya dulu.
+
+## Di aplikasi dan TUI [#in-the-app-and-the-tui]
+
+- **Aplikasi desktop:** halaman **Node.js** berisi default-nya, setiap versi dengan milik Anda dan milik Devid, Bun dan package manager, serta situs yang punya versi sendiri. **⋯** di sebuah baris berisi Make default, Add to PATH dan Remove…. Detail situs punya baris **Node.js**, tempat Anda memilih versinya.
+- **TUI:** halaman `3`. `enter` membuka aksi sebuah baris.

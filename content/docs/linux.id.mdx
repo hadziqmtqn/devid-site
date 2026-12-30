@@ -1,7 +1,7 @@
 ---
 title: Linux
 description: "Devid di Ubuntu dan Arch Linux: apa yang diinstal dulu, aplikasi desktop, apa yang diubah setup, dan browser-nya."
-translationOf: '11fc79363869'
+translationOf: '74c9b516c6c4'
 ---
 
 Devid berjalan di Ubuntu 24.04 dan 26.04 sejak versi 0.19, dan di Arch Linux serta distribusi turunannya sejak versi 0.20, di x86_64 (Intel atau AMD 64-bit). Anda memakainya dari command line, [TUI](/docs/tui) atau, sejak versi 0.26, [aplikasi desktop](#the-desktop-app).
@@ -27,6 +27,8 @@ curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-
 ```
 
 Untuk CLI dan TUI saja, hilangkan `-s -- --gui` dan `webkit2gtk-4.1`. Kalau ada paket yang belum terinstal, setup menyebutkan namanya beserta perintah `apt` atau `pacman`-nya.
+
+[Node.js 26](/docs/node) milik Devid juga butuh `libatomic.so.1`: `libatomic1` di Ubuntu, yang sudah ada di desktop-nya, dan `libatomic` di Arch. Devid memberi tahu jika belum ada.
 
 Buka Firefox sekali sebelum menginstal, supaya Firefox punya profil tempat setup menambahkan certificate authority Devid. Kalau Anda baru membukanya pertama kali setelah itu, jalankan `devid setup` lagi.
 

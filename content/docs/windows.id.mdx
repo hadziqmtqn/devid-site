@@ -1,7 +1,7 @@
 ---
 title: Windows
 description: "Devid di Windows 11: cara menginstalnya, apa yang diubah setup, kapan Devid berjalan, dan apa yang berbeda dari macOS."
-translationOf: '6daea955b5af'
+translationOf: '7a98af940097'
 ---
 
 Devid berjalan di Windows 11 di x64 (Intel atau AMD, 64-bit) sejak versi 0.25, dengan command line, [TUI](/docs/tui) dan [aplikasi desktop](/docs/desktop-app). Devid langsung menjalankan program Windows: tanpa WSL, tanpa Docker dan tanpa mesin virtual.
@@ -98,7 +98,7 @@ Untuk kembali setelah port itu kosong, atur `http_port = 80` atau `https_port = 
 ## Perintah dan terminal [#commands-and-the-terminal]
 
 - [Perintah](/docs/commands) sebuah situs berjalan di `cmd.exe`, dengan environment variable akun Anda. **Stop** langsung mengakhiri perintah itu dan semua yang dijalankannya.
-- Devid memakai `node` di `Path` Anda. Devid tidak membaca folder nvm-windows untuk versi per situs.
+- **Node.js:** perintah sebuah situs mendapat versi yang dimintanya, dari nvm-windows, fnm atau Volta, atau dari [Devid](/docs/node). Di terminal, Node.js di `Path` milik komputer didahulukan; `devid node` menyebutkan yang mana.
 - Jika Devid berjalan sejak boot, perintah-perintahnya tidak bisa menampilkan jendela atau mengajukan pertanyaan di desktop Anda. Jalankan perintah seperti itu di terminal Anda sendiri.
 - Perintah-perintahnya bisa dipakai di PowerShell, Command Prompt dan Windows Terminal. Di Windows PowerShell 5.1, biarkan client database yang menulis file-nya: `mysqldump shop --result-file=shop.sql` dan `pg_dump -f shop.sql shop`. `>` akan menyimpan dump sebagai UTF-16, yang tidak bisa dibaca lagi oleh `mysql` dan `psql`.
 

@@ -1,7 +1,7 @@
 ---
 title: Dev server on demand
 description: "Kunjungan pertama ke situs menjalankan dev server-nya, dan Devid menghentikannya saat situs tidak dipakai."
-translationOf: '5effa7a0e256'
+translationOf: '946c21a97c83'
 ---
 
 Sejak 0.17.0, situs proxy bisa menunjuk salah satu [perintahnya](/docs/commands) untuk dijalankan saat situs pertama kali dikunjungi. Devid menghentikannya lagi setelah situs tidak dipakai, sehingga dev server hanya memakai memori selama Anda mengerjakannya. Dev server Next.js sering memakan 0,5–1 GB.
@@ -39,6 +39,7 @@ Fitur ini berlaku untuk situs proxy, seperti server Next.js, Nuxt, Vite dan Node
 
 ## Yang perlu diketahui [#things-to-know]
 
+- **Ghost:** Devid juga menunggu sampai Ghost melewati halaman "We'll be right back" miliknya, jadi kunjungan pertama langsung mendapat situsnya. Lihat [Ghost](/docs/new-project#ghost).
 - Perintahnya harus mendengarkan di port situs. Perintah situs proxy menerima port itu sebagai `PORT` ([Perintah](/docs/commands)); untuk Vite, berikan `--port <n> --strictPort`.
 - **Next.js 16 dengan fumadocs-mdx:** setiap kali `next dev` dihentikan, sebuah proses `next/dist/telemetry/detached-flush.js` bisa tertinggal, karena telemetry flush memuat `next.config` dan `createMDX()` menjalankan file watcher di sana. On demand sering menghentikan dev server, jadi lewati `createMDX()` di proses itu:
 

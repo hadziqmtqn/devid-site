@@ -37,7 +37,7 @@ export const SITES: Record<SiteKey, Site> = {
 };
 export const SITE_ORDER: SiteKey[] = ['app', 'blog', 'client', 'shop'];
 
-export type FeatureKey = 'sites' | 'subdomains' | 'newproject' | 'ondemand' | 'php' | 'server' | 'mail' | 'db' | 'share' | 'logs' | 'updates';
+export type FeatureKey = 'sites' | 'subdomains' | 'newproject' | 'ondemand' | 'php' | 'node' | 'server' | 'mail' | 'db' | 'share' | 'logs' | 'updates';
 
 export interface Feature {
   key: FeatureKey;
@@ -51,9 +51,10 @@ export interface Feature {
 export const FEATURES: Feature[] = [
   { key: 'sites', name: 'Sites', line: 'Every folder at https://name.test', cli: 'devid park ~/Projects' },
   { key: 'subdomains', name: 'Subdomains', line: 'acme.shop.test reaches shop.test', note: 'Nothing to turn on' },
-  { key: 'newproject', name: 'New project', line: 'Laravel, WordPress, Symfony, Node.js and more', cli: 'devid new laravel shop' },
+  { key: 'newproject', name: 'New project', line: 'Laravel, WordPress, Ghost, Node.js and more', cli: 'devid new laravel shop' },
   { key: 'ondemand', name: 'Dev servers', line: 'Started by a visit, stopped when idle', cli: 'devid cmd on-demand dev' },
   { key: 'php', name: 'PHP', line: '8.3 to 8.6, extensions from a catalog', cli: 'devid php install 8.6' },
+  { key: 'node', name: 'Node.js', line: 'Your own, or 22, 24 and 26 from Devid', cli: 'devid node install' },
   { key: 'server', name: 'Web server', line: 'nginx, Caddy or Apache', cli: 'devid server use caddy' },
   { key: 'mail', name: 'Mail', line: 'An inbox for the mail your apps send', cli: 'devid mail on' },
   { key: 'db', name: 'Databases', line: 'MySQL, MariaDB, PostgreSQL and MongoDB', cli: 'devid db user add mysql shop' },
@@ -165,6 +166,18 @@ export const EXTENSIONS: [string, string, boolean?][] = [
 
 export const PHP_VERSIONS: [string, number][] = [['8.3', 1204], ['8.4', 1206], ['8.5', 1208], ['8.6', 0]];
 
+// Node.js: each version and tool, Devid's copy next to the user's own.
+export const NODE_VERSIONS: { v: string; mine?: string; own?: string; size?: string }[] = [
+  { v: '26', mine: '26.15.1' },
+  { v: '24', own: '24.24.0 (nvm)' },
+  { v: '22', size: '26 MB' },
+];
+export const NODE_TOOLS: { badge: string; name: string; mine?: string; own?: string; size?: string }[] = [
+  { badge: 'B', name: 'Bun', size: '68 MB' },
+  { badge: 'p', name: 'pnpm', own: '12.31.0 (Homebrew)' },
+  { badge: 'Y', name: 'Yarn', mine: '· the version each project names' },
+];
+
 export type DbKey = 'mysql' | 'mariadb' | 'postgresql' | 'mongodb';
 
 export interface Database {
@@ -199,16 +212,16 @@ export const DATABASES: Record<DbKey, Database> = {
 export const DB_ORDER: DbKey[] = ['mysql', 'mariadb', 'postgresql', 'mongodb'];
 
 // New project: the templates in the app's order, the tool each one runs, and the dev server port of the Node.js ones.
-export type Template = 'laravel' | 'wordpress' | 'symfony' | 'codeigniter' | 'php' | 'static' | 'react' | 'vue' | 'svelte' | 'vite' | 'next' | 'nuxt' | 'sveltekit' | 'astro' | 'express';
+export type Template = 'laravel' | 'wordpress' | 'symfony' | 'codeigniter' | 'php' | 'static' | 'react' | 'vue' | 'svelte' | 'vite' | 'next' | 'nuxt' | 'sveltekit' | 'astro' | 'express' | 'ghost';
 
 export const TEMPLATE_GROUPS: [string, Template[]][] = [
   ['PHP', ['laravel', 'wordpress', 'symfony', 'codeigniter', 'php', 'static']],
-  ['JavaScript · Node.js', ['react', 'vue', 'svelte', 'vite', 'next', 'nuxt', 'sveltekit', 'astro', 'express']],
+  ['JavaScript · Node.js', ['react', 'vue', 'svelte', 'vite', 'next', 'nuxt', 'sveltekit', 'astro', 'express', 'ghost']],
 ];
 
 export const TEMPLATE_LABEL: Record<Template, string> = {
   laravel: 'Laravel', wordpress: 'WordPress', symfony: 'Symfony', codeigniter: 'CodeIgniter 4', php: 'PHP (blank)', static: 'Static HTML',
-  react: 'React (Vite)', vue: 'Vue (Vite)', svelte: 'Svelte (Vite)', vite: 'Vanilla (Vite)', next: 'Next.js', nuxt: 'Nuxt', sveltekit: 'SvelteKit', astro: 'Astro', express: 'Express API',
+  react: 'React (Vite)', vue: 'Vue (Vite)', svelte: 'Svelte (Vite)', vite: 'Vanilla (Vite)', next: 'Next.js', nuxt: 'Nuxt', sveltekit: 'SvelteKit', astro: 'Astro', express: 'Express API', ghost: 'Ghost',
 };
 
 export const TEMPLATE_TOOL: Record<Template, string> = {
@@ -227,16 +240,18 @@ export const TEMPLATE_TOOL: Record<Template, string> = {
   sveltekit: 'npx sv create',
   astro: 'npm create astro@latest',
   express: 'package.json and server.js from Devid, then npm install express',
+  ghost: 'npx ghost-cli@latest install local',
 };
 
-export const TEMPLATE_PORT: Partial<Record<Template, number>> = { react: 5173, vue: 5173, svelte: 5173, vite: 5173, next: 3000, nuxt: 3000, sveltekit: 5173, astro: 4321, express: 3000 };
+export const TEMPLATE_PORT: Partial<Record<Template, number>> = { react: 5173, vue: 5173, svelte: 5173, vite: 5173, next: 3000, nuxt: 3000, sveltekit: 5173, astro: 4321, express: 3000, ghost: 2368 };
 
-export const PAGE_TITLE = { sites: 'Sites', php: 'PHP', server: 'Web Server', mail: 'Mail', databases: 'Databases', logs: 'Logs', settings: 'Settings' } as const;
+export const PAGE_TITLE = { sites: 'Sites', php: 'PHP', node: 'Node.js', server: 'Web Server', mail: 'Mail', databases: 'Databases', logs: 'Logs', settings: 'Settings' } as const;
 export type Page = keyof typeof PAGE_TITLE;
 
 export const PAGE_SUBTITLE: Record<Page, string> = {
   sites: 'Every site is served at https://name.test with a local certificate.',
   php: 'PHP 8.3 to 8.6 side by side; pick one per site.',
+  node: 'Node.js, Bun, pnpm and Yarn for your sites and your terminal.',
   server: 'Status, engine choice and configuration.',
   mail: 'SMTP 127.0.0.1:2525 · 3 messages',
   databases: 'MySQL, MariaDB, PostgreSQL and MongoDB, run by Devid on this Mac.',

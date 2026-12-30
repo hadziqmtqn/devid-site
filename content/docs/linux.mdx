@@ -27,6 +27,8 @@ curl -fsSL https://github.com/hadziqmtqn/devid-binaries/releases/download/devid-
 
 For the CLI and the TUI only, leave out `-s -- --gui` and `webkit2gtk-4.1`. If a package is missing, setup names it, with `apt` or `pacman`.
 
+Devid's [Node.js 26](/docs/node) also needs `libatomic.so.1`: `libatomic1` on Ubuntu, whose desktop has it already, and `libatomic` on Arch. Devid says so if it is missing.
+
 Open Firefox once before you install, so it has a profile for setup to add Devid's certificate authority to. If you open it for the first time later, run `devid setup` again.
 
 Setup takes the same options as on macOS (see [Install](/docs/install)), except `--server apache`.

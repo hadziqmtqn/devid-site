@@ -16,7 +16,7 @@ devid db                    # each one's state, version and address
 devid db stop mysql         # stops it and keeps it off; the data stays
 ```
 
-In the desktop app: **Databases**, the engine's tab, then **Start**. In the TUI: page `5`, `enter` on the database.
+In the desktop app: **Databases**, the engine's tab, then **Start**. In the TUI: page `6`, `enter` on the database.
 
 - **Address:** `127.0.0.1` only, at the usual port (3306 for MySQL and MariaDB, 5432 or 27017) when it is free, else the next free one. The port is kept, so your `.env` files keep working. `devid db port mysql 3310` moves it.
 - **MySQL and MariaDB** can run at the same time. Each has its own port, data and accounts, and the one you start second takes the next free port.

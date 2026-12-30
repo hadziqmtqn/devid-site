@@ -1,7 +1,7 @@
 ---
 title: Database
 description: "MySQL, MariaDB, PostgreSQL dan MongoDB di komputer Anda, dengan akun dan baris .env-nya dalam satu langkah."
-translationOf: '9843423254af'
+translationOf: '86750d9aa365'
 ---
 
 Devid menjalankan MySQL, MariaDB, PostgreSQL dan MongoDB untuk aplikasi Anda, dari build di rilis Devid (diperiksa sha256-nya), di macOS, Windows dan Linux. Masing-masing mati sampai Anda menjalankannya. Membuat akun untuk sebuah aplikasi, atau memberi akun password baru, cukup satu langkah.
@@ -17,7 +17,7 @@ devid db                    # status, versi dan alamat masing-masing
 devid db stop mysql         # menghentikannya dan membiarkannya mati; datanya tetap
 ```
 
-Di aplikasi desktop: **Databases**, tab engine-nya, lalu **Start**. Di TUI: halaman `5`, `enter` pada database-nya.
+Di aplikasi desktop: **Databases**, tab engine-nya, lalu **Start**. Di TUI: halaman `6`, `enter` pada database-nya.
 
 - **Alamat:** hanya `127.0.0.1`, di port yang biasa (3306 untuk MySQL dan MariaDB, 5432 atau 27017) jika kosong, atau port kosong berikutnya. Port itu disimpan, jadi file `.env` Anda tetap berfungsi. `devid db port mysql 3310` memindahkannya.
 - **MySQL dan MariaDB** bisa berjalan bersamaan. Masing-masing punya port, data dan akun sendiri, dan yang dijalankan belakangan memakai port kosong berikutnya.

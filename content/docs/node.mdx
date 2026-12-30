@@ -1,0 +1,96 @@
+---
+title: Node.js
+description: "Node.js, Bun, pnpm and Yarn: your own where you have them, or Devid's, for your sites and your terminal."
+---
+
+Devid uses the Node.js you already have, from nvm, fnm, Volta, Homebrew, your distribution or nodejs.org. From Devid 0.28, it can also install Node.js 22, 24 and 26, Bun, pnpm and Yarn for you. It installs none of them until you ask, or say yes when a [new project](/docs/new-project) needs one, and it never changes yours.
+
+## What you have
+
+```sh
+devid node
+```
+
+```text
+  Node.js  26.15.1    Devid's                     default
+  Node.js  24.24.0    yours (nvm)                          /Users/you/.nvm/versions/node/v24.24.0/bin/node
+  Bun      1.5.0      Devid's                     default
+node in a new terminal: Devid's Node.js 26.15.1
+Sites with a version of their own:
+  shop                24.24.0 (yours, nvm's)      .nvmrc asks for 24
+```
+
+`devid bun`, `devid pnpm` and `devid yarn` show the same for one tool.
+
+## Install
+
+```sh
+devid node install             # Node.js 26, the newest line
+devid node install 24          # or 22
+devid bun install
+devid pnpm install
+devid yarn install
+```
+
+- **If you have it already,** Devid says so, names the size of the download and asks first. Sites and commands can use your copy as it is.
+- **Where it comes from:** the makers' own releases, checked against the sha256 that Devid publishes for each version. Devid adds a new version after it has run on macOS, Linux and Windows.
+- **Size on disk:** about 200 MB for a Node.js (100 MB on Windows), 140 to 160 MB for Bun and 55 to 70 MB for pnpm.
+- **Yarn** comes through Corepack, which is half a megabyte: a project gets the Yarn it names in `package.json`, and 1.22 when it names none.
+- **macOS:** Node.js 24 and 26 need macOS 13.5, and Bun needs macOS 13. On an older one, Devid installs Node.js 22.
+- **Linux:** Node.js 26 needs `libatomic.so.1`, and Bun's archive needs `unzip` or `bsdtar`. If one is missing, Devid names the package before it downloads anything.
+
+None of these runs in the background, so they use no memory until something starts them.
+
+## Which one a terminal runs
+
+- **With no Node.js of your own,** Devid's becomes the default: `node`, `npm`, `npx` and `corepack` run it in every new terminal.
+- **With one of your own,** yours stays the default until you change it:
+
+```sh
+devid node use 26              # Devid's
+devid node use own             # yours again
+devid pnpm use devid           # the same for bun, pnpm and yarn, or own
+```
+
+- `devid node use` first says what a new terminal runs now and what it will run, then asks.
+- **`node22`, `node24` and `node26`** run Devid's copy of that line, whatever the default is.
+- **Beside nvm, fnm or Volta,** the one whose line comes last in your shell's startup file wins. If theirs comes after Devid's, `node` stays theirs in a terminal; `devid doctor` says so, with the fix. In fish the version manager always wins.
+- **While Devid's is the default,** `nvm use` may print a version that `node` does not run. Go back with `devid node use own`.
+- **On Windows,** a Node.js on the computer's own `Path` comes before Devid's in a terminal. Node.js's installer puts it there, and so does Volta.
+
+Your sites follow the default either way, since Devid starts their commands itself.
+
+## Which one a site gets
+
+For a site's [commands](/docs/commands), and for `node` in its folder while Devid's is the default:
+
+1. **The site's setting:** `devid node use 24 --site shop`, or `--site` alone in its folder. `devid node use default --site shop` takes it back.
+2. **What the project asks for:** `.nvmrc`, then `.node-version`, then `engines.node` in `package.json`.
+3. **The default.**
+
+Only the line counts. A project that asks for 24.11.0 gets yours if you have exactly that version, otherwise the newest 24. If a site asks for a version that is not here, Devid says so and names the command that installs it. A command that is running keeps its Node.js until it restarts.
+
+## Global packages
+
+`npm install -g` with Devid's Node.js keeps packages in `~/.devid/node/global`, one folder per line, so an update does not remove them. Their commands work in a terminal while Devid's Node.js is the default. Packages you installed with your own Node.js stay with your own.
+
+## Certificates
+
+Devid sets `NODE_EXTRA_CA_CERTS` for its Node.js and Bun and for every site's commands, so `fetch` from one `.test` site to another works. A value you set yourself stays. For your own Node.js in a terminal, see [HTTPS](/docs/https).
+
+## Update and remove
+
+```sh
+devid update                   # Devid's Node.js, Bun and pnpm too, with PHP and the rest
+devid node remove 24
+devid bun remove               # or pnpm, yarn
+```
+
+- Removing asks first if a site is set to that version. If it was the default, your own takes over, or else Devid's newest.
+- Global packages stay, for when you install that line again.
+- On Windows, a Node.js that is running cannot be removed: stop the site's commands first.
+
+## In the app and the TUI
+
+- **Desktop app:** the **Node.js** page has the default, each version with yours and Devid's, Bun and the package managers, and the sites with a version of their own. **⋯** on a row has Make default, Add to PATH and Remove…. A site's details have a **Node.js** row, where you pick its version.
+- **TUI:** page `3`. `enter` opens a row's actions.

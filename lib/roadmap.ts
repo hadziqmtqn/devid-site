@@ -17,13 +17,23 @@ export const later: Plan[] = [
 
 /** The newest release, as the landing page sums it up. */
 export const latest: Plan & { version: string } = {
-  version: '0.27',
-  title: 'MariaDB next to MySQL',
-  note: 'MariaDB 11.8 and 12.3 on macOS, Linux and Windows, each app with its own account, in the CLI, the TUI and the desktop app.',
+  version: '0.28',
+  title: 'Node.js and Ghost',
+  note: 'Node.js 22, 24 and 26, Bun, pnpm and Yarn where you do not have your own, one version per site, and Ghost sites with one command.',
 };
 
 /** Newest first. The first `RECENT` show; the rest fold under "Show earlier releases". */
 export const releases: Release[] = [
+  {
+    version: '0.28',
+    date: '30 December 2026',
+    items: [
+      'Node.js 22, 24 and 26, Bun, pnpm and Yarn from Devid, on macOS, Linux and Windows. Your own, from nvm, fnm, Volta or Homebrew, is found and stays the default until you change it',
+      'A Node.js version per site, from the site’s setting or its `.nvmrc`, `.node-version` or `package.json`, and a Node.js page in the desktop app and the TUI',
+      '`devid new ghost`, on SQLite or MySQL 8.4, and `--pm` for the Node.js templates: npm, pnpm, Yarn or Bun',
+      'Every dialog in the desktop app closes with an X, `Esc` or a click outside, and asks first if you changed something',
+    ],
+  },
   {
     version: '0.27',
     date: '27 December 2026',
