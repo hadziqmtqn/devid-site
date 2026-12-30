@@ -1,6 +1,6 @@
 ---
 title: New project
-description: "Make a Laravel, WordPress, Symfony, CodeIgniter or Node.js project with its framework's own tool, served at https://<name>.test right away."
+description: "Make a Laravel, WordPress, Symfony, CodeIgniter, Ghost or Node.js project with its framework's own tool, served at https://<name>.test right away."
 ---
 
 `devid new` makes a project with its framework's own create tool, such as Composer for Laravel or `create-next-app` for Next.js, with fixed options so nothing asks you questions. It puts the project in your parked folder and serves it at `https://<name>.test` as soon as it is ready, with its database, `.env` and dev server set up.
@@ -13,6 +13,7 @@ devid new laravel shop --db mysql      # with a MySQL account and database for i
 devid new laravel shop --kit react     # Laravel's React starter kit
 devid new wordpress blog               # WordPress, installed, with its MySQL database
 devid new next web                     # Next.js; its first visit starts its dev server
+devid new ghost journal                # Ghost, on SQLite
 devid new                              # the templates, and what your computer lacks for each
 ```
 
@@ -34,6 +35,7 @@ In the desktop app: **Sites**, **+**, **New project…** (or `⌘N`, on Windows 
 | `laravel` | `composer create-project laravel/laravel`, or a starter kit with `--kit react`, `vue`, `svelte` or `livewire` | `APP_URL`, the database, Mail's lines while [Mail](/docs/mail) is on, and `migrate` |
 | `wordpress` | WP-CLI: WordPress's own download, checked against its checksums, then `wp config create` and `wp core install` | A MySQL (or MariaDB) account and database, and an admin login |
 | `symfony` | `composer create-project symfony/skeleton`, then the web app (`composer require webapp`), without Docker files. `--kit skeleton` stops at the skeleton | `DATABASE_URL`, and `MAILER_DSN` while Mail is on, in `.env.local` |
+| `ghost` | Ghost's own installer: `ghost install local` | Its address, the server, started by the first visit, and Mail. With `--db mysql`, an account and database |
 | `codeigniter` | `composer create-project codeigniter4/appstarter` | `.env`: `CI_ENVIRONMENT = development` and `app.baseURL` |
 | `react`, `vue`, `svelte`, `vite` | `npm create vite`, with TypeScript (`vite` is Vite's vanilla template) | The dev server, started by the first visit |
 | `next` | `create-next-app`: TypeScript, ESLint, Tailwind CSS and the App Router | The same |
@@ -56,6 +58,7 @@ devid new wordpress blog --db mariadb   # instead of MySQL
 
 - **With `--db mysql`, `--db mariadb` or `--db pgsql`,** Devid starts the [database](/docs/databases), downloading it the first time. It makes an account and a database named after the project (`my-shop` becomes `my_shop`) with a generated password, and writes their lines into `.env` (`.env.local` for Symfony). Laravel then migrates.
 - **WordPress** needs a database server. It gets a MySQL account and database, or MariaDB ones with `--db mariadb`.
+- **Ghost** uses SQLite, or MySQL 8.4 with `--db mysql` (see [Ghost](#ghost)).
 - **The password** is printed at the end. `devid db env mysql shop` shows the `.env` lines again any time.
 
 ## WordPress
@@ -68,15 +71,37 @@ devid new wordpress blog
 - **WP-CLI** is a [terminal command](/docs/terminal): `wp` runs it on Devid's PHP, for example `wp plugin install query-monitor --activate` in the site's folder. Devid downloads it the first time you make a WordPress site, checked against its published SHA-512.
 - **Multisite:** from Devid 0.23, `--multisite subdomain` or `--multisite subdir` makes a network instead of one site. See [WordPress networks](/docs/subdomains#wordpress-networks).
 
+## Ghost
+
+```sh
+devid new ghost journal                # on SQLite
+devid new ghost journal --db mysql     # on Devid's MySQL 8.4
+```
+
+From Devid 0.28. Open `https://journal.test/ghost` first: there you make the site's owner account.
+
+- **It needs** Node.js 22.24, 24.24 or 26.15.1, or a later release of the same line, and pnpm 11.10 or later. Devid uses yours if they fit, and otherwise offers its own (see [Node.js](/docs/node)). `--pm` does not apply, since Ghost installs itself with pnpm.
+- **Database:** Ghost supports MySQL 8 only, so `--db mysql` needs Devid's MySQL on 8.4. If yours is on 9.7, Devid says so before it makes anything. MariaDB and PostgreSQL are not offered.
+- **Running:** the first visit starts Ghost, and Devid stops it after 10 minutes without a visit. On an M1, a sleeping Ghost shows its page in about 2 seconds and uses about 150 MB of memory while it runs.
+- **Scheduled posts** wait while the site sleeps. `devid cmd on-demand journal dev --idle 0` keeps it running once it has started.
+- **Mail** goes to Devid's [Mail](/docs/mail), such as sign-in codes and password resets. If Mail is off, turn it on with `devid mail on`.
+- **Themes** are in `content/themes`. An edit shows when you reload the page; after adding a file, run `devid cmd stop journal dev`, and the next visit starts Ghost again.
+- **Do not move or rename the folder:** Ghost keeps its full path in its own files. For another address, run `devid link <name>` in the folder.
+- **Disk:** a Ghost takes about 600 to 800 MB.
+- **On Windows, Ghost is slow.** On GitHub's Windows servers, making a site took 2 to 4 minutes and the first page 35 to 65 seconds. The browser shows Devid's Starting page meanwhile. Later starts took about 15 seconds.
+
+A Ghost you installed yourself with `ghost install local` is recognized when you link or park its folder (see [Apps](/docs/apps)).
+
 ## Node.js projects
 
 ```sh
 devid new next web
+devid new next web --pm pnpm           # npm (the default), pnpm, yarn or bun
 ```
 
-- **Node.js** is your own: nvm's default (an `.nvmrc` picks another), else the `node` on your `PATH`. On Windows it is always the `node` on your `PATH`. Each template needs the version its framework names, and `devid new` with no template says when yours is too old or missing.
-- **Packages** are installed with npm.
-- **Serving:** the site is proxied to the project's dev server, on the framework's usual port (5173, 3000 or 4321) or the next free one. The first visit to `https://web.test` starts `npm run dev`, and Devid stops it once the site has been idle (see [Dev servers on demand](/docs/on-demand)). Hot reload works through `https://web.test`.
+- **Node.js** is your own if it fits: the default of nvm, fnm or Volta, else the `node` on your `PATH`. Each template needs the version its framework names. If yours is too old or missing, Devid offers to install [its own](/docs/node), with the size of the download. `--yes` answers that question for a script.
+- **Packages** are installed with npm, or with the package manager you name with `--pm`, which then runs the dev server too. Devid offers to install the ones you do not have.
+- **Serving:** the site is proxied to the project's dev server, on the framework's usual port (5173, 3000 or 4321) or the next free one. The first visit to `https://web.test` starts the dev server (`npm run dev`), and Devid stops it once the site has been idle (see [Dev servers on demand](/docs/on-demand)). Hot reload works through `https://web.test`.
 - `devid cmd` in the folder shows the `dev` command, and `devid cmd stop web dev` stops it.
 
 ## Laravel's starter kits
@@ -86,20 +111,21 @@ devid new laravel shop --kit vue
 ```
 
 - **The kits** (React, Vue, Svelte and Livewire) come from Laravel's own repositories, as the Laravel installer takes them. Composer builds the front end once while it makes the project, so the site works before any dev server runs.
-- **They need Node.js** 22.18 or later, 24.11 or later, or 26 or later. Devid checks it before Composer starts.
+- **They need Node.js** 22.18 or later, 24.11 or later, or 26 or later, yours or [Devid's](/docs/node). Devid checks it before Composer starts.
 - **Hot reload:** Devid saves the command `vite` (`npm run dev`). `devid cmd start vite` in the folder runs Vite, over HTTPS with the site's certificate (see [Laravel and Vite](/docs/laravel-vite)).
 
 ## In the desktop app
 
 **Sites**, then **+**, then **New project…**. `⌘N`, or `Ctrl+N` on Windows and Linux, opens it from any page.
 
-- **The form:** the templates, the name with the address it gets, the folder (a parked folder, `~/Sites`, which the app makes and parks for you, or another folder you choose), and the template's options: PHP version, starter kit and database. Below them, one line for each thing Devid sets up, such as "MySQL is off: Devid starts it first".
+- **The form:** the templates, the name with the address it gets, the folder (a parked folder, `~/Sites`, which the app makes and parks for you, or another folder you choose), and the template's options: PHP version, starter kit, database and package manager. Below them, one line for each thing Devid sets up, such as "MySQL is off: Devid starts it first".
+- **If Node.js or a package manager is missing,** the form says that Devid installs its own first, and how large it is.
 - **Create** shows each step with the time it took and the last lines of the log. **Hide** leaves it running, and a notice says when it is done.
 - **Ready:** the address, the folder with Show in Finder (or Explorer, or your file manager) and Open in Terminal, the database account with **Copy password** and **Copy .env**, and for WordPress the admin login, shown once.
 
 ## In the TUI
 
-`n` on the Sites page opens the New project form. `↑` and `↓` move between the template, the name, the kit and the database, `←` and `→` change them, and `enter` on Create makes the project. Each step shows on the message line, then a summary like the CLI's.
+`n` on the Sites page opens the New project form. `↑` and `↓` move between the template, the name and its options, `←` and `→` change them, and `enter` on Create makes the project. Each step shows on the message line, then a summary like the CLI's.
 
 ## When something fails
 
@@ -111,6 +137,6 @@ devid db user remove mysql shop        # the account; its database stays
 devid logs new-shop.log -n 50          # the last lines of the tools' output
 ```
 
-- **Node.js is too old or missing:** install a newer one (with nvm: `nvm install --lts`; on Windows from [nodejs.org](https://nodejs.org)), then try again. The starter kits and the Node.js templates need it; the other templates do not.
+- **Node.js is too old or missing:** `devid node install` installs Devid's, or install a newer one yourself (with nvm: `nvm install --lts`), then try again. The starter kits, Ghost and the Node.js templates need it; the other templates do not.
 - **A site with that name exists, or the folder is not empty:** pick another name, or `--path`.
 - **PHP is not installed:** `devid php install 8.5`.

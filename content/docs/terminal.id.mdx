@@ -1,7 +1,7 @@
 ---
 title: Perintah terminal
-description: "Jalankan PHP, Composer, WP-CLI, nginx, Caddy, Mailpit dan client database milik Devid lewat namanya, dari terminal, editor, atau skrip apa pun."
-translationOf: '839fe91daff2'
+description: "Jalankan PHP, Composer, WP-CLI, Node.js, nginx, Caddy, Mailpit dan client database milik Devid lewat namanya, dari terminal, editor, atau skrip apa pun."
+translationOf: 'c6f38cc0d4e3'
 ---
 
 Devid menyimpan perintah-perintahnya di `~/.devid/bin`. Jika folder itu ada di `PATH` Anda, terminal bisa menjalankannya lewat namanya:
@@ -15,12 +15,15 @@ Devid menyimpan perintah-perintahnya di `~/.devid/bin`. Jika folder itu ada di `
 | `caddy` | Caddy Devid, misalnya `caddy version` |
 | `mailpit` | Mailpit Devid; `mailpit sendmail` mengirim ke inbox Devid |
 | `wp` | WP-CLI dengan versi PHP situs tempat Anda berada, setelah Anda [membuat situs WordPress](/docs/new-project#wordpress) |
+| `node`, `npm`, `npx`, `corepack` | Node.js situs tempat Anda berada, atau versi default, setelah [Node.js](/docs/node) Devid menjadi default |
+| `node22`, `node24`, `node26` | Salinan Devid dari seri itu, setelah terinstal |
+| `pnpm`, `yarn`, `bun`, `bunx` | Salinan Devid, setelah menjadi default |
 | `mysql`, `mysqldump` | Client dan tool dump MySQL, ke MySQL Devid sebagai `root` (lihat [Database](/docs/databases)) |
 | `mariadb`, `mariadb-dump` | Client dan tool dump MariaDB, ke MariaDB Devid sebagai `root` |
 | `psql`, `pg_dump`, `pg_restore` | Client dan tool PostgreSQL, ke PostgreSQL Devid sebagai `postgres` |
 | `mongosh` | Shell MongoDB, ke MongoDB Devid |
 
-`php8.3`–`php8.5`, `nginx`, `caddy` dan `mailpit` hadir sejak Devid 0.16, `php8.6` sejak Devid 0.20.1, dan `wp` sejak Devid 0.22. Versi sebelumnya punya `devid`, `php` dan `composer`. Client database hadir sejak Devid 0.20.1 (milik MariaDB sejak 0.27), masing-masing setelah database-nya terinstal, dan tersambung ke server lain jika Anda menyebutkan host atau port.
+`php8.3`–`php8.5`, `nginx`, `caddy` dan `mailpit` hadir sejak Devid 0.16, `php8.6` sejak Devid 0.20.1, dan `wp` sejak Devid 0.22. Versi sebelumnya punya `devid`, `php` dan `composer`. Client database hadir sejak Devid 0.20.1 (milik MariaDB sejak 0.27), masing-masing setelah database-nya terinstal, dan tersambung ke server lain jika Anda menyebutkan host atau port. Node.js dan package manager-nya hadir sejak Devid 0.28.
 
 ## Menambahkan ke PATH [#add-to-path]
 
@@ -54,4 +57,4 @@ Di Windows, ini menaruh `%USERPROFILE%\.devid\bin` paling depan di `Path` milik 
 - **nginx:** Devid sendiri yang menjalankan dan menghentikan nginx (`devid start|stop|restart nginx`). Perintah `nginx` hanya menguji, menampilkan, atau mengirim sinyal ke nginx itu. `nginx` tanpa argumen ditolak, sehingga salinan kedua tidak pernah berjalan.
 - **Mailpit:** Devid mengunduhnya saat Anda pertama kali menyalakan [Mail](/docs/mail). `mailpit sendmail` mengirim ke port SMTP di pengaturan Devid, kecuali Anda memberikan `-S <host:port>`.
 - **Belum terinstal:** perintah yang programnya belum ada akan memberi tahu cara menginstalnya, misalnya `devid php install 8.4` atau `devid server install caddy`.
-- **Salinan milik Anda sendiri:** folder Devid berada paling depan di `PATH`, jadi `nginx`, `caddy`, `mailpit` dan client database milik Devid menutupi milik Homebrew dan DBngin. Panggil salinan lainnya dengan path lengkapnya, atau jalankan `devid path off`.
+- **Salinan milik Anda sendiri:** folder Devid berada paling depan di `PATH`, jadi `nginx`, `caddy`, `mailpit` dan client database milik Devid menutupi milik Homebrew dan DBngin. Node.js, Bun, pnpm dan Yarn milik Anda adalah pengecualian: semuanya tetap didahulukan sampai Anda [memilih milik Devid](/docs/node#which-one-a-terminal-runs). Panggil salinan lainnya dengan path lengkapnya, atau jalankan `devid path off`.

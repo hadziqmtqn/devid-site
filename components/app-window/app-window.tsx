@@ -24,6 +24,8 @@ import {
   LOG_SITES,
   LOGS,
   MAILS,
+  NODE_TOOLS,
+  NODE_VERSIONS,
   PAGE_SUBTITLE,
   PAGE_TITLE,
   PHP_VERSIONS,
@@ -103,12 +105,12 @@ const INITIAL: State = {
   spot: null, spotSeq: 0, tip: null,
 };
 
-const FEATURE_PAGE: Partial<Record<FeatureKey, Page>> = { php: 'php', server: 'server', mail: 'mail', db: 'databases', logs: 'logs', updates: 'settings' };
+const FEATURE_PAGE: Partial<Record<FeatureKey, Page>> = { php: 'php', node: 'node', server: 'server', mail: 'mail', db: 'databases', logs: 'logs', updates: 'settings' };
 const FEATURE_SITE: Partial<Record<FeatureKey, SiteKey>> = { subdomains: 'shop', ondemand: 'app', share: 'client' };
 const SITE_FEATURE: Partial<Record<SiteKey, FeatureKey>> = { shop: 'subdomains', app: 'ondemand', client: 'share' };
-const PAGE_FEATURE: Record<Page, FeatureKey> = { sites: 'sites', php: 'php', server: 'server', mail: 'mail', databases: 'db', logs: 'logs', settings: 'updates' };
-const NAV: [Page, 'sites' | 'php' | 'server' | 'mail' | 'database' | 'log' | 'settings'][] = [
-  ['sites', 'sites'], ['php', 'php'], ['server', 'server'], ['mail', 'mail'], ['databases', 'database'], ['logs', 'log'], ['settings', 'settings'],
+const PAGE_FEATURE: Record<Page, FeatureKey> = { sites: 'sites', php: 'php', node: 'node', server: 'server', mail: 'mail', databases: 'db', logs: 'logs', settings: 'updates' };
+const NAV: [Page, 'sites' | 'php' | 'node' | 'server' | 'mail' | 'database' | 'log' | 'settings'][] = [
+  ['sites', 'sites'], ['php', 'php'], ['node', 'node'], ['server', 'server'], ['mail', 'mail'], ['databases', 'database'], ['logs', 'log'], ['settings', 'settings'],
 ];
 const OD_TITLE = 'dev starts with the first visit and stops after 10 min idle';
 
@@ -331,7 +333,7 @@ function SiteDetail({ s, set, spot, k }: PageProps & { k: SiteKey }) {
       </div>
 
       <div className="aw-head">
-        <h4 className="aw-h2">Commands <span className="aw-light">({x.cmds.length})</span><Tip label={'Commands run in ' + x.path + ' with your login shell\'s PATH (nvm, ~/.cargo/bin). They start when you press Start' + (od ? ', or with a visit when on demand,' : '') + ' and never at login. A command that asks a question stops with an error; its log says why.'} /></h4>
+        <h4 className="aw-h2">Commands <span className="aw-light">({x.cmds.length})</span><Tip label={'Commands run in ' + x.path + ' with your login shell\'s PATH (~/.cargo/bin) and its Node.js. They start when you press Start' + (od ? ', or with a visit when on demand,' : '') + ' and never at login. A command that asks a question stops with an error; its log says why.'} /></h4>
         <div className="aw-tools">
           {x.cmds.length > 0 && (
             <>
@@ -444,6 +446,41 @@ function PhpPage({ spot, openExt }: Pick<PageProps, 'spot'> & { openExt: (v: str
         )}
       </div>
       <p className="aw-sub aw-note">Static builds for Intel and Apple silicon Macs. Updates are in Settings.</p>
+    </>
+  );
+}
+
+const DEFAULT_NODE = NODE_VERSIONS[0].v;
+
+function NodePage({ spot }: Pick<PageProps, 'spot'>) {
+  const row = (key: string, badge: string, x: { mine?: string; own?: string; size?: string }) => (
+    <div className="aw-row" key={key}>
+      <span className={cls('aw-vbadge', !x.mine && !x.own && 'off')} aria-hidden="true">{badge}</span>
+      <div className="aw-grow">
+        <div className="aw-line"><span className="aw-strong">{key}</span>{badge === DEFAULT_NODE && <span className="aw-chip accent">Default</span>}</div>
+        <div className="aw-sub">{x.mine ? 'Devid’s ' + x.mine : x.own ? 'Yours ' + x.own : 'Not installed · ' + x.size}</div>
+      </div>
+      {!x.mine && <Shown className="aw-btn" aria-label={'Install ' + key}>Install</Shown>}
+      {x.mine && <Shown className="aw-btn ghost icon" aria-label={key + ' actions'}><Ico name="more" /></Shown>}
+    </div>
+  );
+  return (
+    <>
+      <h4 className="aw-h2">Default<Tip label="What node, npm and npx are in a new terminal, and what a site gets when neither its settings nor its files ask for a version." /></h4>
+      <div className="aw-card">
+        <div className="aw-row">
+          <div className="aw-grow"><div className="aw-strong">Default Node.js</div><div className="aw-sub">A new terminal runs Devid’s {NODE_VERSIONS[0].mine}.</div></div>
+          <Shown className="aw-select" aria-label="Default Node.js"><span>Devid’s Node.js {DEFAULT_NODE}</span><Ico name="down" /></Shown>
+        </div>
+      </div>
+      <h4 className="aw-h2">Node.js versions<Tip label="Devid keeps the newest build of each line Node.js still supports, and never changes your own." /></h4>
+      <div className={cls('aw-card', spot('node'))}>{NODE_VERSIONS.map((x) => row('Node.js ' + x.v, x.v, x))}</div>
+      <h4 className="aw-h2">Bun and package managers<Tip label="npm comes with Node.js. Each project gets the Yarn it names in package.json, and 1.22 when it names none." /></h4>
+      <div className="aw-card">{NODE_TOOLS.map((x) => row(x.name, x.badge, x))}</div>
+      <h4 className="aw-h2">Sites with a version of their own<Tip label="Set on the site’s page, or asked for by its .nvmrc, .node-version or package.json." /></h4>
+      <div className="aw-card">
+        <div className="aw-row"><div className="aw-grow"><div className="aw-strong">client.test</div><div className="aw-sub">.nvmrc asks for 24</div></div><span className="aw-sub">Yours, 24.24.0 (nvm)</span></div>
+      </div>
     </>
   );
 }
@@ -754,7 +791,7 @@ function SettingsPage({ s, set, spot }: PageProps) {
         <div className="up-item">
           <div className="up-head">
             <span className="up-icon rt" aria-hidden="true"><Ico name="php" /></span>
-            <div className="aw-grow"><div className="up-title">PHP, web server and extensions<span className="aw-chip ok">Up to date</span></div><div className="aw-sub">Newer builds from Devid&apos;s release</div></div>
+            <div className="aw-grow"><div className="up-title">PHP, Node.js, web server and extensions<span className="aw-chip ok">Up to date</span></div><div className="aw-sub">Newer builds from Devid&apos;s release</div></div>
             <div className="up-actions"><Shown className="aw-btn">Check for updates</Shown></div>
           </div>
         </div>
@@ -779,16 +816,19 @@ function NewProjectSheet({ s, set, onClose, dialogRef }: Omit<PageProps, 'spot'>
   else if (name in SITES) issue = 'A site named ' + name + ' exists already.';
   const opts: { label: string; value: string; tip: string }[] = [];
   if (!port && t !== 'static') opts.push({ label: 'PHP', value: 'Default (8.5)', tip: 'Default follows Devid’s default PHP. A version pins the site to it, as Isolate does.' });
-  if (t === 'laravel') opts.push({ label: 'Starter kit', value: 'None', tip: 'Laravel’s starter kits build with Vite+, which needs Node.js 22.18+, 24.11+ or 26+; this Mac has 24.11.1. They come from each kit’s main branch, as Laravel’s installer takes them.' });
+  if (t === 'laravel') opts.push({ label: 'Starter kit', value: 'None', tip: 'Laravel’s starter kits build with Vite+, which needs Node.js 22.18+, 24.11+ or 26+; this Mac has 26.15.1. They come from each kit’s main branch, as Laravel’s installer takes them.' });
   if (t === 'symfony') opts.push({ label: 'Kind', value: 'Web app', tip: 'The web app adds Twig, Doctrine, forms and Mailer (composer require webapp), without Docker files. The skeleton is the bare kernel, with no database layer.' });
   if (t === 'laravel' || t === 'symfony') opts.push({ label: 'Database', value: 'SQLite', tip: 'SQLite needs no server. For the others, Devid makes an account and a database named after the project, writes them to ' + (t === 'symfony' ? '.env.local' : '.env') + (t === 'laravel' ? ' and migrates' : '') + '. A database that is off starts first.' });
+  if (t === 'ghost') opts.push({ label: 'Database', value: 'SQLite', tip: 'SQLite needs no server. For MySQL, Devid makes an account and a database named after the project and writes them to config.development.json. Ghost supports MySQL 8.4 only.' });
+  else if (port) opts.push({ label: 'Package manager', value: 'npm', tip: 'Installs the packages and runs the dev server. One you do not have, Devid installs first.' });
   if (t === 'wordpress') opts.push({ label: 'Database', value: 'MySQL', tip: 'Devid makes an account and a database named after the project, writes them to wp-config.php. A database that is off starts first.' });
   if (t === 'wordpress') opts.push({ label: 'Sites', value: 'One site', tip: 'One site, or a network of sites with one install. In subfolders: name.test/shop. On subdomains: shop.name.test, which Devid serves with the site’s certificate.' });
   const facts: { t: string; mono?: string }[] = [];
-  if (port) facts.push({ t: 'Your Node.js 24.11.1 and npm' }, { t: 'Dev server on a free port from ' + port + ', started by the site’s first visit' });
+  if (t === 'ghost') facts.push({ t: 'Devid’s Node.js 26.15.1 and your pnpm 12.31.0' }, { t: 'Runs on a free port from ' + port + ', started by the site’s first visit' }, { t: 'You make your account at /ghost, once it runs' });
+  else if (port) facts.push({ t: 'Devid’s Node.js 26.15.1 and npm' }, { t: 'Dev server on a free port from ' + port + ', started by the site’s first visit' });
   else if (t === 'wordpress') facts.push({ t: s.dbOn.mysql ? 'MySQL 8.4 runs on port 3306' : 'MySQL is off: Devid starts it first' }, { t: 'A MySQL account and database ', mono: (name || 'name').replace(/-/g, '_') }, { t: 'Admin account admin, with a password shown once' });
   else if (t === 'laravel' || t === 'symfony') facts.push({ t: 'SQLite in the project, no server to run' });
-  if (t === 'laravel' || t === 'symfony') facts.push({ t: 'Mail goes to Devid’s inbox (127.0.0.1:2525)' });
+  if (t === 'laravel' || t === 'symfony' || t === 'ghost') facts.push({ t: 'Mail goes to Devid’s inbox (127.0.0.1:2525)' });
   if (t === 'php' || t === 'static' || t === 'codeigniter') facts.push({ t: 'Opens as soon as it is made' });
   const all = TEMPLATE_GROUPS.flatMap(([, keys]) => keys);
   const [color, path] = LOGOS[t];
@@ -1024,6 +1064,7 @@ export function AppWindowSection() {
                           <Ico name={icon} /><span className="aw-grow">{PAGE_TITLE[page]}</span>
                           {page === 'sites' && <span className="aw-chip">{SITE_ORDER.length}</span>}
                           {page === 'php' && <span className="aw-chip">{DEFAULT_PHP}</span>}
+                          {page === 'node' && <span className="aw-chip">{DEFAULT_NODE}</span>}
                           {page === 'mail' && unread > 0 && <span className="aw-chip" aria-label={unread + ' unread message' + (unread === 1 ? '' : 's')}>{unread}</span>}
                           {page === 'databases' && dbRunning > 0 && <span className="aw-chip" aria-label={dbRunning + ' database' + (dbRunning === 1 ? '' : 's') + ' running'}>{dbRunning}</span>}
                         </button>
@@ -1058,6 +1099,7 @@ export function AppWindowSection() {
                         {s.page === 'sites' && !detail && <SitesPage {...pageProps} />}
                         {detail && <SiteDetail {...pageProps} k={detail} />}
                         {s.page === 'php' && <PhpPage spot={spot} openExt={(v, from) => openDialog({ ext: v, extTab: 'catalog', extSel: {} }, from)} />}
+                        {s.page === 'node' && <NodePage spot={spot} />}
                         {s.page === 'server' && <ServerPage spot={spot} />}
                         {s.page === 'mail' && <MailPage s={s} set={set} />}
                         {s.page === 'databases' && <DatabasesPage {...pageProps} />}
@@ -1101,7 +1143,7 @@ export function AppWindowSection() {
 
           <div className="fx-note">
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="1.8" y="2.5" width="12.4" height="11" rx="1.6" /><path d="m4.6 6.2 2 1.8-2 1.8M8.4 10.2h3" /></svg>
-            <div className="fx-note-txt"><span className="fx-note-t">CLI and TUI</span><span className="fx-note-d">The TUI has the same seven pages, and every action is a CLI command too. Both run on macOS, Windows and Linux.</span></div>
+            <div className="fx-note-txt"><span className="fx-note-t">CLI and TUI</span><span className="fx-note-d">The TUI has the same eight pages, and every action is a CLI command too. Both run on macOS, Windows and Linux.</span></div>
             <code className="fx-cli"><span className="fx-p" aria-hidden="true">❯</span><span>devid tui</span></code>
           </div>
         </div>

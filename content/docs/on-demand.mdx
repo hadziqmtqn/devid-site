@@ -38,6 +38,7 @@ It works for proxy sites, such as Next.js, Nuxt, Vite and Node.js servers (see [
 
 ## Things to know
 
+- **Ghost:** Devid also waits until Ghost is past its own "We'll be right back" page, so the first visit gets the site. See [Ghost](/docs/new-project#ghost).
 - The command must listen on the site's port. A proxy site's commands get it as `PORT` ([Commands](/docs/commands)); for Vite, pass `--port <n> --strictPort`.
 - **Next.js 16 with fumadocs-mdx:** each stop of `next dev` can leave a `next/dist/telemetry/detached-flush.js` process running, because the telemetry flush loads `next.config` and `createMDX()` starts a file watcher there. On demand stops often, so skip `createMDX()` in that process:
 

@@ -16,5 +16,5 @@ Some tools use their own certificate store:
 | Tool | What to do |
 |---|---|
 | Firefox | On macOS and Windows it usually reads the system's store (`security.enterprise_roots.enabled`). On Linux, setup adds the CA to each profile; run `devid setup` again for a new profile. If it warns, import `~/.devid/ca/devid-ca.crt` under Settings → Privacy & Security → Certificates. |
-| Node.js | `export NODE_EXTRA_CA_CERTS="$HOME/.devid/ca/devid-ca.crt"`, in PowerShell `$env:NODE_EXTRA_CA_CERTS = "$HOME\.devid\ca\devid-ca.crt"` |
+| Your own Node.js, in a terminal. [Devid's](/docs/node) and a site's commands have it already | `export NODE_EXTRA_CA_CERTS="$HOME/.devid/ca/devid-ca.crt"`, in PowerShell `$env:NODE_EXTRA_CA_CERTS = "$HOME\.devid\ca\devid-ca.crt"` |
 | Python (requests) | `export REQUESTS_CA_BUNDLE="$HOME/.devid/ca/cacert.pem"`, in PowerShell `$env:REQUESTS_CA_BUNDLE = "$HOME\.devid\ca\cacert.pem"` |

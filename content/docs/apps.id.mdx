@@ -1,7 +1,7 @@
 ---
 title: Aplikasi dan dev server
-description: "Laravel, CodeIgniter, Node.js, Vite, Next.js dan situs statis: dideteksi per situs, dan bisa Anda ubah."
-translationOf: '11e5bfa8eea5'
+description: "Laravel, CodeIgniter, Ghost, Node.js, Vite, Next.js dan situs statis: dideteksi per situs, dan bisa Anda ubah."
+translationOf: '6fcb9909a033'
 ---
 
 Devid membaca beberapa file di folder setiap situs untuk mengenali jenisnya, lalu menyajikannya sesuai jenis itu. Situs yang tidak cocok dengan apa pun disajikan sebagai PHP, seperti sebelumnya.
@@ -13,6 +13,7 @@ Devid membaca beberapa file di folder setiap situs untuk mengenali jenisnya, lal
 | `system/CodeIgniter.php` atau `system/core/CodeIgniter.php` | CodeIgniter 3 | PHP |
 | `bin/console`, dan `symfony/framework-bundle` | Symfony | PHP |
 | `wp-config.php` atau `wp-load.php` | WordPress | PHP |
+| `.ghost-cli` dan `current/index.js`, dari `ghost install local` | [Ghost](/docs/new-project#ghost) (sejak 0.28) | proxy ke port di konfigurasinya, default-nya `localhost:2368` |
 | `composer.json`, `index.php` atau `public/index.php` | PHP | PHP |
 | `next` di `package.json` | Next.js | proxy ke `localhost:3000` |
 | `nuxt` | Nuxt | proxy ke `localhost:3000` |

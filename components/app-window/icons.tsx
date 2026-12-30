@@ -3,6 +3,7 @@
 const PATHS = {
   sites: (<><circle cx="8" cy="8" r="6.2" /><ellipse cx="8" cy="8" rx="2.7" ry="6.2" /><path d="M2 8h12" /></>),
   php: <path d="M5 4 1.5 8 5 12M11 4l3.5 4L11 12M9.3 2.8 6.7 13.2" />,
+  node: (<><path d="M8 1.7 13.4 4.8v6.4L8 14.3 2.6 11.2V4.8z" /><path d="M8 5.6v4.8" /></>),
   server: (<><rect x="2" y="2.5" width="12" height="4.5" rx="1.3" /><rect x="2" y="9" width="12" height="4.5" rx="1.3" /><circle className="f" cx="4.8" cy="4.75" r=".9" /><circle className="f" cx="4.8" cy="11.25" r=".9" /></>),
   mail: (<><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.6" /><path d="m2.4 4.3 5.6 4.5 5.6-4.5" /></>),
   database: (<><ellipse cx="8" cy="3.9" rx="5.2" ry="2" /><path d="M2.8 3.9v8.2c0 1.1 2.3 2 5.2 2s5.2-.9 5.2-2V3.9M2.8 8c0 1.1 2.3 2 5.2 2s5.2-.9 5.2-2" /></>),

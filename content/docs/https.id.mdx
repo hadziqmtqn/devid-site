@@ -1,7 +1,7 @@
 ---
 title: HTTPS
 description: "Certificate authority lokal, dan tool yang punya trust store sendiri."
-translationOf: 'c68f8ac5244e'
+translationOf: '3f4f9ca6a5b2'
 ---
 
 HTTPS tidak butuh langkah manual:
@@ -17,5 +17,5 @@ Beberapa tool memakai penyimpanan sertifikatnya sendiri:
 | Tool | Yang perlu dilakukan |
 |---|---|
 | Firefox | Di macOS dan Windows, Firefox biasanya membaca penyimpanan sistem (`security.enterprise_roots.enabled`). Di Linux, setup menambahkan CA ke setiap profil; jalankan `devid setup` lagi untuk profil baru. Jika muncul peringatan, impor `~/.devid/ca/devid-ca.crt` di Settings → Privacy & Security → Certificates. |
-| Node.js | `export NODE_EXTRA_CA_CERTS="$HOME/.devid/ca/devid-ca.crt"`, di PowerShell `$env:NODE_EXTRA_CA_CERTS = "$HOME\.devid\ca\devid-ca.crt"` |
+| Node.js Anda sendiri, di terminal. [Milik Devid](/docs/node) dan perintah situs sudah mendapatnya | `export NODE_EXTRA_CA_CERTS="$HOME/.devid/ca/devid-ca.crt"`, di PowerShell `$env:NODE_EXTRA_CA_CERTS = "$HOME\.devid\ca\devid-ca.crt"` |
 | Python (requests) | `export REQUESTS_CA_BUNDLE="$HOME/.devid/ca/cacert.pem"`, di PowerShell `$env:REQUESTS_CA_BUNDLE = "$HOME\.devid\ca\cacert.pem"` |

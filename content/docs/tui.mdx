@@ -3,19 +3,20 @@ title: The TUI
 description: "Devid's terminal UI and its keys."
 ---
 
-Run `devid` with no arguments, or run `devid tui`. The TUI has seven pages: Sites, PHP, Server, Mail, Databases, Logs and Settings. Every action in it is also a CLI command.
+Run `devid` with no arguments, or run `devid tui`. The TUI has eight pages: Sites, PHP, [Node.js](/docs/node), Server, Mail, Databases, Logs and Settings. Every action in it is also a CLI command.
 
 | Where | Keys |
 |---|---|
-| Everywhere | `↑ ↓` or `j k` move · `tab` switch sidebar/page · `1`–`7` jump to a page · `r` refresh · `?` help · `q` quit |
-| Sites | `enter` actions (open in browser, open in Terminal, copy URL, PHP version, app type, serve as, local port, commands (start or stop one or all, add, remove), `z` [on demand](/docs/on-demand), share, remove the site, unlink) · `n` [new project](/docs/new-project) · `a` link a folder · `p` park a folder · `U` unpark · `I` serve an ignored site again |
+| Everywhere | `↑ ↓` or `j k` move · `tab` switch sidebar/page · `1`–`8` jump to a page · `r` refresh · `?` help · `q` quit |
+| Sites | `enter` actions (open in browser, open in Terminal, copy URL, PHP version, app type, serve as, local port, commands (start or stop one or all, add, remove), its Node.js version, `z` [on demand](/docs/on-demand), share, remove the site, unlink) · `n` [new project](/docs/new-project) · `a` link a folder · `p` park a folder · `U` unpark · `I` serve an ignored site again |
 | PHP | `enter` actions (extensions, make default, Xdebug, pcov, edit php.ini, restart, install) · `u` check for updates · `U` update |
 | PHP → Extensions… | `space` tick catalog extensions · `tab` to the Install button · `enter` install the ticked ones (after a confirmation, with an `installing 2/3 imagick… 52%` line) · `r` remove one (after a confirmation) · `x` Xdebug · `c` pcov |
+| Node.js | `enter` actions (install, make default, use yours or Devid's, remove) · `u` check for updates · `U` update |
 | Server | `enter` actions (use, install, restart, stop/start, view config) · `S` stop all · `A` start all |
 | Mail | `m` on/off · `t` test email · `o` open the inbox in the browser · `c` copy the `.env` lines · `p` PHP's `mail()` on/off · `X` delete all mail |
 | Databases | `enter` actions (start or stop, Accounts…, copy the main account's `.env` lines, new database, port, restart). See [Databases](/docs/databases) |
 | Databases → Accounts… | `a` add · `p` new password · `c` copy the `.env` lines · `y` copy the password · `d` remove |
 | Logs | `f` follow · `c` clear |
-| Settings | `d` health check · `u` check for updates · `U` update PHP/nginx · `D` update devid · `s` setup · `X` uninstall · `a` serve sites at login · `p` Devid's commands on `PATH` on/off |
+| Settings | `d` health check · `u` check for updates · `U` update PHP/nginx/Node.js · `D` update devid · `s` setup · `X` uninstall · `a` serve sites at login · `p` Devid's commands on `PATH` on/off |
 
 Destructive actions ask for confirmation first. Colors come from your terminal theme, and every state also has a symbol and a word. Set `NO_COLOR=1` for a monochrome UI.

@@ -27,7 +27,7 @@ devid cmd stop dev
 ## How a command runs
 
 - In the site's folder, with your login shell's environment (`$SHELL -l`), so `~/.cargo/bin` and other paths from your profile are there. On Windows: in `cmd.exe`, with your account's environment variables.
-- Node comes from nvm: the version in the folder's `.nvmrc`, or else nvm's default. On Windows, it is the `node` on your `PATH`. Devid's `php` and `composer` come first, so `php artisan` uses the site's PHP version.
+- `node` is the site's own version if you set one or its files ask for one (`.nvmrc`, `.node-version`, `engines.node`), otherwise the default, yours or Devid's: see [Node.js](/docs/node#which-one-a-site-gets). Before 0.28, it came from nvm, or on Windows from your `PATH`. Devid's `php` and `composer` come first, so `php artisan` uses the site's PHP version.
 - From 0.12.4, a proxy site's commands get `PORT` set to its dev server port ("Forward to"). Next.js, Express and other servers that read `PORT` then listen where Devid forwards. A `PORT=` in the command itself still wins (`PORT=4000 npm run api`), so a second server in the same project can use another port. Vite ignores `PORT`: pass `--port <n> --strictPort`. A running command keeps the port it started with, so restart it after changing "Forward to".
 - From 0.18.0, a Laravel site's commands get `VITE_DEV_SERVER_KEY` and `VITE_DEV_SERVER_CERT` when the project's `APP_URL` names the site, so Vite serves HTTPS with the site's certificate. See [Laravel and Vite](/docs/laravel-vite).
 - Input is closed, so a command that asks a question stops with an error, and its log says why.
