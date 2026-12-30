@@ -88,7 +88,7 @@ From Devid 0.28. Open `https://journal.test/ghost` first: there you make the sit
 - **Themes** are in `content/themes`. An edit shows when you reload the page; after adding a file, run `devid cmd stop journal dev`, and the next visit starts Ghost again.
 - **Do not move or rename the folder:** Ghost keeps its full path in its own files. For another address, run `devid link <name>` in the folder.
 - **Disk:** a Ghost takes about 600 to 800 MB.
-- **On Windows, Ghost is slow.** On GitHub's Windows servers, making a site took 2 to 4 minutes and the first page 35 to 65 seconds. The browser shows Devid's Starting page meanwhile. Later starts took about 15 seconds.
+- **On Windows, Ghost is slow.** On GitHub's Windows servers, making a site took 2 to 4 minutes and the first page 35 to 65 seconds; later starts took about 15 seconds. On a small server with 2 processors and 2 GB of memory, making it took 20 to 25 minutes and the first page 3 to 4 minutes, most of it Microsoft Defender reading Ghost's files. The browser shows Devid's Starting page for up to 5 minutes meanwhile.
 
 A Ghost you installed yourself with `ghost install local` is recognized when you link or park its folder (see [Apps](/docs/apps)).
 

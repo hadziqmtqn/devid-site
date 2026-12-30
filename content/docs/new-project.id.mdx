@@ -1,7 +1,7 @@
 ---
 title: Proyek baru
 description: "Buat proyek Laravel, WordPress, Symfony, CodeIgniter, Ghost atau Node.js dengan alat resmi framework-nya, langsung disajikan di https://<name>.test."
-translationOf: 'e0525407d6eb'
+translationOf: 'dfe40e73e634'
 ---
 
 `devid new` membuat proyek dengan alat pembuat resmi framework-nya, misalnya Composer untuk Laravel atau `create-next-app` untuk Next.js, dengan opsi tetap sehingga tidak ada pertanyaan untuk Anda. Devid menaruh proyek itu di folder yang Anda park dan menyajikannya di `https://<name>.test` begitu siap, lengkap dengan database, `.env` dan dev server-nya.
@@ -89,7 +89,7 @@ Sejak Devid 0.28. Buka `https://journal.test/ghost` lebih dulu: di sana Anda mem
 - **Tema** ada di `content/themes`. Perubahannya terlihat saat halaman dimuat ulang; setelah menambahkan file, jalankan `devid cmd stop journal dev`, dan kunjungan berikutnya menjalankan Ghost lagi.
 - **Jangan memindahkan atau mengganti nama foldernya:** Ghost menyimpan path lengkapnya di file-nya sendiri. Untuk alamat lain, jalankan `devid link <name>` di folder itu.
 - **Disk:** satu Ghost memakai sekitar 600 sampai 800 MB.
-- **Di Windows, Ghost lambat.** Di server Windows milik GitHub, membuat situsnya butuh 2 sampai 4 menit dan halaman pertamanya 35 sampai 65 detik. Sementara itu, browser menampilkan halaman Starting dari Devid. Start berikutnya butuh sekitar 15 detik.
+- **Di Windows, Ghost lambat.** Di server Windows milik GitHub, membuat situsnya butuh 2 sampai 4 menit dan halaman pertamanya 35 sampai 65 detik; start berikutnya butuh sekitar 15 detik. Di server kecil dengan 2 prosesor dan memori 2 GB, membuatnya butuh 20 sampai 25 menit dan halaman pertamanya 3 sampai 4 menit, sebagian besar karena Microsoft Defender memeriksa berkas-berkas Ghost. Sementara itu, browser menampilkan halaman Starting dari Devid, paling lama 5 menit.
 
 Ghost yang Anda instal sendiri dengan `ghost install local` dikenali saat foldernya Anda link atau park (lihat [Aplikasi](/docs/apps)).
 
