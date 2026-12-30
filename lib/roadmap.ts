@@ -26,7 +26,7 @@ export const latest: Plan & { version: string } = {
 export const releases: Release[] = [
   {
     version: '0.28',
-    date: 'Date set at the release',
+    date: '30 December 2026',
     items: [
       'Node.js 22, 24 and 26, Bun, pnpm and Yarn from Devid, on macOS, Linux and Windows. Your own, from nvm, fnm, Volta or Homebrew, is found and stays the default until you change it',
       'A Node.js version per site, from the site’s setting or its `.nvmrc`, `.node-version` or `package.json`, and a Node.js page in the desktop app and the TUI',
