@@ -5,6 +5,8 @@ description: "MySQL, MariaDB, PostgreSQL and MongoDB on your computer, with an a
 
 Devid runs MySQL, MariaDB, PostgreSQL and MongoDB for your apps, from builds in Devid's releases (sha256-checked), on macOS, Windows and Linux. Each one is off until you start it. Creating an account for an app, or giving one a new password, is one step.
 
+From Devid 0.29, it runs [Valkey](/docs/valkey) too, which works like Redis, for a cache, a queue and sessions. It has no accounts and a page of its own in this guide.
+
 ## Start a database
 
 ```sh
@@ -12,6 +14,7 @@ devid db start mysql        # the first time: downloads MySQL 8.4, sets it up, p
 devid db start mariadb      # MariaDB 11.8
 devid db start postgresql   # PostgreSQL 18
 devid db start mongodb      # MongoDB 8.0, with mongosh
+devid db start valkey       # Valkey 9.1, instead of Redis
 devid db                    # each one's state, version and address
 devid db stop mysql         # stops it and keeps it off; the data stays
 ```
@@ -57,7 +60,7 @@ Put these lines in the app's `.env` in place of its `DB_` lines. For MariaDB, `D
 
 ## In the desktop app
 
-The Databases page has a tab for each engine, with the port of each one that runs. A narrow window leaves the ports out of the tabs.
+The Databases page has a tab for each engine, [Valkey](/docs/valkey#see-what-is-in-it) included, with the port of each one that runs. A narrow window leaves the ports out of the tabs.
 
 - **The server's card:** its version and address, a switch to start or stop it, **Open in Terminal**, and **⋯** with Restart, Copy `.env` for the main account and Show log.
 - **Accounts:** **Copy .env** on each one, and **⋯** with Copy password, New password…, Let it make databases… and Remove…. **Add account** asks for a name, its database and its password (generated, or your own), then shows the password and the `.env` lines to copy.
@@ -68,7 +71,7 @@ The Databases page has a tab for each engine, with the port of each one that run
 
 ## In the TUI
 
-Page `5` lists the databases. `enter` on one shows its actions: start or stop, Accounts…, copy the main account's `.env` lines, new database…, port… and restart. In Accounts…: `a` add · `p` new password · `c` copy the `.env` lines · `y` copy the password · `d` remove.
+Page `6` lists the databases. `enter` on one shows its actions: start or stop, Accounts…, copy the main account's `.env` lines, new database…, port… and restart. In Accounts…: `a` add · `p` new password · `c` copy the `.env` lines · `y` copy the password · `d` remove.
 
 ## From a terminal
 

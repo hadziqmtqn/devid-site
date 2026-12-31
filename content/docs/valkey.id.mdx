@@ -1,0 +1,124 @@
+---
+title: Valkey
+description: "Server yang bekerja seperti Redis, untuk cache, antrean dan sesi Laravel, dan halaman di aplikasi desktop yang menampilkan isinya."
+translationOf: 'f3ee17790f1e'
+---
+
+Valkey menyimpan cache, job yang menunggu dan sesi sebuah aplikasi di memori. Valkey adalah kelanjutan open source dari Redis 7.2, jadi semua yang bisa berbicara dengan Redis bisa memakainya, dan PHP Devid sudah menyertakan ekstensi `redis`. Sejak Devid 0.29, Devid menjalankan Valkey 9.1 di macOS, Windows dan Linux. Valkey mati sampai Anda menjalankannya.
+
+## Menjalankannya [#start-it]
+
+```sh
+devid db start valkey       # pertama kali: mengunduhnya (1–3 MB)
+devid db                    # alamatnya, dan seberapa penuh isinya
+devid db stop valkey        # menyimpan isinya, lalu mematikannya
+```
+
+Di aplikasi desktop: **Databases**, tab **Valkey**, lalu **Start**. Di TUI: halaman `6`, `enter` pada Valkey. Perintah-perintah ini juga menerima `redis` sebagai ganti `valkey`.
+
+- **Alamat:** hanya `127.0.0.1`, di port 6379 jika kosong, atau port kosong berikutnya. Port itu disimpan. `devid db port valkey 6390` memindahkannya.
+- **Tanpa akun dan tanpa password:** Valkey hanya menjawab komputer Anda. Semua situs Anda memakai satu server yang sama, dan nama-nama milik setiap situs diawali nama situs itu.
+- **Memori:** sekitar 3 MB selagi kosong (8 MB di Windows), dan bertambah seiring situs Anda mengisinya, sampai [batasnya](#the-memory-limit).
+- **Kapan berjalan:** sejak pertama kali dijalankan, Valkey ikut berjalan bersama Devid, seperti [database](/docs/databases) lainnya.
+
+## Memakainya di sebuah situs [#use-it-in-a-site]
+
+Di folder situsnya:
+
+```sh
+devid db env valkey         # atau, dari mana saja: devid db env valkey blog
+```
+
+```ini
+REDIS_CLIENT=phpredis
+REDIS_HOST=127.0.0.1
+REDIS_PORT=6379
+REDIS_PASSWORD=null
+REDIS_PREFIX=blog:
+HORIZON_PREFIX=blog:horizon:
+# Remove the # to use Valkey for the cache, the queue or the sessions:
+# CACHE_STORE=redis
+# QUEUE_CONNECTION=redis
+# SESSION_DRIVER=redis
+```
+
+Taruh baris-baris ini di `.env` situs, menggantikan baris `REDIS_`-nya. Lalu hapus `#` dari bagian yang ingin Anda serahkan ke Valkey (cache, antrean atau sesi), dan hapus baris lama dengan nama yang sama. Di aplikasi, **Copy .env** di tab Valkey menyalinnya untuk situs yang Anda pilih.
+
+- **Jangan hapus prefix-nya.** Setiap proyek Laravel baru punya `APP_NAME` yang sama, jadi tanpa prefix sendiri, worker satu proyek akan menjalankan job proyek lain.
+- **Antrean** butuh worker. Simpan sebagai [perintah](/docs/commands) dan Devid menjalankannya untuk Anda: `devid cmd add queue -- php artisan queue:work`.
+- **Sesi:** semua orang ter-logout sekali saat Anda beralih.
+- **`php artisan cache:clear`** mengosongkan cache semua situs di Valkey, karena Laravel menghapus seluruh cache sekaligus. Job dan sesi tetap ada.
+- **Horizon** berfungsi di macOS dan Linux. Horizon tidak berjalan di Windows, jadi pakai `queue:work` di sana.
+- **Framework lain dan Node.js:** klien Redis apa pun tersambung ke `127.0.0.1` dan port Valkey, tanpa password.
+
+## Proyek Laravel baru [#a-new-laravel-project]
+
+```sh
+devid new laravel shop --valkey
+```
+
+Devid menjalankan Valkey jika sedang mati, dan menulis baris-baris di atas ke `.env` dengan ketiganya aktif. Di formulir New project di aplikasi, centang **Use Valkey for the cache, the queue and sessions**. Tanpa itu, Laravel menyimpan ketiganya di database proyek. Lihat [Proyek baru](/docs/new-project).
+
+## Melihat isinya [#see-what-is-in-it]
+
+Di aplikasi desktop, di tab **Valkey**: **Browse**.
+
+- **Daftarnya** berisi Queues, Cache, Sessions dan Other, setiap nama dengan situsnya dan sisa waktunya. **stays** berarti tidak ada batas waktunya.
+- **Mencari sesuatu:** cari dengan sebagian namanya, atau pilih jenis atau situsnya. Aplikasi menampilkan sekitar 200 nama setiap kali, dan **Show 200 more** atau **Look further** melanjutkannya.
+- **Sebuah nilai** ditampilkan agar bisa dibaca: teks sebagai teks, sedangkan JSON, format PHP dan daftar Valkey sebagai tabel. Dari nilai yang besar, Anda melihat 100 baris pertama atau 64 KB. **Details** berisi nama lengkap dan tipenya.
+- **Sebuah antrean** menampilkan job-nya: yang berjalan, menunggu dan dijadwalkan nanti, masing-masing dengan data yang dibawanya.
+- **Nama berupa kode:** Laravel memberi rate limit, tag dan lock-nya nama seperti `5c785c03…`. Nama-nama itu dilipat di bawah Cache, dan data milik Horizon di bawah Other. Pencarian juga menemukannya.
+
+**Delete…** menghapus satu nama, dan ikon tempat sampah menghapus satu job. Keduanya bertanya dulu dan menjelaskan akibatnya:
+
+| Yang Anda hapus | Akibatnya |
+|---|---|
+| Nilai cache | Situs membuatnya lagi saat membutuhkannya |
+| Sesi | Orang yang memakai sesi itu ter-logout |
+| Job yang menunggu atau dijadwalkan nanti | Job itu tidak dijalankan |
+| Sesuatu di bawah Other | Hilang, dan Devid tidak tahu untuk apa situs memakainya |
+
+Job yang sedang berjalan tidak bisa dihapus, karena sudah dipegang worker. Halaman ini tidak mengubah nilai apa pun, dan hanya menampilkan Valkey milik Devid, bukan Redis lain di komputer Anda. Yang dibacanya hanya masuk ke jendelanya dan tidak pernah ke log. [Agen AI](/docs/mcp) bisa menjalankan Valkey dan mendapat baris `.env` sebuah situs, tetapi Devid tidak memberi mereka alat untuk membaca isinya.
+
+## Batas memori [#the-memory-limit]
+
+Valkey menyimpan paling banyak 128 MB data, lebih dari cukup untuk proyek lokal.
+
+```sh
+devid db memory valkey        # batasnya, dan berapa isinya
+devid db memory valkey 256    # batas lain, dari 32 sampai 8192 MB, tanpa restart
+```
+
+- **Saat penuh,** Valkey membuang yang punya batas waktu dan lama tidak dipakai, misalnya nilai cache lama. Job yang menunggu, atau nilai tanpa batas waktu, tidak pernah dibuang.
+- **Jika yang tidak bisa dibuang itu saja sudah memenuhinya,** situs mendapat error saat menulis. Devid memperingatkan Anda sebelum itu terjadi, di aplikasi, `devid db` dan `devid doctor`. Jalankan worker antreannya, atau naikkan batasnya.
+- **Di Windows,** menyimpan ke disk butuh memori sebanyak itu lagi selama satu atau dua detik.
+
+## Yang disimpan [#what-is-saved]
+
+Valkey bekerja di memori dan menyimpan ke disk paling lambat lima menit setelah ada perubahan, dan setiap kali berhenti. Jadi restart Devid atau komputer Anda tidak menghilangkan apa pun. Crash atau mati listrik bisa menghilangkan paling banyak lima menit terakhir.
+
+Datanya ada di `~/.devid/data/valkey-9.1`. Menghentikan Valkey, memperbarui Devid atau menguninstalnya tidak menghapus data itu, seperti [database](/docs/databases#where-the-data-is) lainnya.
+
+## Dari terminal [#from-a-terminal]
+
+`valkey-cli` menjadi [perintah terminal](/docs/terminal) setelah Valkey terinstal. Perintah itu menuju Valkey Devid, kecuali Anda menyebutkan host atau port:
+
+```sh
+valkey-cli ping
+valkey-cli --scan --pattern 'blog:*'
+valkey-cli -p 6379 ping       # server lain, misalnya Redis milik DBngin
+```
+
+**Open in Terminal** di tab Valkey membukanya langsung di prompt-nya. `redis-cli` tetap milik Anda: Devid tidak menambahkan atau mengubahnya.
+
+## Berdampingan dengan DBngin atau Homebrew [#next-to-dbngin-or-homebrew]
+
+Devid tidak pernah menjalankan, menghentikan atau membaca Redis milik mereka. Jika port 6379 sudah dipakai salah satunya, Valkey Devid memakai port kosong berikutnya, dan `devid db env valkey` menampilkan port yang benar.
+
+Untuk memindahkan sebuah situs, taruh baris dari Devid di `.env`-nya. Cache-nya terisi lagi dengan sendirinya, dan semua orang login sekali lagi. Biarkan worker-nya menyelesaikan job yang menunggu lebih dulu, karena job itu tetap berada di server lama.
+
+## Jika ada yang salah [#when-something-is-wrong]
+
+- **"Connection refused" di Laravel:** Valkey mati. Jalankan `devid db start valkey`, lalu jalankan lagi worker situsnya, karena worker berhenti saat kehilangan server-nya.
+- **"OOM command not allowed":** Valkey penuh dengan isi yang tidak pernah dibuangnya. Lihat [Batas memori](#the-memory-limit).
+- **Tidak mau berjalan:** `devid doctor` menyebutkan alasannya, begitu juga log-nya: `devid logs valkey.log`. Jika file simpanannya rusak, Devid menyebutkan file itu dan cara melanjutkan tanpanya.

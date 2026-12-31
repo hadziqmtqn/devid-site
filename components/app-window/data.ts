@@ -57,7 +57,7 @@ export const FEATURES: Feature[] = [
   { key: 'node', name: 'Node.js', line: 'Your own, or 22, 24 and 26 from Devid', cli: 'devid node install' },
   { key: 'server', name: 'Web server', line: 'nginx, Caddy or Apache', cli: 'devid server use caddy' },
   { key: 'mail', name: 'Mail', line: 'An inbox for the mail your apps send', cli: 'devid mail on' },
-  { key: 'db', name: 'Databases', line: 'MySQL, MariaDB, PostgreSQL and MongoDB', cli: 'devid db user add mysql shop' },
+  { key: 'db', name: 'Databases', line: 'MySQL, MariaDB, PostgreSQL, MongoDB and Valkey', cli: 'devid db user add mysql shop' },
   { key: 'share', name: 'Share', line: 'A public link, or a local port', cli: 'devid share' },
   { key: 'logs', name: 'Logs', line: 'Every log, with search and Follow', cli: 'devid logs' },
   { key: 'updates', name: 'Updates', line: 'Newer builds of Devid, PHP and the servers', cli: 'devid update' },
@@ -178,7 +178,7 @@ export const NODE_TOOLS: { badge: string; name: string; mine?: string; own?: str
   { badge: 'Y', name: 'Yarn', mine: '· the version each project names' },
 ];
 
-export type DbKey = 'mysql' | 'mariadb' | 'postgresql' | 'mongodb';
+export type DbKey = 'mysql' | 'mariadb' | 'postgresql' | 'mongodb' | 'valkey';
 
 export interface Database {
   label: string;
@@ -208,8 +208,9 @@ export const DATABASES: Record<DbKey, Database> = {
     users: [['postgres', 'Main account · no password from this Mac']],
   },
   mongodb: { label: 'MongoDB', port: 27017, tile: '#2F9E5B' },
+  valkey: { label: 'Valkey', series: '9.1', port: 6379, tile: '#7A4FB0', client: 'valkey-cli', clients: 'valkey-cli', data: '~/.devid/data/valkey-9.1' },
 };
-export const DB_ORDER: DbKey[] = ['mysql', 'mariadb', 'postgresql', 'mongodb'];
+export const DB_ORDER: DbKey[] = ['mysql', 'mariadb', 'postgresql', 'mongodb', 'valkey'];
 
 // New project: the templates in the app's order, the tool each one runs, and the dev server port of the Node.js ones.
 export type Template = 'laravel' | 'wordpress' | 'symfony' | 'codeigniter' | 'php' | 'static' | 'react' | 'vue' | 'svelte' | 'vite' | 'next' | 'nuxt' | 'sveltekit' | 'astro' | 'express' | 'ghost';
@@ -254,7 +255,7 @@ export const PAGE_SUBTITLE: Record<Page, string> = {
   node: 'Node.js, Bun, pnpm and Yarn for your sites and your terminal.',
   server: 'Status, engine choice and configuration.',
   mail: 'SMTP 127.0.0.1:2525 · 3 messages',
-  databases: 'MySQL, MariaDB, PostgreSQL and MongoDB, run by Devid on this Mac.',
+  databases: 'MySQL, MariaDB, PostgreSQL, MongoDB and Valkey, run by Devid on this Mac.',
   logs: 'Log files in ~/.devid/log.',
   settings: 'Preferences for Devid on this Mac.',
 };

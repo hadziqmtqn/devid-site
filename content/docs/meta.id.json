@@ -18,6 +18,7 @@
     "tunnels",
     "mail",
     "databases",
+    "valkey",
     "mcp",
     "php",
     "node",

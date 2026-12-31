@@ -15,7 +15,7 @@ Everything lives in `~/.devid`, on Windows `%USERPROFILE%\.devid`:
 | `node/`, `bun/`, `pnpm/`, `corepack/` | Devid's [Node.js](/docs/node), one folder per line (`node/26/`), and its package managers. `node/global/` has the packages of `npm install -g` |
 | `nginx/`, `caddy/`, `apache/` | Web server binaries and generated configs (rewritten by Devid) |
 | `ca/`, `certs/` | The local CA, the CA bundle and per-site certificates |
-| `db/` | Database programs, one folder per series (`mysql-8.4/`), and `mongosh/` (see [Databases](/docs/databases)) |
+| `db/` | Database programs, one folder per series (`mysql-8.4/`), and `mongosh/` (see [Databases](/docs/databases) and [Valkey](/docs/valkey)) |
 | `data/` | Each database series' data, and the passwords Devid keeps for its accounts. `devid uninstall --purge` keeps it |
 | `app/` | On Linux, the [desktop app](/docs/desktop-app) |
 | `log/` | Daemon, PHP, web server and database logs, each command's (`app-<site>-<name>.log`), each share's (`share-<site>.log`) and each [new project's](/docs/new-project) (`new-<name>.log`) |

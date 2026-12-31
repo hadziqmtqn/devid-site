@@ -284,6 +284,9 @@ position:relative;container-type:inline-size;container-name:aw;height:700px;over
 .db-h2row .aw-btn{margin-bottom:4px}
 .db-name{font-weight:600}
 .db-off{margin-top:12px;padding:18px 16px;border:.5px dashed var(--border-strong);border-radius:10px;text-align:center}
+.vk-mem{display:flex;align-items:center;gap:10px;margin-top:5px}
+.vk-meter{width:150px;height:5px;flex:0 1 auto;border-radius:3px;overflow:hidden;background:var(--surface-2)}
+.vk-meter span{display:block;height:100%;background:var(--switch-on)}
 .ml-title{display:flex;align-items:center;gap:8px}
 .ml-hero{max-width:470px;margin:64px auto 0;text-align:center}
 .ml-hero-t{margin:16px 0 0;font-size:17px;font-weight:700}
@@ -333,15 +336,17 @@ button.np-field .aw-ico{width:11px;height:11px;flex:none;color:var(--text-2);str
 .np-facts{display:grid;gap:6px;margin-top:16px;padding:10px 12px;border:.5px solid var(--border);border-radius:8px;background:var(--surface);font-size:12px}
 .np-fact{display:flex;align-items:center;gap:8px}
 .np-fact .aw-ico{width:14px;height:14px;color:var(--ok);stroke-width:2}
+.np-check{display:flex;align-items:center;margin-top:12px;font-size:12px}
+.np-check label{display:flex;align-items:center;gap:8px}
 .np-foot{flex:none;display:flex;align-items:center;gap:8px;padding:12px 20px;border-top:.5px solid var(--border)}
 .np-foot .aw-btn{height:28px;min-width:96px}
 /* The app's own narrow window (its @media max-width 900px), then a phone: no sidebar, one pane. */
 /* At 900 and narrower, Mail's view tabs and "Open in Mailpit" no longer fit on one row: the button goes. */
 @container aw (max-width:900px){.st-grid{grid-template-columns:28px minmax(0,1fr) 100px 92px 58px;column-gap:8px}.lg-src{width:196px}.mx-list{width:248px}.mx-open{display:none}}
-/* Four tabs with their ports do not fit a narrow window; the server's card shows the port too. */
+/* Five tabs with their ports do not fit a narrow window; the server's card shows the port too. */
 @container aw (max-width:900px){.db-tabs .aw-mono{display:none}}
-/* On a phone, each tab is as wide as its name needs. */
-@container aw (max-width:440px){.db-tabs button{flex:1 1 auto;gap:5px;padding:0 4px;font-size:11.5px}}
+/* On a phone, the tabs take two rows. */
+@container aw (max-width:440px){.db-tabs{flex-wrap:wrap}.db-tabs button{flex:1 1 30%;gap:5px;padding:0 4px;font-size:11.5px}.vk-meter{width:90px}}
 /* At 820 and narrower, a long subject beside "Mark as unread" takes three lines, and the log tools two rows: the
    button goes, and the log search gets a row of its own with Follow on the right. */
 @container aw (max-width:820px){.mx-acts .aw-wide{display:none}.lg-tools .aw-search{order:3;flex:1 1 100%;min-width:0}.lg-tools .aw-label{margin-left:auto}}

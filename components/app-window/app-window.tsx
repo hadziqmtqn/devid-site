@@ -60,6 +60,7 @@ interface State {
   sheet: boolean;
   tpl: Template;
   npName: string;
+  npValkey: boolean;
   addMenu: boolean;
   ext: string | null;
   extTab: 'catalog' | 'installed';
@@ -95,10 +96,10 @@ type Update = Partial<State> | ((s: State) => Partial<State>);
 type SetState = (u: Update) => void;
 
 const INITIAL: State = {
-  page: 'sites', site: null, sheet: false, tpl: 'laravel', npName: 'crm', addMenu: false,
+  page: 'sites', site: null, sheet: false, tpl: 'laravel', npName: 'crm', npValkey: false, addMenu: false,
   ext: null, extTab: 'catalog', extSel: {},
   mail: 1, read: { 1: true }, mailTab: 'preview', mailFilter: 'all', mailQ: '',
-  db: 'mysql', dbOn: { mysql: true, mariadb: false, postgresql: false, mongodb: false }, dbPort: {},
+  db: 'mysql', dbOn: { mysql: true, mariadb: false, postgresql: false, mongodb: false, valkey: true }, dbPort: {},
   log: 'app-shop-queue.log', level: 'all', logQ: '', srcQ: '', open: {}, follow: true,
   sw: { autostart: true, login: true, xdebug: false, pcov: false },
   stopped: {}, odOff: {}, shares: { client: SHARE_URL }, ports: { client: '8080' }, roots: {}, ups: {},
@@ -610,6 +611,7 @@ function MailPage({ s, set }: Omit<PageProps, 'spot'>) {
 function DatabasesPage({ s, set, spot }: PageProps) {
   const X = DATABASES[s.db], on = !!s.dbOn[s.db];
   const pickDb = (e: DbKey) => set({ db: e, tip: null });
+  const icon = s.db === 'valkey' ? 'valkey' : 'database';
   return (
     <>
       <div className="db-tabs" role="tablist" aria-label="Database" onKeyDown={(e) => rove(e, '[role="tab"]', (i) => pickDb(DB_ORDER[i]))}>
@@ -638,17 +640,36 @@ function DatabasesPage({ s, set, spot }: PageProps) {
           <>
             <div className="aw-card db-status">
               <div className="aw-row">
-                <span className="db-tile" style={{ background: X.tile }} aria-hidden="true"><Ico name="database" /></span>
+                <span className="db-tile" style={{ background: X.tile }} aria-hidden="true"><Ico name={icon} /></span>
                 <label className="aw-grow" htmlFor="aw-sw-db">
                   <div className="ml-title"><span className="aw-strong">{X.label} {X.series}</span><span className={cls('aw-chip', on ? 'ok' : 'muted')}>{on ? 'Running' : 'Off'}</span></div>
                   <div className="aw-sub aw-mono">{on ? '127.0.0.1:' + X.port : 'port ' + X.port}</div>
                 </label>
-                {on && <Shown className="aw-btn db-term" title={'Opens ' + X.client + ' as ' + X.main + ' in Terminal'}><Ico name="terminal" />Open in Terminal</Shown>}
+                {on && <Shown className="aw-btn db-term" title={'Opens ' + X.client + (X.main ? ' as ' + X.main : '') + ' in Terminal'}><Ico name="terminal" />Open in Terminal</Shown>}
                 <input className="aw-switch" type="checkbox" role="switch" id="aw-sw-db" checked={on} onChange={() => set((st) => ({ dbOn: { ...st.dbOn, [st.db]: !st.dbOn[st.db] } }))} aria-label={X.label + ' on'} />
                 <Shown className="aw-btn ghost icon" aria-label={X.label + ' actions'}><Ico name="more" /></Shown>
               </div>
             </div>
-            {on && (
+            {on && s.db === 'valkey' && (
+              <>
+                <h4 className="aw-h2">What is in it<Tip label="The cache, waiting jobs and sessions of your sites. Devid looks only while you have the list open, so it costs nothing otherwise." /></h4>
+                <div className={cls('aw-card', spot('db'))}>
+                  <div className="aw-row">
+                    <div className="aw-grow">
+                      <div className="aw-strong">214 items</div>
+                      <div className="vk-mem"><span className="vk-meter" aria-hidden="true"><span style={{ width: '4%' }}></span></span><span className="aw-sub">5 MB of 128 MB</span></div>
+                    </div>
+                    <Shown className="aw-btn primary">Browse</Shown>
+                  </div>
+                  <div className="aw-row">
+                    <div className="aw-grow"><span>Use it in a site</span><Tip label="Each site gets names that start with its own, so one site’s worker never runs another’s jobs. Paste the lines in its .env, then remove the # where Valkey should take over: cache, queue or sessions." /></div>
+                    <Shown className="aw-select" aria-label="Site for the .env lines"><span>shop</span><Ico name="down" /></Shown>
+                    <Shown className="aw-btn">Copy .env</Shown>
+                  </div>
+                </div>
+              </>
+            )}
+            {on && s.db !== 'valkey' && (
               <>
                 <div className="db-h2row">
                   <h4 className="aw-h2">Accounts<Tip label="Each account gets a database named after it, with every right on it, and a password Devid makes. Devid keeps the passwords, so Copy .env works any time." /></h4>
@@ -665,17 +686,24 @@ function DatabasesPage({ s, set, spot }: PageProps) {
                 </div>
               </>
             )}
-            {!on && <div className="db-off aw-sub">{X.label} is off. Its data and accounts stay in <span className="aw-mono">{X.data}</span>.</div>}
+            {!on && <div className="db-off aw-sub">{X.label} is off. {s.db === 'valkey' ? 'What was in it stays in ' : 'Its data and accounts stay in '}<span className="aw-mono">{X.data}</span>.</div>}
             <h4 className="aw-h2">Settings</h4>
             <div className="aw-card">
               <div className="aw-row">
                 <div className="aw-grow"><label htmlFor="aw-db-port">Port</label><Tip label={(X.usual ? 'The usual port ' + X.usual + ' was taken, so Devid took the next free one.' : 'The usual port for ' + X.label + '.') + ' It stays the same, so .env files keep working.'} /></div>
                 <input className="aw-input port aw-mono" id="aw-db-port" type="text" value={s.dbPort[s.db] ?? String(X.port)} onChange={(e) => { const v = e.target.value; set((st) => ({ dbPort: { ...st.dbPort, [st.db]: v } })); }} spellCheck={false} autoComplete="off" />
               </div>
-              <div className="aw-row">
-                <div className="aw-grow"><span>Series</span><Tip label="Each series keeps its own data and accounts. Moving data to another series is a dump and restore." /></div>
-                <div className="aw-seg" role="group" aria-label={X.label + ' series'}><Shown aria-pressed="true">{X.series}</Shown></div>
-              </div>
+              {s.db === 'valkey' ? (
+                <div className="aw-row">
+                  <div className="aw-grow"><span>Memory limit</span><Tip label="When it is reached, Valkey removes what has an end date and was not used lately. Waiting jobs, and values that stay, are never removed by itself." /></div>
+                  <span className="aw-mono">128</span><span className="aw-sub">MB</span>
+                </div>
+              ) : (
+                <div className="aw-row">
+                  <div className="aw-grow"><span>Series</span><Tip label="Each series keeps its own data and accounts. Moving data to another series is a dump and restore." /></div>
+                  <div className="aw-seg" role="group" aria-label={X.label + ' series'}><Shown aria-pressed="true">{X.series}</Shown></div>
+                </div>
+              )}
             </div>
             <h4 className="aw-h2">Storage</h4>
             <div className="aw-card">
@@ -684,7 +712,7 @@ function DatabasesPage({ s, set, spot }: PageProps) {
                 <Shown className="aw-btn">Show in Finder</Shown>
               </div>
               <div className="aw-row">
-                <div className="aw-grow"><div>Terminal<Tip label={'These commands come first on PATH and reach this server as ' + X.main + ', unless you name another host or port.'} /></div><div className="aw-sub aw-mono">{X.clients}</div></div>
+                <div className="aw-grow"><div>Terminal<Tip label={'These commands come first on PATH and reach this server' + (X.main ? ' as ' + X.main : '') + ', unless you name another host or port.'} /></div><div className="aw-sub aw-mono">{X.clients}</div></div>
               </div>
             </div>
           </>
@@ -770,7 +798,7 @@ function SettingsPage({ s, set, spot }: PageProps) {
       <h4 className="aw-h2">Terminal</h4>
       <div className="aw-card">
         <div className="aw-row"><div className="aw-grow"><div>Devid&apos;s commands in Terminal</div><div className="aw-sub">On PATH in ~/.zshrc. A terminal window opened before this needs reopening.</div></div><Shown className="aw-btn">Remove from PATH</Shown></div>
-        <div className="aw-row"><span className="aw-sub aw-mono">php  php8.3  php8.4  php8.5  composer  nginx  caddy  mailpit  mysql  mysqldump  mariadb  mariadb-dump  psql  pg_dump</span></div>
+        <div className="aw-row"><span className="aw-sub aw-mono">php  php8.3  php8.4  php8.5  composer  nginx  caddy  mailpit  mysql  mysqldump  mariadb  mariadb-dump  psql  pg_dump  valkey-cli</span></div>
       </div>
       <h4 className="aw-h2">Domains</h4>
       <div className="aw-card">
@@ -828,6 +856,7 @@ function NewProjectSheet({ s, set, onClose, dialogRef }: Omit<PageProps, 'spot'>
   else if (port) facts.push({ t: 'Devid’s Node.js 26.15.1 and npm' }, { t: 'Dev server on a free port from ' + port + ', started by the site’s first visit' });
   else if (t === 'wordpress') facts.push({ t: s.dbOn.mysql ? 'MySQL 8.4 runs on port 3306' : 'MySQL is off: Devid starts it first' }, { t: 'A MySQL account and database ', mono: (name || 'name').replace(/-/g, '_') }, { t: 'Admin account admin, with a password shown once' });
   else if (t === 'laravel' || t === 'symfony') facts.push({ t: 'SQLite in the project, no server to run' });
+  if (t === 'laravel' && s.npValkey) facts.push({ t: s.dbOn.valkey ? 'Valkey runs on port 6379' : 'Valkey is off: Devid starts it first (port 6379)' });
   if (t === 'laravel' || t === 'symfony' || t === 'ghost') facts.push({ t: 'Mail goes to Devid’s inbox (127.0.0.1:2525)' });
   if (t === 'php' || t === 'static' || t === 'codeigniter') facts.push({ t: 'Opens as soon as it is made' });
   const all = TEMPLATE_GROUPS.flatMap(([, keys]) => keys);
@@ -867,6 +896,12 @@ function NewProjectSheet({ s, set, onClose, dialogRef }: Omit<PageProps, 'spot'>
                   <Shown className="aw-select np-field" aria-label={o.label}><span className="aw-ellipsis">{o.value}</span><Ico name="down" /></Shown>
                 </div>
               ))}
+            </div>
+          )}
+          {t === 'laravel' && (
+            <div className="np-check">
+              <label><input className="aw-check" type="checkbox" checked={s.npValkey} onChange={() => set((st) => ({ npValkey: !st.npValkey }))} />Use Valkey for the cache, the queue and sessions</label>
+              <Tip label="Works like Redis. Devid writes its lines in .env, with names of the project’s own, so two projects never mix. Without it, Laravel keeps all three in the database." />
             </div>
           )}
           <div className="np-facts">

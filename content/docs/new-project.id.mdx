@@ -1,7 +1,7 @@
 ---
 title: Proyek baru
 description: "Buat proyek Laravel, WordPress, Symfony, CodeIgniter, Ghost atau Node.js dengan alat resmi framework-nya, langsung disajikan di https://<name>.test."
-translationOf: 'dfe40e73e634'
+translationOf: '6f37997b92d9'
 ---
 
 `devid new` membuat proyek dengan alat pembuat resmi framework-nya, misalnya Composer untuk Laravel atau `create-next-app` untuk Next.js, dengan opsi tetap sehingga tidak ada pertanyaan untuk Anda. Devid menaruh proyek itu di folder yang Anda park dan menyajikannya di `https://<name>.test` begitu siap, lengkap dengan database, `.env` dan dev server-nya.
@@ -12,6 +12,7 @@ translationOf: 'dfe40e73e634'
 devid new laravel shop                 # https://shop.test, di folder park pertama Anda
 devid new laravel shop --db mysql      # dengan akun dan database MySQL untuknya
 devid new laravel shop --kit react     # starter kit React dari Laravel
+devid new laravel shop --valkey        # cache, antrean dan sesinya di Valkey
 devid new wordpress blog               # WordPress, sudah terinstal, dengan database MySQL-nya
 devid new next web                     # Next.js; kunjungan pertama menjalankan dev server-nya
 devid new ghost journal                # Ghost, dengan SQLite
@@ -61,6 +62,7 @@ devid new wordpress blog --db mariadb   # sebagai ganti MySQL
 - **WordPress** butuh server database. WordPress mendapat akun dan database MySQL, atau MariaDB dengan `--db mariadb`.
 - **Ghost** memakai SQLite, atau MySQL 8.4 dengan `--db mysql` (lihat [Ghost](#ghost)).
 - **Password** ditampilkan di akhir. `devid db env mysql shop` menampilkan baris `.env`-nya lagi kapan saja.
+- **`--valkey`,** sejak Devid 0.29 dan hanya untuk Laravel, menyimpan cache, antrean dan sesi di [Valkey](/docs/valkey) milik Devid, apa pun database pilihan Anda. Devid menjalankannya jika sedang mati, dan mengunduhnya jika ini yang pertama kali.
 
 ## WordPress [#wordpress]
 
@@ -119,7 +121,7 @@ devid new laravel shop --kit vue
 
 **Sites**, lalu **+**, lalu **New project…**. `⌘N`, atau `Ctrl+N` di Windows dan Linux, membukanya dari halaman mana pun.
 
-- **Formulir:** daftar template, nama beserta alamat yang didapatnya, folder (folder yang di-park, `~/Sites` yang dibuat dan di-park aplikasi untuk Anda, atau folder lain pilihan Anda), dan opsi template: versi PHP, starter kit, database dan package manager. Di bawahnya, satu baris untuk setiap hal yang disiapkan Devid, seperti "MySQL is off: Devid starts it first".
+- **Formulir:** daftar template, nama beserta alamat yang didapatnya, folder (folder yang di-park, `~/Sites` yang dibuat dan di-park aplikasi untuk Anda, atau folder lain pilihan Anda), dan opsi template: versi PHP, starter kit, database, Valkey dan package manager. Di bawahnya, satu baris untuk setiap hal yang disiapkan Devid, seperti "MySQL is off: Devid starts it first".
 - **Jika Node.js atau package manager belum ada,** formulir memberi tahu bahwa Devid menginstal miliknya lebih dulu, dan berapa ukurannya.
 - **Create** menampilkan setiap langkah dengan waktu yang dibutuhkannya dan baris terakhir log-nya. **Hide** membiarkannya tetap berjalan, dan sebuah pemberitahuan muncul saat selesai.
 - **Siap:** alamat, folder dengan Show in Finder (atau Explorer, atau file manager Anda) dan Open in Terminal, akun database dengan **Copy password** dan **Copy .env**, dan untuk WordPress, login admin yang ditampilkan sekali.

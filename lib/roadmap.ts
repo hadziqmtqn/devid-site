@@ -17,13 +17,23 @@ export const later: Plan[] = [
 
 /** The newest release, as the landing page sums it up. */
 export const latest: Plan & { version: string } = {
-  version: '0.28',
-  title: 'Node.js and Ghost',
-  note: 'Node.js 22, 24 and 26, Bun, pnpm and Yarn where you do not have your own, one version per site, and Ghost sites with one command.',
+  version: '0.29',
+  title: 'Valkey, and what is in it',
+  note: 'A server that works like Redis for Laravel’s cache, queue and sessions, and a page in the desktop app that shows what it holds, in plain words.',
 };
 
 /** Newest first. The first `RECENT` show; the rest fold under "Show earlier releases". */
 export const releases: Release[] = [
+  {
+    version: '0.29',
+    date: 'January 2027',
+    items: [
+      'Valkey 9.1, which works like Redis, on macOS, Linux and Windows, with `devid db start valkey`: for Laravel’s cache, queue and sessions, with about 3 MB of memory while it is empty',
+      'What is in it, in the desktop app: each site’s cache, waiting jobs and sessions with the time they have left, values as tables, a search, and a Delete that says what happens',
+      '`devid new laravel --valkey` for a new project, and `devid db env valkey` for the `.env` lines of one you have, with a prefix that keeps your sites apart',
+      'A site whose folder is away for a while, such as on a disk you unplugged, keeps its on-demand setting',
+    ],
+  },
   {
     version: '0.28',
     date: '30 December 2026',
