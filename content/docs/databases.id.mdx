@@ -1,10 +1,12 @@
 ---
 title: Database
 description: "MySQL, MariaDB, PostgreSQL dan MongoDB di komputer Anda, dengan akun dan baris .env-nya dalam satu langkah."
-translationOf: '86750d9aa365'
+translationOf: '9205556b83e0'
 ---
 
 Devid menjalankan MySQL, MariaDB, PostgreSQL dan MongoDB untuk aplikasi Anda, dari build di rilis Devid (diperiksa sha256-nya), di macOS, Windows dan Linux. Masing-masing mati sampai Anda menjalankannya. Membuat akun untuk sebuah aplikasi, atau memberi akun password baru, cukup satu langkah.
+
+Sejak Devid 0.29, Devid juga menjalankan [Valkey](/docs/valkey), yang bekerja seperti Redis, untuk cache, antrean dan sesi. Valkey tidak punya akun, dan punya halamannya sendiri di panduan ini.
 
 ## Menjalankan database [#start-a-database]
 
@@ -13,6 +15,7 @@ devid db start mysql        # pertama kali: mengunduh MySQL 8.4, menyiapkannya, 
 devid db start mariadb      # MariaDB 11.8
 devid db start postgresql   # PostgreSQL 18
 devid db start mongodb      # MongoDB 8.0, dengan mongosh
+devid db start valkey       # Valkey 9.1, sebagai ganti Redis
 devid db                    # status, versi dan alamat masing-masing
 devid db stop mysql         # menghentikannya dan membiarkannya mati; datanya tetap
 ```
@@ -58,7 +61,7 @@ Taruh baris-baris ini di `.env` aplikasi, menggantikan baris `DB_`-nya. Untuk Ma
 
 ## Di aplikasi desktop [#in-the-desktop-app]
 
-Halaman Databases punya tab untuk setiap engine, dengan port dari engine yang sedang berjalan. Di jendela yang sempit, port tidak ditampilkan di tab.
+Halaman Databases punya tab untuk setiap engine, termasuk [Valkey](/docs/valkey#see-what-is-in-it), dengan port dari engine yang sedang berjalan. Di jendela yang sempit, port tidak ditampilkan di tab.
 
 - **Kartu server:** versi dan alamatnya, sakelar untuk menjalankan atau menghentikannya, **Open in Terminal**, dan **⋯** berisi Restart, Copy `.env` untuk akun utama, dan Show log.
 - **Accounts:** **Copy .env** di masing-masing akun, dan **⋯** berisi Copy password, New password…, Let it make databases… dan Remove…. **Add account** menanyakan nama, database dan password-nya (dibuatkan, atau milik Anda sendiri), lalu menampilkan password dan baris `.env` untuk disalin.
@@ -69,7 +72,7 @@ Halaman Databases punya tab untuk setiap engine, dengan port dari engine yang se
 
 ## Di TUI [#in-the-tui]
 
-Halaman `5` menampilkan daftar database. `enter` pada salah satunya menampilkan aksinya: start atau stop, Accounts…, salin baris `.env` akun utama, new database…, port… dan restart. Di Accounts…: `a` tambah · `p` password baru · `c` salin baris `.env` · `y` salin password · `d` hapus.
+Halaman `6` menampilkan daftar database. `enter` pada salah satunya menampilkan aksinya: start atau stop, Accounts…, salin baris `.env` akun utama, new database…, port… dan restart. Di Accounts…: `a` tambah · `p` password baru · `c` salin baris `.env` · `y` salin password · `d` hapus.
 
 ## Dari terminal [#from-a-terminal]
 

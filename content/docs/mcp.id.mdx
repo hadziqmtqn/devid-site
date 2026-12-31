@@ -1,7 +1,7 @@
 ---
 title: Agen AI (MCP)
 description: "Biarkan Claude Code, Codex, Cursor dan agen AI lain melihat site, PHP, log, database dan email Anda lewat server MCP Devid."
-translationOf: '764a646e6c13'
+translationOf: 'f66def2a1f6f'
 ---
 
 Devid tidak punya AI di dalamnya. Sejak Devid 0.24, Devid menyertakan server MCP, `devid mcp`, supaya agen coding yang sudah Anda pakai bisa melihat apa yang dilayani Devid. Agen bisa membaca URL site Anda, versi PHP dan log-nya, baris `.env` untuk database Devid, dan email yang dikirim aplikasi Anda. Kalau Anda izinkan, agen juga bisa mengubah sesuatu, misalnya melayani sebuah folder, menyalakan Xdebug atau menjalankan dev server.
@@ -50,7 +50,7 @@ Untuk mengizinkan perubahan, tambahkan `"--allow-changes"` setelah `"mcp"` di `a
 | `php_versions`, `php_extensions` | versi PHP, serta Xdebug, PCOV dan extension lainnya |
 | `node_versions` | Node.js, Bun, pnpm dan Yarn milik Anda dan milik Devid, dan mana yang didapat setiap site (sejak 0.28) |
 | `logs`, `read_log` | log web server, PHP dan setiap command, 200 baris terakhir |
-| `databases`, `db_accounts`, `db_env` | MySQL, MariaDB, PostgreSQL dan MongoDB milik Devid, dan baris `.env` sebuah akun |
+| `databases`, `db_accounts`, `db_env` | MySQL, MariaDB, PostgreSQL, MongoDB dan Valkey (sejak 0.29) milik Devid, dan baris `.env` sebuah akun, atau sebuah situs untuk Valkey. Bukan isi Valkey |
 | `mail`, `mail_message` | email yang dikirim aplikasi Anda ([Mail](/docs/mail)); membaca pesan menandainya sudah dibaca |
 | `new_templates` | apa yang bisa dibuat [Project baru](/docs/new-project) |
 

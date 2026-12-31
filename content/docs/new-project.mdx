@@ -11,6 +11,7 @@ description: "Make a Laravel, WordPress, Symfony, CodeIgniter, Ghost or Node.js 
 devid new laravel shop                 # https://shop.test, in your first parked folder
 devid new laravel shop --db mysql      # with a MySQL account and database for it
 devid new laravel shop --kit react     # Laravel's React starter kit
+devid new laravel shop --valkey        # its cache, queue and sessions in Valkey
 devid new wordpress blog               # WordPress, installed, with its MySQL database
 devid new next web                     # Next.js; its first visit starts its dev server
 devid new ghost journal                # Ghost, on SQLite
@@ -60,6 +61,7 @@ devid new wordpress blog --db mariadb   # instead of MySQL
 - **WordPress** needs a database server. It gets a MySQL account and database, or MariaDB ones with `--db mariadb`.
 - **Ghost** uses SQLite, or MySQL 8.4 with `--db mysql` (see [Ghost](#ghost)).
 - **The password** is printed at the end. `devid db env mysql shop` shows the `.env` lines again any time.
+- **`--valkey`,** from Devid 0.29 and for Laravel only, keeps the cache, the queue and sessions in Devid's [Valkey](/docs/valkey), whichever database you pick. Devid starts it if it is off, downloading it the first time.
 
 ## WordPress
 
@@ -118,7 +120,7 @@ devid new laravel shop --kit vue
 
 **Sites**, then **+**, then **New project…**. `⌘N`, or `Ctrl+N` on Windows and Linux, opens it from any page.
 
-- **The form:** the templates, the name with the address it gets, the folder (a parked folder, `~/Sites`, which the app makes and parks for you, or another folder you choose), and the template's options: PHP version, starter kit, database and package manager. Below them, one line for each thing Devid sets up, such as "MySQL is off: Devid starts it first".
+- **The form:** the templates, the name with the address it gets, the folder (a parked folder, `~/Sites`, which the app makes and parks for you, or another folder you choose), and the template's options: PHP version, starter kit, database, Valkey and package manager. Below them, one line for each thing Devid sets up, such as "MySQL is off: Devid starts it first".
 - **If Node.js or a package manager is missing,** the form says that Devid installs its own first, and how large it is.
 - **Create** shows each step with the time it took and the last lines of the log. **Hide** leaves it running, and a notice says when it is done.
 - **Ready:** the address, the folder with Show in Finder (or Explorer, or your file manager) and Open in Terminal, the database account with **Copy password** and **Copy .env**, and for WordPress the admin login, shown once.

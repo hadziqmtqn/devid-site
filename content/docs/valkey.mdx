@@ -1,0 +1,123 @@
+---
+title: Valkey
+description: "A server that works like Redis, for Laravel's cache, queue and sessions, and a page in the desktop app that shows what is in it."
+---
+
+Valkey keeps an app's cache, waiting jobs and sessions in memory. It is the open-source continuation of Redis 7.2, so everything that talks to Redis works with it, and Devid's PHP has the `redis` extension built in. From Devid 0.29, Devid runs Valkey 9.1 on macOS, Windows and Linux. It is off until you start it.
+
+## Start it
+
+```sh
+devid db start valkey       # the first time: downloads it (1 to 3 MB)
+devid db                    # its address, and how full it is
+devid db stop valkey        # saves, then stops it and keeps it off
+```
+
+In the desktop app: **Databases**, the **Valkey** tab, then **Start**. In the TUI: page `6`, `enter` on Valkey. The commands also take `redis` in place of `valkey`.
+
+- **Address:** `127.0.0.1` only, at port 6379 when it is free, else the next free one. The port is kept. `devid db port valkey 6390` moves it.
+- **No account and no password:** it answers only to your computer. Your sites share the one server, and each site's names start with the site's own.
+- **Memory:** about 3 MB while it is empty (8 MB on Windows), and more as your sites fill it, up to [its limit](#the-memory-limit).
+- **When it runs:** from its first start on, it starts with Devid, like the other [databases](/docs/databases).
+
+## Use it in a site
+
+In the site's folder:
+
+```sh
+devid db env valkey         # or, from anywhere: devid db env valkey blog
+```
+
+```ini
+REDIS_CLIENT=phpredis
+REDIS_HOST=127.0.0.1
+REDIS_PORT=6379
+REDIS_PASSWORD=null
+REDIS_PREFIX=blog:
+HORIZON_PREFIX=blog:horizon:
+# Remove the # to use Valkey for the cache, the queue or the sessions:
+# CACHE_STORE=redis
+# QUEUE_CONNECTION=redis
+# SESSION_DRIVER=redis
+```
+
+Put these lines in the site's `.env` in place of its `REDIS_` lines. Then remove the `#` from what Valkey should take over, and remove the older line of the same name. In the app, **Copy .env** on the Valkey tab copies them for the site you pick.
+
+- **Keep the prefix.** Every new Laravel project has the same `APP_NAME`, so without a prefix of its own, one project's worker runs another project's jobs.
+- **The queue** needs a worker. Save it as a [command](/docs/commands) and Devid runs it for you: `devid cmd add queue -- php artisan queue:work`.
+- **Sessions:** everyone is signed out once when you switch.
+- **`php artisan cache:clear`** empties the cache of every site in Valkey, because Laravel clears the whole cache at once. Jobs and sessions stay.
+- **Horizon** works on macOS and Linux. It does not run on Windows, so use `queue:work` there.
+- **Other frameworks and Node.js:** any Redis client connects to `127.0.0.1` and Valkey's port, without a password.
+
+## A new Laravel project
+
+```sh
+devid new laravel shop --valkey
+```
+
+Devid starts Valkey if it is off, and writes the lines above into `.env` with all three switched on. In the app's New project form, tick **Use Valkey for the cache, the queue and sessions**. Without it, Laravel keeps all three in the project's database. See [New project](/docs/new-project).
+
+## See what is in it
+
+In the desktop app, on the **Valkey** tab: **Browse**.
+
+- **The list** has Queues, Cache, Sessions and Other, each name with its site and the time it has left. **stays** means that it has no end date.
+- **Find something:** search by part of a name, or pick a kind or a site. The app lists about 200 names at a time, and **Show 200 more** or **Look further** goes on.
+- **A value** shows as it can be read: a text as text, and JSON, PHP's own format and Valkey's lists as a table. Of a large one, you see the first 100 rows or 64 KB. **Details** has the full name and the type.
+- **A queue** shows its jobs: running, waiting and later, each with the data it carries.
+- **Names in code:** Laravel gives its rate limits, tags and locks names such as `5c785c03…`. They are folded under Cache, and Horizon's own data under Other. A search finds them too.
+
+**Delete…** removes one name, and the bin icon removes one job. Each asks first and says what happens:
+
+| You delete | Then |
+|---|---|
+| A cached value | The site makes it again when it needs it |
+| A session | Whoever uses it is signed out |
+| A waiting or later job | It does not run |
+| Something under Other | It is gone, and Devid cannot tell what the site used it for |
+
+A job that is running cannot be deleted, since a worker has it already. The page changes no values, and it shows only Devid's Valkey, not another Redis on your computer. What it reads goes to its window and never into a log. [AI agents](/docs/mcp) can start Valkey and get a site's `.env` lines, but Devid gives them no tool that reads what is in it.
+
+## The memory limit
+
+Valkey keeps at most 128 MB of data, which is plenty for local projects.
+
+```sh
+devid db memory valkey        # the limit, and what it holds
+devid db memory valkey 256    # another one, from 32 to 8192 MB, without a restart
+```
+
+- **When it is full,** it removes what has an end date and was not used lately, such as old cache values. It never removes waiting jobs, or values without an end date.
+- **If those alone fill it,** sites get errors when they write. Devid warns you before that, in the app, `devid db` and `devid doctor`. Run the queue's worker, or raise the limit.
+- **On Windows,** a save takes as much memory again for a second or two.
+
+## What is saved
+
+Valkey works in memory and saves to disk within five minutes of a change, and each time it stops. So a restart of Devid or of your computer keeps everything. A crash or a power cut can lose up to the last five minutes.
+
+The data is in `~/.devid/data/valkey-9.1`. Stopping Valkey, updating Devid or uninstalling it keeps it, as with the other [databases](/docs/databases#where-the-data-is).
+
+## From a terminal
+
+`valkey-cli` is a [terminal command](/docs/terminal) once Valkey is installed. It goes to Devid's Valkey, unless you name a host or a port:
+
+```sh
+valkey-cli ping
+valkey-cli --scan --pattern 'blog:*'
+valkey-cli -p 6379 ping       # another server, for example DBngin's Redis
+```
+
+**Open in Terminal** on the Valkey tab opens it at its prompt. `redis-cli` stays your own: Devid does not add or change it.
+
+## Next to DBngin or Homebrew
+
+Devid never starts, stops or reads their Redis. If one has port 6379, Devid's Valkey takes the next free port, and `devid db env valkey` prints the right one.
+
+To move a site over, put Devid's lines in its `.env`. Its cache fills again by itself, and everyone signs in once. Let its worker finish the waiting jobs first, since they stay in the old server.
+
+## When something is wrong
+
+- **"Connection refused" in Laravel:** Valkey is off. `devid db start valkey`, then start the site's worker again, because it ends when it loses its server.
+- **"OOM command not allowed":** Valkey is full of what it never removes. See [The memory limit](#the-memory-limit).
+- **It does not start:** `devid doctor` says why, and so does its log: `devid logs valkey.log`. If its saved file is damaged, Devid names the file and says how to go on without it.

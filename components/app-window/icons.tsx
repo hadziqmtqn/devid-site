@@ -7,6 +7,7 @@ const PATHS = {
   server: (<><rect x="2" y="2.5" width="12" height="4.5" rx="1.3" /><rect x="2" y="9" width="12" height="4.5" rx="1.3" /><circle className="f" cx="4.8" cy="4.75" r=".9" /><circle className="f" cx="4.8" cy="11.25" r=".9" /></>),
   mail: (<><rect x="1.8" y="3.2" width="12.4" height="9.6" rx="1.6" /><path d="m2.4 4.3 5.6 4.5 5.6-4.5" /></>),
   database: (<><ellipse cx="8" cy="3.9" rx="5.2" ry="2" /><path d="M2.8 3.9v8.2c0 1.1 2.3 2 5.2 2s5.2-.9 5.2-2V3.9M2.8 8c0 1.1 2.3 2 5.2 2s5.2-.9 5.2-2" /></>),
+  valkey: (<><path d="M8 1.8 13.4 4.9v6.2L8 14.2 2.6 11.1V4.9z" /><path d="M5.4 6.4 8 7.9l2.6-1.5M8 7.9v3.2" /></>),
   log: (<><rect x="3" y="1.8" width="10" height="12.4" rx="1.6" /><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3" /></>),
   settings: (<><path d="M2.5 4.5h7M12.5 4.5h1M2.5 11.5h1M6.5 11.5h7" /><circle cx="11" cy="4.5" r="1.6" /><circle cx="5" cy="11.5" r="1.6" /></>),
   more: (<><circle className="f" cx="3.5" cy="8" r="1.3" /><circle className="f" cx="8" cy="8" r="1.3" /><circle className="f" cx="12.5" cy="8" r="1.3" /></>),
